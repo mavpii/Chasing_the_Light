@@ -25,6 +25,7 @@
 --!         animate=yes
 --!         high_level_fraction=0.5  # приблизна частка юнітів 2 рівня й вище
 --!         selectivity=4            # 0 = завжди найкращий тип, більше = жорсткіше
+--!         min_level=2              # лише типи цього рівня й вище з власного списку
 --!     [/force_recruit_full]
 
 local T = wml.tag
@@ -642,6 +643,12 @@ function wesnoth.wml_actions.force_recruit_full(cfg)
 	test_units, analyses = {}, {}
 
 	local recruit_types = recruit_types_of(side, leader)
+	local min_level = tonumber(cfg.min_level)
+	if min_level then
+		for recruit_id in pairs(recruit_types) do
+			if wesnoth.unit_types[recruit_id].level < min_level then recruit_types[recruit_id] = nil end
+		end
+	end
 	if not next(recruit_types) then return end
 
 	local cheapest = math.huge
