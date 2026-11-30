@@ -826,7 +826,7 @@ function ctl_chess_click(Table)
 			if wml.variables["ctl_chess_active"] then 
 			    local ai_side
                 if chess_piece.side == 1 then ai_side = 2 else ai_side = 1 end
-			    local chess_side = wesnoth.get_sides({ side = ai_side }) [1]
+			    local chess_side = wesnoth.sides[ai_side]
 			    if chess_side.controller == "null" then 
 			        wesnoth.interface.delay(300)
                     math.randomseed(os.time())
@@ -852,7 +852,7 @@ register_mouse_handler(function(x, y)
     if selected_unit.id:sub(1, 5) == "Chess" then
     	
 		if wesnoth.current.user_is_replaying then return end -- якщо це реплей, то не спавнити діалог. схоже, не працює
-	    local chess_side = wesnoth.get_sides({ side = selected_unit.side }) [1]
+	    local chess_side = wesnoth.sides[selected_unit.side]
         if not (chess_side.controller == "human" and chess_side.is_local and wml.variables["side_number"] == chess_side.side) then return end
 		
 		ctl_chess_place_image(x, y, "misc/highlight-hex.png")
