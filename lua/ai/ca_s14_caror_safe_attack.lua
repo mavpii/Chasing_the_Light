@@ -4,6 +4,7 @@ local M = wesnoth.map
 local plan
 
 local function usable_hex(boss, x, y)
+    if (x ~= boss.x or y ~= boss.y) and wesnoth.terrain_types[wesnoth.current.map[{ x, y }]].village then return false end
     local occ = wesnoth.units.get(x, y)
     return not occ or occ.id == boss.id
 end
