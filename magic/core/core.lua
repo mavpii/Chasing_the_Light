@@ -16,6 +16,19 @@ Dialog.init(spell_data) -- inject spell catalogue into dialog layer
 
 local wml_actions = wesnoth.wml_actions
 
+--###############################
+-- MELEE FIRST
+--###############################
+function wesnoth.effects.ctl_melee_first(u)
+    local list, order = {}, {}
+    for i = 1, #u.attacks do list[i] = u.attacks[i] end
+    for i, a in ipairs(list) do if a.range == "melee" then order[#order + 1] = i end end
+    for i, a in ipairs(list) do if a.range ~= "melee" then order[#order + 1] = i end end
+    for i, src in ipairs(order) do
+        if src ~= i then u.attacks[i] = list[src] end
+    end
+end
+
 -- spell id -> definition, INCLUDING subskills (skill_summon_mud, etc.), so the
 -- command-cast tags can look up costs for both top-level spells and subskills.
 local spell_index = (function()
