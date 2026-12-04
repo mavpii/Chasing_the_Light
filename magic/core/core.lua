@@ -990,5 +990,12 @@ function wesnoth.interface.game_display.unit_status()
         })
     end
 
+    if u:matches{ wml.tag.filter_wml{ wml.tag.modifications{ wml.tag.object{ id = "skill_frostbite_frozen" } } } } then
+        table.insert(status, wml.tag.element{
+            image   = "misc/frozen.png",
+            tooltip = _"frozen: This unit has no movement until the end of its next turn. It can still attack.",
+        })
+    end
+
     return status
 end

@@ -700,6 +700,15 @@ local skill_set = {
 		description = header_spell().._"Spend <span color='#c06a61' style='italic'>your attack</span> to raise <i>4</i> level 1 <ref dst='unit_Ghost'>Ghosts</ref> on free hexes around you.\n           The ghosts cannot move or attack on the turn they appear.",
 		atk_cost=1,
 	},
+	-------------------------
+	-- FROSTBITE
+	-------------------------
+	[67] = {
+		id          = "skill_frostbite",
+		label       = label(_"Frostbite"),
+		image       = "attacks/spear-magic.png",
+		description = header_attack().._"Melee 17x2 cold, <i><ref dst='weaponspecial_frostbite'>frostbite</ref></i>.\n           A unit it hits has <i>0 MP</i> until the end of its next turn. It can still attack.",
+	},
 }
 
 --###############################
