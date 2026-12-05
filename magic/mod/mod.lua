@@ -132,8 +132,7 @@ local function eligible(u, s)
 end
 
 -- Caster state is keyed by unit id, and the WML side of the system builds
--- variable NAMES out of that id -- guise stores the original unit in
--- "pre_guise_caster_<id>", and $-substitution stops at the first character
+-- variable NAMES out of that id ("caster_<id>"), and $-substitution stops at the first character
 -- that cannot appear in a variable name. Scenario-authored casters (Haralin,
 -- Mage_1) are fine; units that were never given an id are not, and in a
 -- multiplayer game most units are exactly that. Give those a safe one, derived

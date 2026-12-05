@@ -138,8 +138,8 @@ local function describe(spell)
     end
     if text == nil then return "" end
 
-    -- A description may refer to the caster by name with $caster (Guise does:
-    -- "$caster keeps HP..."). One string then serves every caster that
+    -- A description may refer to the caster by name with $caster.
+    -- One string then serves every caster that
     -- can learn the spell, instead of naming one of them in the text.
     local name = desc_ctx and desc_ctx.name
     if name and tostring(text):find("$caster", 1, true) then
@@ -1375,7 +1375,7 @@ local function open_dialog(caster, caster_data, selecting)
     }
 
     -- Every read below happens AFTER the dialog closed, and the cast fired from it may
-    -- have replaced the unit — guise swaps in a whole new unit — which leaves this
+    -- have replaced the unit, which leaves this
     -- proxy dangling ("bad argument #1 to 'index' (unit not found)"). The id is stable
     -- across that swap, so capture it now, while the unit is definitely still there.
     local caster_id = caster.id

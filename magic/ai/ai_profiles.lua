@@ -101,9 +101,6 @@ return {
     -- stasis: petrifies the CASTER and adjacent units — defensive last resort. CAVEAT.
     skill_stasis   = { kind = "buff_self", threat = 1, weight = 8, min = 2, base = 5 },
 
-    -- guise — become an Orcish Warlord when threatened. Lasts until cancelled.
-    skill_guise = { kind = "buff_self", in_place = true, threat = 2, weight = 10, base = 18 },
-
     -- Faisim — conjure a melee weapon when an enemy is in reach (then wade in)
     skill_arms_blade   = { kind = "buff_self", in_place = true, threat = 1, weight = 4, base = 12 },
     skill_arms_spear   = { kind = "buff_self", in_place = true, threat = 1, weight = 4, base = 10 },

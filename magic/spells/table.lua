@@ -202,17 +202,6 @@ local skill_set = {
 		xp_cost=16,
 	},
 	-------------------------
-	-- GUISE
-	-------------------------
-	[16] = {
-		id          = "skill_guise",
-		label       = label(_"Guise"),
-		image       = "icons/guise.png",
-		-- #po: Витратьте <span color='#00bbe6' style='italic'>32 досвіду</span>, щоб стати <i>Орком-воєводою</i> до скасування.    Ближній 15x3 рубаючий з натиском, дальній 8x2 колючий. $caster зберігає здоров'я, але втрачає закляття.
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>32 XP</span> to become an <i><ref dst='unit_Orcish Warlord Guise'>Orcish Warlord</ref></i> until cancelled.\n           Melee 15x3 blade <i><ref dst='weaponspecial_charge'>charge</ref></i>, ranged 8x2 pierce. $caster keeps HP, loses spells.",
-		xp_cost=32,
-	},
-	-------------------------
 	-- DANCING DAGGERS
 	-------------------------
 	[17] = {
