@@ -21,7 +21,7 @@ function M.hold()
 	end
 end
 
-function M.release()
+function M.release_shroud()
 	if not held then return end
 	local map = wesnoth.current.map
 	for _, side in ipairs(wesnoth.sides) do
@@ -42,11 +42,20 @@ function M.release()
 	for _, side in ipairs(wesnoth.sides) do
 		wml.fire("redraw", { side = side.side })
 	end
+end
+
+function M.release_units()
+	if not hidden_units then return end
 	for _, id in ipairs(hidden_units) do
 		local u = wesnoth.units.get(id)
 		if u then u.hidden = false end
 	end
 	hidden_units = nil
+end
+
+function M.release()
+	M.release_shroud()
+	M.release_units()
 end
 
 return M
