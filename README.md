@@ -60,7 +60,7 @@ Peaceful life of the Green Isle's inhabitants turned into a nightmare in an inst
 - 06_Miscreants✔                                                                                                                              
 - 07_Scarhane✔                                                                                                                                        
 - 08_Quiescence✔
-### Chapter 3: Tough Choices                                                                                                                                 
+### Chapter 3: Interrupted Cadence                                                                                                                                 
 - 09_Stormvale✔                                                                                                                             
 - 10_Retone🔁️                                                                                                                                
 - 11_Dissonance🔁️
