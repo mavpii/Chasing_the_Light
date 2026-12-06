@@ -39,6 +39,9 @@ function M.release()
 		if #revealed > 0 then wesnoth.sides.remove_shroud(side.side, revealed) end
 	end
 	held = nil
+	for _, side in ipairs(wesnoth.sides) do
+		wml.fire("redraw", { side = side.side })
+	end
 	for _, id in ipairs(hidden_units) do
 		local u = wesnoth.units.get(id)
 		if u then u.hidden = false end
