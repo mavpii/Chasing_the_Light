@@ -62,11 +62,11 @@ Peaceful life of the Green Isle's inhabitants turned into a nightmare in an inst
 - 08_Quiescence✔
 ### Chapter 3: Interrupted Cadence                                                                                                                                 
 - 09_Stormvale✔                                                                                                                             
-- 10_Retone🔁️                                                                                                                                
+- 10_Unison🔁️                                                                                                                                
 - 11_Dissonance🔁️
 - 12_Refrain🔁️
 - 12x_Accord🔁
-- 13_Cadence🔁
+- 13_Succour🔁
 - 14_Requiem🔁
 ### Chapter 4: (TBD)
 - 15_Guile
