@@ -3677,7 +3677,7 @@ msgid ""
 "\n"
 "\n"
 "Chapter Two \n"
-"Internal Doubts<i>(169-168 BW) </i>\n"
+"Inner Doubts<i>(169-168 BW) </i>\n"
 "</span>"
 msgstr ""
 
@@ -16284,12 +16284,12 @@ msgid "Find Count of Blackmore"
 msgstr "Знайдіть Графа Чорнотопу"
 
 #. [note]
-#. Це останній сценарій глави 'Internal Doubts'
-#. Це останній сценарій глави 'Internal Doubts'
+#. Це останній сценарій глави 'Inner Doubts'
+#. Це останній сценарій глави 'Inner Doubts'
 #: Chasing_the_Light/scenarios/08_Quiescence.cfg:146
 #: Chasing_the_Light/scenarios/08_Quiescence.cfg:1259
-msgid "This is the final scenario of the chapter 'Internal Doubts'"
-msgstr "Це останній сценарій глави 'Internal Doubts'"
+msgid "This is the final scenario of the chapter 'Inner Doubts'"
+msgstr "Це останній сценарій глави 'Inner Doubts'"
 
 #. [event]
 #. Як же незвично... Після стількох років не відчувати присутності того дивного голосу в своїй голові, наче давно втрачена воля різко повернулася до мене.

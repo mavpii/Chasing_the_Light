@@ -4319,7 +4319,7 @@ msgstr ""
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:32
 msgid ""
 "<span font_family='Oldania ADF Std' size='90000'>Chapter Two \n"
-"Internal Doubts<i>(169-168 BW) </i>\n"
+"Inner Doubts<i>(169-168 BW) </i>\n"
 "</span>"
 msgstr ""
 
@@ -12434,11 +12434,11 @@ msgid "Find Count of Blackmore"
 msgstr ""
 
 #. [note]
-#. Це останній сценарій глави 'Internal Doubts'
-#. Це останній сценарій глави 'Internal Doubts'
+#. Це останній сценарій глави 'Inner Doubts'
+#. Це останній сценарій глави 'Inner Doubts'
 #: Chasing_the_Light/scenarios/08_Quiescence.cfg:148
 #: Chasing_the_Light/scenarios/08_Quiescence.cfg:1283
-msgid "This is the final scenario of the chapter 'Internal Doubts'"
+msgid "This is the final scenario of the chapter 'Inner Doubts'"
 msgstr ""
 
 #. [event]
