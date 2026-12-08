@@ -1038,8 +1038,8 @@ msgstr ""
 #. Гараліне, сьогодні ти отримав можливість здобути неймовірну силу та змінити весь світ. Але не дай їй підкорити та спотворити тебе, завжди йди шляхом Світла і воно направить тебе.
 #. Ти відчуєш та почуєш Світло, коли потребуватимеш його. До того ж, вивчай цю книгу, оберни її силу на світло та пізнай магію, вона тобі знадобиться...
 #: Chasing_the_Light/scenarios/01_Overture.cfg:83
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:25
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:33
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:25
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:33
 #: Chasing_the_Light/scenarios/08_Quiescence.cfg:341
 #: Chasing_the_Light/scenarios/08_Quiescence.cfg:467
 #: Chasing_the_Light/utils/macros.cfg:1142
@@ -1069,8 +1069,8 @@ msgstr "Амакрі"
 #. Селяни
 #. Селяни
 #: Chasing_the_Light/scenarios/01_Overture.cfg:152
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:91
-#: Chasing_the_Light/scenarios/03_Despair.cfg:60
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:91
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:60
 msgid "Villagers"
 msgstr "Селяни"
 
@@ -1099,17 +1099,17 @@ msgstr "Смерть Андріна"
 #. Загибель Гараліна
 #. Загибель Гараліна
 #: Chasing_the_Light/scenarios/01_Overture.cfg:187
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:125
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1113
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1133
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1165
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1268
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1467
-#: Chasing_the_Light/scenarios/03_Despair.cfg:483
-#: Chasing_the_Light/scenarios/03_Despair.cfg:525
-#: Chasing_the_Light/scenarios/03_Despair.cfg:741
-#: Chasing_the_Light/scenarios/03_Despair.cfg:770
-#: Chasing_the_Light/scenarios/03_Despair.cfg:886
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:125
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1113
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1133
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1165
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1268
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1467
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:483
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:525
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:741
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:770
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:886
 #: Chasing_the_Light/scenarios/05_Aftermath.cfg:224
 #: Chasing_the_Light/scenarios/05_Aftermath.cfg:1834
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:1012
@@ -1148,8 +1148,8 @@ msgstr "Андрін"
 #. Гаралін
 #: Chasing_the_Light/scenarios/01_Overture.cfg:232
 #: Chasing_the_Light/scenarios/01_Overture.cfg:242
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:29
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:164
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:29
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:164
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:149
 #: Chasing_the_Light/scenarios/04x_Southbay.cfg:290
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:725
@@ -1247,11 +1247,11 @@ msgstr "Еге, тільки не заходь далеко та не роби �
 #. [set_variable]
 #. [variable]
 #: Chasing_the_Light/scenarios/01_Overture.cfg:431
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1395
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1402
-#: Chasing_the_Light/scenarios/03_Despair.cfg:343
-#: Chasing_the_Light/scenarios/03_Despair.cfg:348
-#: Chasing_the_Light/scenarios/03_Despair.cfg:353
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1395
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1402
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:343
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:348
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:353
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:577
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:582
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:587
@@ -1310,15 +1310,15 @@ msgstr "Смакуй мою палицю, бандюго!"
 #: Chasing_the_Light/scenarios/01_Overture.cfg:660
 #: Chasing_the_Light/scenarios/01_Overture.cfg:664
 #: Chasing_the_Light/scenarios/01_Overture.cfg:705
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:582
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:896
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:897
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:898
-#: Chasing_the_Light/scenarios/03_Despair.cfg:402
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1621
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1630
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1425
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1443
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:582
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:896
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:897
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:898
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:402
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1621
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1630
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1425
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1443
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:751
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:1457
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:1777
@@ -1420,20 +1420,20 @@ msgstr "Та й, щоб це не було, ми маємо з цим покін
 #. [scenario]: id=07_Scarhane
 #: Chasing_the_Light/scenarios/01_Overture.cfg:495
 #: Chasing_the_Light/scenarios/01_Overture.cfg:543
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1041
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1102
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1156
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1203
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1248
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1258
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1312
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1391
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1406
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1446
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1456
-#: Chasing_the_Light/scenarios/03_Despair.cfg:592
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1006
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1043
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1041
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1102
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1156
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1203
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1248
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1258
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1312
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1391
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1406
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1446
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1456
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:592
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1006
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1043
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:572
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:793
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:957
@@ -1658,15 +1658,15 @@ msgid ""
 "back."
 msgstr "Та й, та не галасуй ти так... Як проженемо їх, то й хату повернемо."
 
-#. [scenario]: id=02_Invasion
-#. Вторгнення
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:5
-msgid "Invasion"
-msgstr "Вторгнення"
+#. [scenario]: id=02_Nocturne
+#. Ноктюрн
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:5
+msgid "Nocturne"
+msgstr "Ноктюрн"
 
 #. [part]
 #. Після бою Гаралін сховав відібрану в темного чаклуна книгу під своїм одягом і таємними шляхами повернувся до своєї хати, непомічений ніким. Зайшовши всередину, він знову відчув той самий голос:
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:19
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:19
 msgid ""
 "After the battle, Haralin hid the book taken from the dark sorcerer under "
 "his clothes and returned to his house by stealthy means, unnoticed by "
@@ -1677,7 +1677,7 @@ msgstr ""
 "всередину, він знову відчув той самий голос:"
 
 #. [part]
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:25
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:25
 msgid ""
 "Haralin, today you have been given the opportunity to gain incredible power "
 "and change the whole world. But do not let it subdue and corrupt you, always "
@@ -1688,13 +1688,13 @@ msgstr ""
 "Світла і воно направить тебе."
 
 #. [part]
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:29
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:29
 msgid ""
 "Tell me finally who you are, why we were attacked, and what should I do next?"
 msgstr "Скажи мені нарешті, хто ти, чому на нас напали та що мені робити далі?"
 
 #. [part]
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:33
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:33
 msgid ""
 "...\n"
 "\t\t\t\n"
@@ -1708,7 +1708,7 @@ msgstr ""
 
 #. [part]
 #. Невідомі слова, що прозвучали в голові хлопця, переконали його, тому наступні багато років він витратив, проводячи свій вільний від тяжкої селянської роботи час вивчаючи секрети забороненої книги, Гаралін закреслював темні слова, замінючи їх на звертання до Світла й намагався проказати хоча б найменше закляття, але навіть маючи при собі доволі детальний словник, дуже довго в нього не виходило практично нічого, крім простеньких трюків, якими може похвалитися майже будь-який гуляка на ярмарці.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:39
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:39
 msgid ""
 "The unknown words that echoed in the youth's head convinced him, so he spent "
 "the next many years, studying the secrets of the forbidden book in his free "
@@ -1728,7 +1728,7 @@ msgstr ""
 
 #. [part]
 #. Тим часом до села нарешті докотилися новини, що ті дивні бандюки насправді були загарбниками з невідомого — якоїсь далекої землі на заході. Люди Зеленого Острову стали називати їх 'західняками', чи то ті волоцюги самі себе так називали, селяни не дуже в цьому розібралися, та й їх це не дуже цікавило. Вони взагалі не дуже хвилювалися щодо цього вторгнення й не вірили безглуздим чуткам про 'живих мерців', бо вони ж зовсім нещодавно перемогли цих голодранців і серед них ніяких мерців не було, хіба що якесь дивне чаклунство, але яка різниця — Королі у будь-якому випадку усіх захистять та проженуть 'західняків' туди, звідки вони прийшли.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:45
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:45
 msgid ""
 "Meanwhile, the news finally reached the village that those strange bandits "
 "were in fact invaders from the unknown — some distant land in the west. The "
@@ -1752,7 +1752,7 @@ msgstr ""
 
 #. [part]
 #. Лише Гараліна та його батька дуже непокоїли ці події. Першого, бо внутрішнє чуття підказувало йому, що на північному заході Острову відбувалося щось дуже темне та неприроднє, а другого, бо він, як колишній солдат армії, розумів, що ті бандити були лише розвідувальним загоном, а основне військо може бути в десятки чи сотні разів могутніше.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:51
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:51
 msgid ""
 "Only Haralin and his father were really concerned about these events. The "
 "former, because his inner sense told him that something very dark and "
@@ -1769,7 +1769,7 @@ msgstr ""
 
 #. [part]
 #. Але хлопець нікому не розповідав про свої чуття, щоб його не вважали диваком(з часом його-таки почали вважати диваком та підозрювати в різних речах), а його батько, хоч і був старійшиною та попереджав усіх про можливу небезпеку, згодом припинив бути авторитетом через свою хворобу та швидко наставшу старість, тому його роль звелася виключно до церемоніальної, бо старого дуже поважали за його здобутки та внесок у розвиток села.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:57
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:57
 msgid ""
 "But the young man did not tell anyone about his senses so that he would not "
 "be considered a freak (eventually he was considered a weirdo and suspected "
@@ -1788,7 +1788,7 @@ msgstr ""
 
 #. [part]
 #. Через приблизно десяти років після нападу від правителя Чорнотопу надійшли ресурси та терміновий наказ укріпити прикордонні позиції. Селяни, хоч і не відчували потреби в цьому, все ж взялися втілювати в життя слова свого повелителя, якнайповільніше, виділяючи на це якнайменше часу, тому що потрібно було піклуватися про поля, худобу та й взагалі жити. Через це, навіть через три роки укріплення не були готові навіть на половину.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:63
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:63
 msgid ""
 "About ten years after the attack, the King of Blackmore sent resources and "
 "an urgent order to fortify the border posts. The villagers, although they "
@@ -1806,7 +1806,7 @@ msgstr ""
 
 #. [part]
 #. Що ж, минуло тринадцять років після тої сутички з 'західняками' і одного вечора Гаралін, як і завжди, вибрався вночі з хати, щоб спробувати попрактикувати ту магію, яку він майже безуспішно намагався вивчити вже більше десятиліття.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:69
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:69
 msgid ""
 "So, thirteen years passed after that encounter with the 'Wesfolk' and one "
 "night, as usual, Haralin sneaked out of his hut at night to try to practice "
@@ -1821,32 +1821,32 @@ msgstr ""
 #. [side]
 #. Західняцькі загарбники
 #. Західняцькі загарбники
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:104
-#: Chasing_the_Light/scenarios/03_Despair.cfg:69
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:104
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:69
 msgid "Wesfolk Invaders"
 msgstr "Західняцькі загарбники"
 
 #. [objective]: condition=win
 #. Евакуюйте всіх дітей
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:115
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:115
 msgid "Evacuate all children"
 msgstr "Евакуюйте всіх дітей"
 
 #. [objective]: condition=lose
 #. Загибель будь-якої дитини
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:120
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:120
 msgid "Death of any children"
 msgstr "Загибель будь-якої дитини"
 
 #. [unit]: id=Aenyc, type=Spearman
 #. Еніц
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:140
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:140
 msgid "Aenyc"
 msgstr "Еніц"
 
 #. [event]
 #. Що ж, наче нікого не видно... Сподіваюся, цього разу мені вдасться це заклинання.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:244
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:244
 msgid ""
 "Well, it looks like no one is in sight... I hope this time I'll succeed in "
 "this spell."
@@ -1856,13 +1856,13 @@ msgstr ""
 
 #. [event]
 #. Іменем Світла
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:249
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:249
 msgid "In the name of Light, da mihi potestatem ad consurgam in caelo!"
 msgstr "Іменем Світла, da mihi potestatem ad consurgam in caelo!"
 
 #. [event]
 #. ТАК! Слава Світлу, я літаю! Це... Це неймовірно! Нарешті, після стількох років в мене почало виходити! Я відчуваю силу Світла, що тече крізь мене, вона пронизує все довкола, і тепер я можу користуватися нею.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:273
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:273
 msgid ""
 "YES! Praise the Light, I am flying! This is... This is incredible! Finally, "
 "after all these years, I'm doing it! I feel the power of the Light flowing "
@@ -1874,7 +1874,7 @@ msgstr ""
 
 #. [event]
 #. Поки Гаралін радів своїм першим успіхам, на півночі села старому Батькові щось зовсім не спалося, його щось сильно непокоїло, тож він вирішив навідатися до сільського вартового.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:278
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:278
 msgid ""
 "While Haralin was rejoicing in his first successes, in the north of the "
 "village, his old father was not sleeping at all, something was bothering "
@@ -1886,13 +1886,13 @@ msgstr ""
 
 #. [event]
 #. Що там, Еніце, все спокійно?
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:297
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:297
 msgid "What's up, Aenyc, is everything calm?"
 msgstr "Що там, Еніце, все спокійно?"
 
 #. [event]
 #. Нікого не видно, старійшино. Краще повертайтеся до своєї хати, ви ж майже сліпі. Ви захищали село в свій час, тепер відпочивайте.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:302
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:302
 msgid ""
 "No one is visible, elder. You should go back to your house, you are almost "
 "blind. You defended the village in your time, now rest."
@@ -1902,7 +1902,7 @@ msgstr ""
 
 #. [event]
 #. Та й, тяжко мені чогось на серці... Відчуваю, наче Королі не зможуть нас захистити від тих 'західняків'. Що ми робитимемо, коли прийдуть мерці?
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:304
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:304
 msgid ""
 "Aye, I feel heavy in my heart... I feel as if the Kings will not be able to "
 "protect us from those 'Wesfolk'. What will we do when the undead come?"
@@ -1913,7 +1913,7 @@ msgstr ""
 #. [event]
 #. <i>Знову старий за своє. Я теж хвилююся за це, але ми звичайні селяни, що поробиш?</i>
 #. Все буде добре, пане, теперішня варта нічим не гірша, за вашу. Давайте я проведу вас додому.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:307
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:307
 msgid ""
 "<i>Old man is at it again. I'm worried about it too, but we're just "
 "peasants, what can we do?</i>\n"
@@ -1927,7 +1927,7 @@ msgstr ""
 
 #. [event]
 #. Та й, що ж... У мене все одно нема вибору, я вже старий і нічого не поробиш. Уся надія на вас та на мого сина.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:310
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:310
 msgid ""
 "Aye, well... I have no choice anyway, I'm old and there's nothing I can do. "
 "All my hope is in you and my son."
@@ -1937,7 +1937,7 @@ msgstr ""
 
 #. [event]
 #. На Гараліна? Останніми роками він щось взагалі усамітнився, живе у лісі за селом та тут майже не показується. Люди кажуть, що після тієї битви щось в нього вселилося.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:325
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:325
 msgid ""
 "Haralin? In recent years, he has become somewhat secluded, living in the "
 "woods outside the village and hardly ever showing up here. People say that "
@@ -1949,7 +1949,7 @@ msgstr ""
 
 #. [event]
 #. Дурню ті люди кажуть, Гаралін роздобув собі десь меча та постійно фехтував. Останнього разу, коли мої очі бачили, він вже був вправним юнаком.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:347
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:347
 msgid ""
 "Those people are talking rubbish, Haralin got himself a sword somewhere and "
 "practiced fencing all the time. The last time I saw him, he was already a "
@@ -1960,7 +1960,7 @@ msgstr ""
 
 #. [event]
 #. Ну, що ж. Якщо ви таке кажете, то, мабуть, так воно і є. Але чому відлюдником став? Це найбільше хвилює, бо наша громада завжди дружньою була, як одна велика сім'я разом жили.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:362
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:362
 msgid ""
 "Well, okay. If you say so, it must be true. But why did he become a hermit? "
 "This is the most disturbing thing, because our community has always been "
@@ -1972,7 +1972,7 @@ msgstr ""
 
 #. [event]
 #. Та й, чого не знаю, того не знаю. Певно так, все після того нападу розбійників змінилося, він ще й спокійно спати припинив... Все після того нападу...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:394
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:394
 msgid ""
 "Aye, what I don't know, I don't know. Probably, everything changed after "
 "that bandit attack, he even stopped sleeping peacefully... Everything after "
@@ -1984,14 +1984,14 @@ msgstr ""
 
 #. [event]
 #. Що ж, дякую, що провів. Тепер я спокійний, добраніч.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:411
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:411
 msgid "Well, thank you for seeing me off. I'm relieved now, good night."
 msgstr "Що ж, дякую, що провів. Тепер я спокійний, добраніч."
 
 #. [event]
 #. Так, добраніч.
 #. А мені треба повертатися на пост, хоча що може в такій глуші статися?
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:419
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:419
 msgid ""
 "Yes, good night.\n"
 "<i>And I have to go back to my post, although what can happen here, in the "
@@ -2002,49 +2002,49 @@ msgstr ""
 
 #. [event]
 #. Що за...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:429
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:429
 msgid "What the..."
 msgstr "Що за..."
 
 #. [event]
 #. Хехеххе, чому не на посту, солдате?!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:431
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:431
 msgid "Hehehehe, why not on duty, soldier?"
 msgstr "Хехеххе, чому не на посту, солдате?"
 
 #. [event]
 #. Аргх, невже...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:445
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:445
 msgid "Argh, no way..."
 msgstr "Аргх, невже..."
 
 #. [event]
 #. Я маю попере... ух...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:450
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:450
 msgid "I have to wa... uh..."
 msgstr "Я маю попере-... ух..."
 
 #. [event]
 #. Куди це ти зібрався, хехех?
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:484
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:484
 msgid "Where are you going, hehehe?"
 msgstr "Куди це ти зібрався, хехех?"
 
 #. [event]
 #. Аааа, ЛЮДИ, мер... Ургхх...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:509
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:509
 msgid "Aaaah, PEOPLE, undead... Urghhh."
 msgstr "Аааа, ЛЮДИ, мер... Ургхх..."
 
 #. [event]
 #. Володарко, варту... вбито... безшумно...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:537
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:537
 msgid "Mistress, the guard... killed... without a sound..."
 msgstr "Володарко, варту... вбито... безшумно..."
 
 #. [event]
 #. Гарна робота, мої слуги, наш Володар-Ліч буде задоволений. Тепер убийте усіх селюків, не щадіть нікого!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:558
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:558
 msgid ""
 "Well done, my servants, our Lich-Lord will be pleased. Now kill all the "
 "peasants, spare no one!"
@@ -2054,38 +2054,38 @@ msgstr ""
 
 #. [event]
 #. Так, Володарко...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:560
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:560
 msgid "Yes, Mistress..."
 msgstr "Так, Володарко..."
 
 #. [event]
 #. Гараліне, невже ти запізнишся?
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:575
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:575
 msgid "Haralin, will you be late?"
 msgstr "Гараліне, невже ти запізнишся?"
 
 #. [event]
 #. В ім'я Світла, про що це ти?
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:581
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:581
 msgid "In the name of Light, what are you talking about?"
 msgstr "В ім'я Світла, про що це ти?"
 
 #. [event]
 #. Мені почулися крики Еніца. Та й... Мабуть-таки, почулося...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:599
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:599
 msgid "To me, I heard Aenyc's screams. Aye... I must have misheard..."
 msgstr "Мені почулися крики Еніца. Та й... Мабуть-таки, почулося..."
 
 #. [event]
 #. *клац-клац*
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:601
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:601
 msgid "*click-clack*"
 msgstr "*клац-клац*"
 
 #. [event]
 #. Ґа? Хто тут?..
 #. Почекай, крики, дивне клацання. Невже це...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:604
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:604
 msgid ""
 "Hello? Who's there?..\n"
 "<i>Wait, screaming, strange clicking. Can it be...</i>"
@@ -2095,37 +2095,37 @@ msgstr ""
 
 #. [event]
 #. Хехехе, зустрінь свою сме...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:607
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:607
 msgid "Hehehe, meet your dea..."
 msgstr "Хехехе, зустрінь свою сме-..."
 
 #. [event]
 #. НА НАС НАПАЛИ!!! МЕРЦІ ВЖЕ ТУТ! АРГХ...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:609
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:609
 msgid "WE ARE UNDER ATTACK!!! UNDEAD ARE HERE! ARGH..."
 msgstr "НА НАС НАПАЛИ!!! МЕРЦІ ВЖЕ ТУТ! АРГХ..."
 
 #. [event]
 #. Замовкни, стариганю! І помри!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:621
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:621
 msgid "Shut up, old fool! And die!"
 msgstr "Замовкни, стариганю! І помри!"
 
 #. [unit]: id=Zeham, type=Peasant
 #. Зегам
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:661
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:661
 msgid "Zeham"
 msgstr "Зегам"
 
 #. [event]
 #. ЛЮДИ! ПРОКИДАЙТЕСЯ НА НАС НАПАЛИ МЕРЦІ!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:687
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:687
 msgid "PEOPLE! WAKE UP, WE ARE ATTACKED BY UNDEAD!"
 msgstr "ЛЮДИ! ПРОКИДАЙТЕСЯ НА НАС НАПАЛИ МЕРЦІ!"
 
 #. [event]
 #. СЛУХАЙТЕ УСІ, Я НА ВЛАСНІ ОЧІ БАЧИВ, ЯК МЕРЦІ ВБИЛИ НАШОГО СТАРІЙШИНУ!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:689
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:689
 msgid ""
 "LISTEN, EVERYONE, I SAW WITH MY OWN EYES HOW LIVING SKELETON KILLED OUR "
 "ELDER!"
@@ -2133,13 +2133,13 @@ msgstr "СЛУХАЙТЕ УСІ, Я НА ВЛАСНІ ОЧІ БАЧИВ, ЯК М
 
 #. [event]
 #. Що?! Усі до зброї, помстимося за нього та проженемо ворогів!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:691
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:691
 msgid "What?! Everyone to arms, let's avenge him and drive the enemy away!"
 msgstr "Що?! Усі до зброї, помстимося за нього та проженемо ворогів!"
 
 #. [event]
 #. ТАК! СТАВАЙМО ДО ЗБРОЇ! Я НЕ ВІДДАМ ВОРОГУ НІ НАШЕ СЕЛО, НІ НАВІТЬ МОЄЇ ХАТИ!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:693
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:693
 msgid ""
 "YES! LET'S TAKE UP ARMS! I WILL NOT GIVE UP OUR VILLAGE OR EVEN MY HOUSE TO "
 "THE ENEMY!"
@@ -2148,13 +2148,13 @@ msgstr ""
 
 #. [event]
 #. Володарко, вони... знають...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:695
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:695
 msgid "Mistress, they... know..."
 msgstr "Володарко, вони... знають..."
 
 #. [event]
 #. Я не глуха. Але нічого страшного, ми швидко їх переріжемо. Продовжуйте атаку!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:697
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:697
 msgid ""
 "I'm not deaf. But it's okay, we'll slaughter them in no time. Continue the "
 "attack!"
@@ -2163,25 +2163,25 @@ msgstr ""
 
 #. [event]
 #. Геть, мерзенно тварюко, геть! Забирайся від моєї сім'ї!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:716
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:716
 msgid "Get out, you vile creature, get out! Get away from my family!"
 msgstr "Геть, мерзенно тварюко, геть! Забирайся від моєї сім'ї!"
 
 #. [event]
 #. Що?! Їх не бере наша зброя!... Але... Але я так просто не відступлю!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:727
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:727
 msgid "What?! Our weapons don't hurt them! But... But I'm not giving up!"
 msgstr "Що?! Їх не бере наша зброя!... Але... Але я так просто не відступлю!"
 
 #. [event]
 #. Хехех, тепер моя черга. Ти покійник!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:738
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:738
 msgid "Heheh, now it's my turn. You're so dead!"
 msgstr "Хехех, тепер моя черга. Ти покійник!"
 
 #. [event]
 #. А тепер до тебе приєднаться вся твоя сім'я!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:757
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:757
 msgid "And now your whole family will join you!"
 msgstr "А тепер до тебе приєднаться вся твоя сім'я!"
 
@@ -2199,7 +2199,7 @@ msgstr "А тепер до тебе приєднаться вся твоя сі�
 #. Фе... Мій шрам, вони знущаються з нього... чому ж тоді не вдалося його зцілити.. навіть з моїм новим посохом...?       Ні-ні, не час думати за це! Я маю заспокоїтися...
 #. Агов, Вчителю, ви мене чуєте? Люди у цій норі, вони якісь дивні та злі. Будь ласка, спускайтеся до нас!
 #. Агов, Вчителю, ви мене чуєте? Тут ще більше цих огидних людожерів, нам дуже потрібна ваша допомога!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:792
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:792
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:104
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:125
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:5
@@ -2220,44 +2220,44 @@ msgstr "Даеола"
 
 #. [event]
 #. Аааа, рятуйте! Тут, тут скелет! Він.. він всіх... всіх вбив!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:803
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:803
 msgid "Help! There's a skeleton here! It... it... killed everyone!"
 msgstr "Аааа, рятуйте! Тут, тут скелет! Він.. він всіх... всіх вбив!"
 
 #. [event]
 #. Хехехе, куди це ти зібралася? Покинеш своїх татуся та матусю?
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:830
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:830
 msgid ""
 "Hehehe, where are you going? Are you going to leave your mommy and daddy?"
 msgstr "Хехехе, куди це ти зібралася? Покинеш своїх татуся та матусю?"
 
 #. [event]
 #. Ай-ргх... Хто-небудь, допоможіть!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:841
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:841
 msgid "Ugh... Someone help me!"
 msgstr "Ай-ргх... Хто-небудь, допоможіть!"
 
 #. [event]
 #. Що це за крики в селі?
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:848
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:848
 msgid "What are all those screams in the village?"
 msgstr "Що це за крики в селі?"
 
 #. [event]
 #. ... Помилуй нас Світло, невже...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:850
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:850
 msgid "... Spare us, Light, is it really.."
 msgstr "... Помилуй нас Світло, невже..."
 
 #. [event]
 #. Що, що тут таке коїться??
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:866
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:866
 msgid "What, what is going on here??"
 msgstr "Що, що тут таке коїться??"
 
 #. [event]
 #. Твій батько був прав, Гараліне, 'західняки' таки прийшли! Тут живі мерці і ще вони... Зажди... Ти літаєш? Ти шо, чаклун??
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:868
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:868
 msgid ""
 "Your father was right, Haralin, the 'Wesfolk' have come! There are undead "
 "here, and they're... Wait... You can fly? Are you a goddamn sorcerer?"
@@ -2268,7 +2268,7 @@ msgstr ""
 #. [event]
 #. Я зовсім забув скасувати заклинання. Схоже, в мене проблеми.
 #. Я не...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:871
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:871
 msgid ""
 "<i>I completely forgot to cancel the spell. I think I'm in trouble.</i>\n"
 "I am no..."
@@ -2278,7 +2278,7 @@ msgstr ""
 
 #. [event]
 #. СЛУХАЙТЕ ВСІ, ГАРАЛІН — ЧАКЛУН! ВІН НАС ЗАХИСТИТЬ СВОЇМИ ЧАРАМИ!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:883
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:883
 msgid ""
 "LISTEN UP, EVERYONE, HARALIN IS A SORCERER! HE WILL PROTECT US WITH HIS "
 "POWER!"
@@ -2286,14 +2286,14 @@ msgstr "СЛУХАЙТЕ ВСІ, ГАРАЛІН — ЧАКЛУН! ВІН НАС 
 
 #. [event]
 #. Чаклун? Я ніколи не чула, щоб серед цього жалюгідного народу були маги.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:885
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:885
 msgid "The sorcerer? I've never heard of any mages among this miserable folk."
 msgstr ""
 "Чаклун? Я ніколи не чула, щоб серед цього жалюгідного народу були маги."
 
 #. [event]
 #. Ось чому ти живеш за селом, поганцю! Щоб ніхто не заважав тобі користуватися чортівською західняцькою магією! Однак з цим розбиратися будем потім, зараз зроби щось корисне!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:887
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:887
 msgid ""
 "That's why you live in the woods, you bastard! So that no one can stop you "
 "from using your damn 'Wesfolk' magic! But we'll deal with that later, now do "
@@ -2305,7 +2305,7 @@ msgstr ""
 
 #. [event]
 #. Я не маю жодного стосунку до 'західняків'. Все, що я хочу — захистити наше село!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:889
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:889
 msgid ""
 "I have nothing to do with the 'Wesfolk'. All I want is to protect our "
 "village!"
@@ -2315,14 +2315,14 @@ msgstr ""
 
 #. [event]
 #. І ми дослухатимемося до твоїх слів, тільки скажи, що нам робити, Гараліне?
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:891
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:891
 msgid "And we will listen to your words, just tell us what to do, Haralin."
 msgstr ""
 "І ми дослухатимемося до твоїх слів, тільки скажи, що нам робити, Гараліне."
 
 #. [event]
 #. Ворогів занадто багато, тому ми не зможемо прогнати їх. Ми маємо врятувати наших дітей та літніх людей, а потім... Сподіватися, що все буде добре.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:893
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:893
 msgid ""
 "There are too many enemies, so we cannot drive them away. We have to save "
 "our children and the elderly, and then... Hope that everything will be fine."
@@ -2332,19 +2332,19 @@ msgstr ""
 
 #. [event]
 #. До речі, що з моїм батьком? Його ж хатина на півночі...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:895
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:895
 msgid "By the way, what about my father? His house is in the north..."
 msgstr "До речі, що з моїм батьком? Його ж хатина на півночі..."
 
 #. [event]
 #. (хапається за голову) О ні, як же так...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:900
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:900
 msgid "(grabbing his head) Oh no, how can it be..."
 msgstr "(хапається за голову) О ні, як же так..."
 
 #. [event]
 #. Твій батько помер героєм, попередивши всіх про атаку. Якби не він, мерці перерізали б наші горлянки, а ми цього навіть не помітили. Зберися, горювати будеш потім, а зараз треба діяти.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:902
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:902
 msgid ""
 "Your father died a hero, warning everyone about the attack. If it weren't "
 "for him, the undead would have slit our throats without us even noticing. "
@@ -2356,13 +2356,13 @@ msgstr ""
 
 #. [event]
 #. Так... Хай направить нас Світло!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:904
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:904
 msgid "Yes... May the Light guide us!"
 msgstr "Так... Хай направить нас Світло!"
 
 #. [event]
 #. Схож, шо вчасно я не пішов на полювання. Треба допомогти побратимам прогнати сих мертців.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:945
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:945
 msgid ""
 "Looks like it were a good call I didn’t go huntin'. Gotta help the fellas "
 "chase off them dead 'uns..."
@@ -2372,7 +2372,7 @@ msgstr ""
 
 #. [message]
 #. У цій кампанії ви можете використовувати різноманітні закляття, що пропонують нестандартний ігролад відносно основних механік The Battle for Wesnoth. Натисніть двічі на Гараліна, щоб побачити список доступних на даний момент здібностей!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:959
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:959
 msgid ""
 "In this campaign, you can use a variety of spells that offer a different "
 "gameplay experience from the core mechanics of The Battle for Wesnoth. "
@@ -2385,13 +2385,13 @@ msgstr ""
 
 #. [event]
 #. Аааа, рятуйте! Аааа...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:975
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:975
 msgid "Aaaah, help! Aah!"
 msgstr "Аааа, рятуйте! Аааа..."
 
 #. [event]
 #. Ні-ні-ні, не помирай, іменем Світла, хай ніхто з вас не помирає. Будь ласка, ні!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:977
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:977
 msgid ""
 "No, no, no, don't die, in the name of the Light, let none of you die. "
 "Please, no!"
@@ -2401,25 +2401,25 @@ msgstr ""
 
 #. [event]
 #. Айргх... Мені холодно...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:995
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:995
 msgid "Ayrggh... I'm cold..."
 msgstr "Айргх... Мені холодно..."
 
 #. [event]
 #. Ні, Даеоло, не вмирай! Іменем Світла, живи! Будь ласка!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:997
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:997
 msgid "No, Daeola, don't die! In the name of the Light, live! Please!"
 msgstr "Ні, Даеоло, не вмирай! Іменем Світла, живи! Будь ласка!"
 
 #. [then]
 #. Переможіть цих страшних західняків та поверніться живими!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1023
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1023
 msgid "Defeat these scary Wesfolk and come back alive!"
 msgstr "Переможіть цих страшних західняків та поверніться живими!"
 
 #. [then]
 #. Дякувати Світлу, ми змогли врятувати всіх дітей. Тепер ми маємо прогнати або хоча б затримати цих нечестивих 'західняків'.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1064
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1064
 msgid ""
 "Thanks to the Light, we were able to save all the children. Now we have to "
 "drive away or at least detain these wicked 'Wesfolk'."
@@ -2429,13 +2429,13 @@ msgstr ""
 
 #. [then]
 #. Їх занадто багато, чи не краще нам відступити?
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1075
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1075
 msgid "There are too many of them, shouldn't we retreat?"
 msgstr "Їх занадто багато, чи не краще нам відступити?"
 
 #. [then]
 #. Ми впораємося, Світло вка...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1084
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1084
 msgid "We will cope, the Light will guid..."
 msgstr "Ми впораємося, Світло вка-..."
 
@@ -2445,15 +2445,15 @@ msgstr "Ми впораємося, Світло вка-..."
 #. Іменем Світла, відходь у болота. Негайно!
 #. Іменем Світла, відходь у болота. Негайно!
 #. Іменем Світла, відходь у болота. Негайно!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1086
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1146
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1428
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1086
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1146
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1428
 msgid "In the name of Light, retreat to the swamps. Now!"
 msgstr "Іменем Світла, відходь у болота. Негайно!"
 
 #. [then]
 #. Так, усі за мною! Іменем Світла, ми відходимо до боліт!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1092
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1092
 msgid ""
 "Yes, everyone, follow me! In the name of Light, we are retreating to the "
 "swamps!"
@@ -2461,40 +2461,40 @@ msgstr "Так, усі за мною! Іменем Світла, ми відхо
 
 #. [message]: role=Reporter
 #. Ви всі чули Гараліна, вперед!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1097
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1097
 msgid "You all heard Haralin, go!"
 msgstr "Ви всі чули Гараліна, вперед!"
 
 #. [objective]: condition=win
 #. Перемістіть Гараліна до лівого краю мапи
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1108
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1161
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1264
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1463
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1108
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1161
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1264
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1463
 msgid "Move Haralin to the left edge of the map"
 msgstr "Перемістіть Гараліна до лівого краю мапи"
 
 #. [else]
 #. Ми впораємося, Світло вкаже нам шлях.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1121
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1121
 msgid "We will cope, the Light will guide us."
 msgstr "Ми впораємося, Світло вкаже нам шлях."
 
 #. [else]
 #. ... Нууу, добре...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1123
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1123
 msgid "... Weeell, okay..."
 msgstr "... Нууу, добре..."
 
 #. [objective]: condition=win
 #. Переможіть ворожого ватажка
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1128
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1128
 msgid "Defeat enemy leader"
 msgstr "Переможіть ворожу чаклунку"
 
 #. [else]
 #. Дякувати Світлу, ми змогли врятувати всіх дітей, але я залишився один, всі мої товариші тяжко поранені або полягли.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1144
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1144
 msgid ""
 "Thanks to the Light, we were able to save all the children, but I ended up "
 "alone, all my comrades were seriously injured or killed."
@@ -2504,7 +2504,7 @@ msgstr ""
 
 #. [else]
 #. Так, я відступлю туди, щоб відволікти та затримати цих мерзенних 'західняків', щоб діти змогли втекти якнайдалі.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1152
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1152
 msgid ""
 "<i>Yes, I will retreat there to distract and delay these vile 'Wesfolk' so "
 "that the children can get as far away as possible.</i>"
@@ -2514,13 +2514,13 @@ msgstr ""
 
 #. [event]
 #. Володарю Кароре, я не впоралась з цими селюками... Ургх...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1199
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1199
 msgid "Lord Caror, I couldn't handle these peasants... Urgh..."
 msgstr "Володарю Кароре, я не впоралась з цими селюками... Ургх..."
 
 #. [then]
 #. Володар-Ліч Карор! Хай помилує нас Світло! Це ж той могутній чаклун-мрець, один з тих, хто керує цими 'західняками'!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1218
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1218
 msgid ""
 "Lord-Lich Caror! May the Light have mercy on us! It's that powerful, undead "
 "sorcerer, one of those who lead these 'Wesfolk'!"
@@ -2530,7 +2530,7 @@ msgstr ""
 
 #. [else]
 #. Володар Карор? Я чув чутки про нього, що це живий та могутній мрець!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1222
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1222
 msgid ""
 "Lord Caror? I've heard rumors of him, that he is a living and powerful "
 "skeleton!"
@@ -2538,7 +2538,7 @@ msgstr "Володар Карор? Я чув чутки про нього, що 
 
 #. [else]
 #. Так, хай змилується над нами Світло! Це дуже страшне та небезпечне чудовисько, одне з тих, хто керує цими 'західняками'!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1224
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1224
 msgid ""
 "Yes, may the Light have mercy on us! He's that powerful, undead sorcerer, "
 "one of those who lead these 'Wesfolk'!"
@@ -2548,7 +2548,7 @@ msgstr ""
 
 #. [then]
 #. Моє відчуття каже, що цей Карор може бути поруч, тому краще забиратися звідси, тим паче нам вдалося врятувати всіх дітей. За мною!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1244
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1244
 msgid ""
 "My senses are telling me that this Caror might be around, so we better get "
 "out of here, especially since we managed to save all the children. Follow me!"
@@ -2558,7 +2558,7 @@ msgstr ""
 
 #. [else]
 #. Моє відчуття каже, що цей Карор може бути поруч, тому краще забиратися звідси, тим паче мені вдалося врятувати всіх дітей. Я відходжу!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1254
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1254
 msgid ""
 "My senses are telling me that this Caror might be around, so I better get "
 "out of here, especially since I managed to save all the children. I'm "
@@ -2569,7 +2569,7 @@ msgstr ""
 
 #. [else]
 #. Моє відчуття каже, що цей Карор може бути поруч, краще забиратися звідси, але спочатку необхідно вивести всіх дітей!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1276
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1276
 msgid ""
 "My senses are telling me that this Caror may be around. We better get out of "
 "here, but first we need to save all the children!"
@@ -2579,14 +2579,14 @@ msgstr ""
 
 #. [then]
 #. Що це, ще одна книга магії? Обов'язково прочитаю її у вільний час!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1302
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1302
 msgid ""
 "What is this, another spell book? I will definitely read it in my free time!"
 msgstr "Що це, ще одна книга магії? Обов'язково прочитаю її у вільний час!"
 
 #. [message]
 #. Коли все це закінчиться, Гаралін зможе вивчите ще одне додаткове закляття — Mnemonic.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1307
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1307
 msgid ""
 "When all this is over, Haralin will be able to learn one more additional "
 "spell — Mnemonic."
@@ -2596,13 +2596,13 @@ msgstr ""
 
 #. [else]
 #. Я навіть читати не вмію, нащо воно мені треба?
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1334
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1334
 msgid "I don't even know how to read, so what do I need it for?"
 msgstr "Я навіть читати не вмію, нащо воно мені треба?"
 
 #. [then]
 #. Спробуйте мене спіймати, якщо зможете! Світло захистить мене від вас, мерзенні тварюки!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1362
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1362
 msgid ""
 "Try to catch me if you can! The light will protect me from you vile monsters!"
 msgstr ""
@@ -2611,7 +2611,7 @@ msgstr ""
 
 #. [then]
 #. Переслідуйте його, мої слуги! Ми не можемо залишити в живих цього мага, хоч би яким жалюгідним він не був!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1370
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1370
 msgid ""
 "Hunt him down, my servants! We can't let this mage live, no matter how "
 "pathetic he is!"
@@ -2621,7 +2621,7 @@ msgstr ""
 
 #. [message]
 #. За ним, за ним! Ми маємо прибити цього самоучку та помститися за $dark_sorcerer_2_name|!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1376
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1376
 msgid ""
 "Go after him, go after him! We have to kill this amateur and avenge "
 "$dark_sorcerer_2_name|!"
@@ -2631,7 +2631,7 @@ msgstr ""
 
 #. [then]
 #. Так, краще забиратися звідси, тим паче нам вдалося врятувати всіх дітей. За мною!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1442
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1442
 msgid ""
 "Yes, we better get out of here, especially since we managed to save all the "
 "children. Follow me!"
@@ -2641,7 +2641,7 @@ msgstr ""
 
 #. [else]
 #. Так, краще забиратися звідси, тим паче мені вдалося врятувати всіх дітей. Я відходжу!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1452
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1452
 msgid ""
 "Yes, I better get out of here, especially since I managed to save all the "
 "children. I'm leaving!"
@@ -2651,7 +2651,7 @@ msgstr ""
 
 #. [event]
 #. Відчуй на собі силу самого Світла!   Це перший раз, коли я використовую це заклинання, хай воно спрацює.
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1487
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1487
 msgid ""
 "Feel the power of the Light itself!\n"
 "<i>This is the first time I'm using this spell, may it work.</i>"
@@ -2661,13 +2661,13 @@ msgstr ""
 
 #. [event]
 #. Ай, це боляче!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1495
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1495
 msgid "Ouch, this hurts!"
 msgstr "Ай, це боляче!"
 
 #. [event]
 #. Це навіть не магія, жалюгідне блазнівство. Проте в цьому невдасі відчується щось дивне, наче він не один...
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1497
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1497
 msgid ""
 "It's not even magic, pathetic buffoonery. However, there is something "
 "strange about this failure, as if <i>he isn't alone</i>..."
@@ -2677,13 +2677,13 @@ msgstr ""
 
 #. [message]
 #. Надійшло підкріплення, готуйтеся до смерті, селюки!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1601
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1601
 msgid "Reinforcements have arrived, get ready to die, peasants!"
 msgstr "Надійшло підкріплення, готуйтеся до смерті, селюки!"
 
 #. [event]
 #. О ні, схоже, що основні війська 'західняків' на підході. Треба якнайшвидше закінчувати всі справи та забиратися звідси!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1605
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1605
 msgid ""
 "Oh no, it looks like the main forces of the 'Wesfolk' are on their way. We "
 "have to finish our business as soon as possible and get out of here!"
@@ -2693,13 +2693,13 @@ msgstr ""
 
 #. [then]
 #. Забирайся з мого села та від моїх людей, нечестиво потворо!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1625
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1625
 msgid "Get out of my village and away from my people, you wicked wretch!"
 msgstr "Забирайся з мого села та від моїх людей, нечестиво потворо!"
 
 #. [then]
 #. Ти осмілився атакувати мене, коли варто було тікати? Що ж, за свою хоробрість ти помреш першим, жалюгідний селюк!
-#: Chasing_the_Light/scenarios/02_Invasion.cfg:1627
+#: Chasing_the_Light/scenarios/02_Nocturne.cfg:1627
 msgid ""
 "You dared to attack me when you should have run away? Well, you'll die first "
 "for your bravery, you miserable peasant!"
@@ -2707,15 +2707,15 @@ msgstr ""
 "Ти осмілився атакувати мене, коли варто було тікати? Що ж, за свою "
 "хоробрість ти помреш першим, жалюгідний селюк!"
 
-#. [scenario]: id=03_Despair
-#. Відчай
-#: Chasing_the_Light/scenarios/03_Despair.cfg:5
-msgid "Despair"
-msgstr "Відчай"
+#. [scenario]: id=03_Coronach
+#. Голосіння
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:5
+msgid "Coronach"
+msgstr "Голосіння"
 
 #. [part]
 #. Опинившись за селом, Гараліну зустрілось кілька поранених селян, що ховалися в якійсь напіврозваленій халупі. Почувши, що мерці йдуть до них, перелякані люди вирішили приєднатися до чаклуна.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:29
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:29
 msgid ""
 "Once outside the village, Haralin met several wounded villagers hiding in a "
 "rundown hut. Hearing that undead were coming to them, the frightened people "
@@ -2727,7 +2727,7 @@ msgstr ""
 
 #. [part]
 #. Тож купка вцілілих селян відходила все глибше у болота, намагаючись утекти від мерців, чиї жахливі голосіння безперестанку чулися позаду, не відстаючи, наближаючись все ближче й ближче з кожною хвилиною. Усі були зневірені, особливо Гаралін, бо хоч якими хоробрими не були його останні слова мерцям, він розумів і відчував, що шансів в них мало, занадто мало...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:36
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:36
 msgid ""
 "So the small group of surviving peasants retreated deeper into the swamps, "
 "trying to escape the dead, whose terrible wails could be heard close behind "
@@ -2744,20 +2744,20 @@ msgstr ""
 
 #. [side]
 #. Чудовиська болота
-#: Chasing_the_Light/scenarios/03_Despair.cfg:95
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:95
 msgid "Swamp Monsters"
 msgstr "Чудовиська болота"
 
 #. [side]
 #. Королівські сили
-#: Chasing_the_Light/scenarios/03_Despair.cfg:110
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:110
 msgid "Royal Forces"
 msgstr "Королівські сили"
 
 #. [attack]: type=pierce
 #. [attack]: type=blade
 #. укус
-#: Chasing_the_Light/scenarios/03_Despair.cfg:134
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:134
 #: Chasing_the_Light/units/Wesfolk/Familiar.cfg:33
 msgid "bite"
 msgstr "укус"
@@ -2766,7 +2766,7 @@ msgstr "укус"
 #. [event]
 #. (додатково) Дослідити загадкове місце сили
 #. (додатково) Дослідити загадкове місце сили
-#: Chasing_the_Light/scenarios/03_Despair.cfg:359
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:359
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:2122
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:3176
 msgid "(optional) Explore the mysterious place of force"
@@ -2774,14 +2774,14 @@ msgstr "(додатково) Дослідити загадкове місце с
 
 #. [event]
 #. Я... Ці прокляті мерці скоро наздоженуть нас... Що ж нам робити?..
-#: Chasing_the_Light/scenarios/03_Despair.cfg:387
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:387
 msgid ""
 "I... Those damned undead will soon catch up with us. What are we gonna do?.."
 msgstr "Я... Ці прокляті мерці скоро наздоженуть нас... Що ж нам робити?.."
 
 #. [event]
 #. Ми вже й самі, вважай, мертві. Оце все 'магія' винна, я вам кажу!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:389
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:389
 msgid ""
 "We are already almost dead ourselves. It's all the fault of 'magic', I tell "
 "you!"
@@ -2789,7 +2789,7 @@ msgstr "Ми вже й самі, вважай, мертві. Оце все 'ма
 
 #. [event]
 #. Що ж... наші мисливці мають бути десь тут у болотах. Може, ми об'єднаймося з ними та... Щось вигадаємо, ти обов'язково щось вигадаєш, Гараліне.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:391
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:391
 msgid ""
 "Well... our hunters must be somewhere here in the swamps. Maybe we can join "
 "up with them and... Something will come of it, you'll think of something, "
@@ -2800,7 +2800,7 @@ msgstr ""
 
 #. [event]
 #. Вигадаємо? Але що... Ми ледве змогли затримати невеликий загін мерців, але ж їх легіони, я відчуваю це...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:394
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:394
 msgid ""
 "Shall we? But what... We barely managed to hold off a small group of undead, "
 "but there are legions of them, I can feel it..."
@@ -2810,49 +2810,49 @@ msgstr ""
 
 #. [event]
 #. Гараліне, не здавайся, відходь далі у болота...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:396
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:396
 msgid "Haralin, don't give up, retreat further into the swamps..."
 msgstr "Гараліне, не здавайся, відходь далі у болота..."
 
 #. [event]
 #. Іменем Світла, ти маєш це зробити!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:404
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:404
 msgid "In the name of Light, you must do it!"
 msgstr "Іменем Світла, ти маєш це зробити!"
 
 #. [event]
 #. Так, хай захистить нас Світло... ГЕЙ, ЧИ Є ТУТ ХТОСЬ??? АУУУ!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:406
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:406
 msgid "Yes, may the Light protect us... HEY, IS ANYBODY THERE??? HELLO?"
 msgstr "Так, хай захистить нас Світло... ГЕЙ, ЧИ Є ТУТ ХТОСЬ??? АУУУ!"
 
 #. [unit]: id=Juangh, type=Bandit_Peasant
 #. Джуанг
-#: Chasing_the_Light/scenarios/03_Despair.cfg:424
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:424
 msgid "Juangh"
 msgstr "Джуанг"
 
 #. [event]
 #. Ґа? Ви чули щось чи ц' мні почулася?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:450
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:450
 msgid "Eh? Y’all hear somethin’, or was it just me?"
 msgstr "Ґа? Ви чули щось чи ц' мні почулася?"
 
 #. [event]
 #. Шо, чоловіче, зовсім глухим став? Це ж Гаралін.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:459
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:459
 msgid "Have you gone completely deaf, man? It's Haralin."
 msgstr "Шо, чоловіче, зовсім глухим став? Це ж Гаралін."
 
 #. [event]
 #. М, ну мож... ГАРАЛІНЕ, МИ ТУТ. ШО ТАМ?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:461
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:461
 msgid "Hm, well mayb'... HARALIN, WE’RE HERE. WHAT'S GOIN' ON?"
 msgstr "М, ну мож... ГАРАЛІНЕ, МИ ТУТ. ШО ТАМ?"
 
 #. [event]
 #. Нас почули! НА СЕЛО НАПАЛИ МЕРЦІ ТА ЧАКЛУНИ! МИ ВРЯТУВАЛИ ВСІХ ДІТЕЙ, АЛЕ НАМ ДОВЕЛОСЯ ВІДІЙТИ!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:463
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:463
 msgid ""
 "We've been heard! THE VILLAGE IS UNDER ATTACK FROM UNDEAD AND SORCERERS! WE "
 "SAVED ALL THE CHILDREN, BUT WE HAD TO LEAVE!"
@@ -2862,19 +2862,19 @@ msgstr ""
 
 #. [event]
 #. І ЩЕ ВІН САМ ЧАКЛУН! АЛЕ ХОЧА Б ВІД НЬОГО ЯКАСЬ КОРИСТЬ!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:465
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:465
 msgid "AND HE'S A SORCERER HIMSELF! BUT AT LEAST HE'S SOME USE!"
 msgstr "І ЩЕ ВІН САМ ЧАКЛУН! АЛЕ ХОЧА Б ВІД НЬОГО ЯКАСЬ КОРИСТЬ!"
 
 #. [event]
 #. Мерці, чалкуни... Це шо оті 'західняки'?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:467
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:467
 msgid "Undead, magic-slingers… Are those them 'Wesfolk'?"
 msgstr "Мерці, чалкуни... Це шо оті 'західняки'?"
 
 #. [event]
 #. Схож на те, алє добрє, що хоч люде живі... ЙДІТЬ Н' МІЙ ГОЛОС ТА ОСТЄРЄГАЙТЕСЯ БОЛОТНИХ ТВАРЮК!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:469
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:469
 msgid ""
 "Looks like it, but at least the folks are still alive... FOLLOW MY VOICE AND "
 "WATCH OUT FOR THEM SWAMP CRITTERS!"
@@ -2884,27 +2884,27 @@ msgstr ""
 
 #. [event]
 #. Всі чули його, за мною!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:471
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:471
 msgid "You all heard him, follow me!"
 msgstr "Всі чули його, за мною!"
 
 #. [event]
 #. Добром це не скінчиться...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:473
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:473
 msgid "It won't end well..."
 msgstr "Добром це не скінчиться..."
 
 #. [objective]: condition=win
 #. Відступайте глибше в болота
-#: Chasing_the_Light/scenarios/03_Despair.cfg:478
-#: Chasing_the_Light/scenarios/03_Despair.cfg:517
-#: Chasing_the_Light/scenarios/03_Despair.cfg:762
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:478
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:517
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:762
 msgid "Retreat deeper into the swamp"
 msgstr "Відступайте глибше в болота"
 
 #. [event]
 #. Гараліне, на захід звідси є місце, що випромінює магію, обов'язково навідайся туди.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:507
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:507
 msgid ""
 "Haralin, there's a site to the west of here that radiates magic, you should "
 "definitely go there."
@@ -2914,7 +2914,7 @@ msgstr ""
 
 #. [message]
 #. У деяких сценаріях вам зустрічатимуться особливі місця, де Гаралін матиме можливість вивчити нове заклинання. Але будьте уважні — деякі з них можуть заходитися посеред важкодоступної місцевості.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:512
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:512
 msgid ""
 "In some scenarios, you'll come across special places where Haralin can learn "
 "a new spell. But be careful — some of them may be located in the middle of "
@@ -2926,7 +2926,7 @@ msgstr ""
 
 #. [then]
 #. Це те саме місце сили, яке я відчув. Щось підказує мені зосередити всі свої чуття та...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:552
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:552
 msgid ""
 "This is the same place of force that I felt. Something tells me to focus all "
 "my senses and..."
@@ -2936,19 +2936,19 @@ msgstr ""
 
 #. [then]
 #. Куди це він подівся?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:584
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:584
 msgid "Where did he go?"
 msgstr "Куди це він подівся?"
 
 #. [then]
 #. Я сподіваюся, що цей поганець не вирішив від нас отак втекти!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:586
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:586
 msgid "I hope that this bastard didn't decide to run away from us like that!"
 msgstr "Я сподіваюся, що цей поганець не вирішив від нас отак втекти!"
 
 #. [event]
 #. Тепер я відчуваю її, відчуваю усю вогку землю, що ситить це болото, відчуваю її рух та розумію... розумію, як підкорити її своїй волі!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:639
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:639
 msgid ""
 "Now I feel it, I feel all the moist soil that feeds this swamp, I feel its "
 "movement and I understand... I understand how to subdue it to my will!"
@@ -2958,25 +2958,25 @@ msgstr ""
 
 #. [event]
 #. Бульгль-бульгль...!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:663
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:663
 msgid "Bulgle-bulgle...!"
 msgstr "Бульгль-бульгль...!"
 
 #. [then]
 #. Нічогеньки, стільки чудес, що я вже нічому не дивуюся...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:674
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:674
 msgid "Wow, so many miracles that I'm not surprised at anything anymore..."
 msgstr "Нічогеньки, стільки чудес, що я вже нічому не дивуюся..."
 
 #. [then]
 #. Та ну тебе, оживити бруд? Це все, на що здатні чаклуни?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:676
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:676
 msgid "Come on, bringing dirt to life? Is that all sorcerers can do?"
 msgstr "Та ну тебе, оживити бруд? Це все, на що здатні чаклуни?"
 
 #. [else]
 #. Це дуже добре, Гараліне, але мені здається, що нам від цього нема користі...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:682
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:682
 msgid ""
 "That's very good, Haralin, but I don't think it's going to do us any good..."
 msgstr ""
@@ -2984,7 +2984,7 @@ msgstr ""
 
 #. [else]
 #. Духи, що населяли це болото, допомогли б нам в битві, та, схоже, їх всіх вже було знищено нами чи проклятими мерцями. Проте тепер я розумію як створити нових їм на заміну.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:684
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:684
 msgid ""
 "The spirits that inhabited this swamp would have helped us in the battle, "
 "but it seems that they have all been destroyed by us or the damned undead. "
@@ -2996,7 +2996,7 @@ msgstr ""
 
 #. [else]
 #. Аякже, що ти зробиш, оживиш бруд своїми чаклунськими витівками, щоб він бився замість тебе?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:686
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:686
 msgid ""
 "Sure, what are you going to do, bring the dirt to life with your witchcraft "
 "tricks so that it fights for you?"
@@ -3006,7 +3006,7 @@ msgstr ""
 
 #. [message]: speaker=narrator
 #. Гаралін вивчив нове закляття 'Summon', яке дає йому можливість закликати Брудоповзів до бою.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:693
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:693
 msgid ""
 "Haralin has learned a new spell — 'Summon', which gives him the ability to "
 "summon Mudcrawlers to battle."
@@ -3016,7 +3016,7 @@ msgstr ""
 
 #. [set_variable]
 #. (додатково) Дослідити загадкове місце сили
-#: Chasing_the_Light/scenarios/03_Despair.cfg:708
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:708
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:1949
 #: Chasing_the_Light/utils/macros.cfg:2034
 msgid ""
@@ -3028,8 +3028,8 @@ msgstr ""
 #. [objective]: condition=win
 #. [then]
 #. Вижити до кінця ходів
-#: Chasing_the_Light/scenarios/03_Despair.cfg:728
-#: Chasing_the_Light/scenarios/03_Despair.cfg:874
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:728
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:874
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:3014
 msgid "Survive until the end of turns"
 msgstr "Вижити до кінця ходів"
@@ -3037,8 +3037,8 @@ msgstr "Вижити до кінця ходів"
 #. [objective]: condition=win
 #. альтернативно
 #. (альтернативно) Defeat all enemy leaders
-#: Chasing_the_Light/scenarios/03_Despair.cfg:733
-#: Chasing_the_Light/scenarios/03_Despair.cfg:878
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:733
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:878
 #: Chasing_the_Light/scenarios/05_Aftermath.cfg:220
 #: Chasing_the_Light/scenarios/05_Aftermath.cfg:1825
 #: Chasing_the_Light/utils/macros.cfg:566
@@ -3047,32 +3047,32 @@ msgstr "(альтернативно) Переможіть ворожих ват�
 
 #. [event]
 #. Ось вони, ось вони! Вбийте, знищіть цих селюків!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:850
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:850
 msgid "Here they are, here they are! Kill, destroy these peasants!"
 msgstr "Ось вони, ось вони! Вбийте, знищіть цих селюків!"
 
 #. [event]
 #. О ні, мерці нарешті наздогнали нас! Хай захистить нас Світло!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:852
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:852
 msgid ""
 "Oh no, the undead have finally caught up with us! May the Light protect us!"
 msgstr "О ні, мерці нарешті наздогнали нас! Хай захистить нас Світло!"
 
 #. [event]
-#: Chasing_the_Light/scenarios/03_Despair.cfg:910
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:910
 msgid "UARGHHHH!"
 msgstr "ААРРРҐҐХХХХ!"
 
 #. [event]
 #. Що це за спотворене чудовисько?! Ми таких ще не бачили.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:912
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:912
 msgid ""
 "What kind of disfigured monster is this? We have never seen anything like it!"
 msgstr "Що це за спотворене чудовисько?! Ми таких ще не бачили."
 
 #. [event]
 #. Краще не наближатися до нього... Певно, вороги послали за нами дуже пристосованих до боліт чудовиськ. Хай захистить нас Світло!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:914
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:914
 msgid ""
 "It is better not to approach it... The enemies must have sent creatures very "
 "adapted to the swamps after us. May the Light protect us!"
@@ -3082,7 +3082,7 @@ msgstr ""
 
 #. [then]
 #. Ні, будь ласка, не помирай, нас же залишилось так мало! Іменем Світла, продовжуй боротися!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:946
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:946
 msgid ""
 "No, please don't die, there are so few of us left! In the name of Light, "
 "keep fighting!"
@@ -3092,7 +3092,7 @@ msgstr ""
 
 #. [then]
 #. Я знову з вами! Начувайтеся, нечестиві вороги, я відплачу за село та за свою смерть!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1035
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1035
 msgid ""
 "I am with you again! Face it, you wicked enemies, I will take revenge for "
 "the village and for my death!"
@@ -3102,13 +3102,13 @@ msgstr ""
 
 #. [then]
 #. Гараліне, що... Що це таке?..
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1037
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1037
 msgid "Haralin, what... What is this?"
 msgstr "Гараліне, що... Що це таке?.."
 
 #. [then]
 #. Я й сам не знаю, але... Хвала Світлу й... Дякую, що повернувся, друже...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1039
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1039
 msgid ""
 "I don't know myself, but... Praise the Light and... Thank you for coming "
 "back, my friend..."
@@ -3117,7 +3117,7 @@ msgstr ""
 
 #. [then]
 #. По відчуттях, наче ми б'ємося цілу вічність, і стільки наших полягло...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1134
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1134
 msgid ""
 "It feels as if we have been fighting for an eternity, and so many of us have "
 "been killed..."
@@ -3126,13 +3126,13 @@ msgstr ""
 
 #. [then]
 #. У нас нема іншого вибору... Ми маємо продовжувати боротися заради...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1136
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1136
 msgid "We have no other choice... We must continue to fight for the sake of..."
 msgstr "У нас нема іншого вибору... Ми маємо продовжувати боротися заради..."
 
 #. [then]
 #. Зачекайте, мерці чомусь відступають за заставу, наче щось наказало їм — певно, це саме Світло захистило нас! А ще хтось наближається зі сторони нашого села!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1152
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1152
 msgid ""
 "Wait, the undead are retreating behind the outpost for some reason, as if "
 "something ordered them — perhaps it was the Light that protected us! And "
@@ -3144,7 +3144,7 @@ msgstr ""
 
 #. [else]
 #. Зачекайте, мерці чомусь відступають за заставу, певно, бо ми перемогли їхніх ватажків! А ще хтось наближається зі сторони нашого села!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1156
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1156
 msgid ""
 "Wait, the undead are retreating behind the outpost for some reason, probably "
 "because we defeated their leaders! And someone is approaching from the "
@@ -3155,7 +3155,7 @@ msgstr ""
 
 #. [else]
 #. Я знову залишився майже один... Коли ж це прокляте жахіття нарешті скінчиться?!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1163
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1163
 msgid "I am almost alone again... When will this damned nightmare finally end?"
 msgstr ""
 "Я знову залишився майже один... Коли ж це прокляте жахіття нарешті "
@@ -3163,7 +3163,7 @@ msgstr ""
 
 #. [else]
 #. Почекай-но, що це? Мерці чомусь відступають за заставу, а вершники наближаються зі сторони села!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1165
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1165
 msgid ""
 "Wait a minute, what is it? For some reason, the undead are retreating behind "
 "the outpost for some reason, and the horsemen are approaching from the "
@@ -3174,31 +3174,31 @@ msgstr ""
 
 #. [event]
 #. Невже це ще вороги? Скільки ж їх...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1208
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1208
 msgid "Can these also be enemies? How many are there..."
 msgstr "Невже це ще вороги? Скільки ж їх..."
 
 #. [event]
 #. Ну ось і все, тепер нам точно кінець...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1211
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1211
 msgid "Well, that's it, now we're definitely finished..."
 msgstr "Ну ось і все, тепер нам точно кінець..."
 
 #. [unit]: id=Addroran, type=Grand Knight
 #. Принц Аддроран IV
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1227
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1227
 msgid "Prince Addroran IV"
 msgstr "Принц Аддроран IV"
 
 #. [unit]: id=Edvar, type=Lieutenant
 #. Принц Едвар
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1249
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1249
 msgid "Prince Edvar"
 msgstr "Принц Едвар"
 
 #. [event]
 #. Не страшіться, селяни. Ми, спадкоємні принци наших Королівств, надійшли заради вашого спасіння!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1388
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1388
 msgid ""
 "Fear not, peasants. We, the hereditary princes of our Kingdoms, have arrived "
 "for your salvation!"
@@ -3208,7 +3208,7 @@ msgstr ""
 
 #. [event]
 #. То є так, проти нашої сяйної могуті не встоїть жоден ворог. Вдячними ви маєте бути нам.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1390
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1390
 msgid ""
 "Indeed, against our radiant might, no foe shall stand. Grateful you ought to "
 "be to us."
@@ -3218,7 +3218,7 @@ msgstr ""
 
 #. [event]
 #. Самі Королі прийшли нам на поміч, я буду вдячним усе життя!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1393
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1393
 msgid ""
 "quietly^<i>The Kings themselves came to our aid, I will be grateful for the "
 "rest of my life!</i>"
@@ -3227,7 +3227,7 @@ msgstr ""
 
 #. [event]
 #. В жетті т'кого не бачив... Усє в сяйних одєжах т' при файній зброі!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1395
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1395
 msgid ""
 "quietly^<i>I ain't never seen the likes of it... All dressed up in shiny "
 "clothes an' carryin' fine weapons!</i>"
@@ -3237,7 +3237,7 @@ msgstr ""
 
 #. [event]
 #. Нарешті, вони покладуть кінець цьому божевіллю. Хай ще з чаклуном розберуться...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1397
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1397
 msgid ""
 "quietly^<i>Finally, they will put an end to this madness. Also let them deal "
 "with our sorcerer...</i>"
@@ -3247,7 +3247,7 @@ msgstr ""
 
 #. [event]
 #. (трохи розлючений) Що ви, селюки, то ви збираєтеся мовчки споглядати нас чи, може, прокажете якісь слова? Хто є вашим старійшиною?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1402
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1402
 msgid ""
 "(angered) What is this, peasants? Are you simply going to stand there "
 "silently and gawk at us, or might you utter some words? Who is your elder?"
@@ -3257,7 +3257,7 @@ msgstr ""
 
 #. [message]
 #. Перелякані селяни розгублено переглядалися між собою, але врешті-решт усі погляди звелися до такого ж наляканого Гараліна.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1407
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1407
 msgid ""
 "The frightened villagers looked at each other in confusion, but in the end "
 "all eyes came to the equally frightened Haralin."
@@ -3267,20 +3267,20 @@ msgstr ""
 
 #. [event]
 #. Гараліне, вони всі дивляться на тебе. Це ти, ти їхній лідер та поводир...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1415
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1415
 msgid "They are all looking at you, Haralin, you are their leader and guide..."
 msgstr ""
 "Гараліне, вони всі дивляться на тебе. Це ти, ти їхній лідер та поводир..."
 
 #. [event]
 #. Але ж мій батько, він...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1422
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1422
 msgid "<i>But my father, he...</i>"
 msgstr "<i>Але ж мій батько, він...</i>"
 
 #. [event]
 #. Ти ж знаєш, що він більше не з нами... А тепер, ім'ям Світла, зберися та твори свою долю!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1424
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1424
 msgid ""
 "You know that he is no longer with us... Now, in the name of the Light, "
 "gather yourself and create your destiny!"
@@ -3290,7 +3290,7 @@ msgstr ""
 
 #. [event]
 #. Пробачте за чекання, Ваша Величносте... Мене звати Гаралін, я... я їхній очільник...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1440
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1440
 msgid ""
 "I apologize for the wait, Your Majesty... My name is Haralin, I'm... I'm "
 "their leader..."
@@ -3300,7 +3300,7 @@ msgstr ""
 
 #. [event]
 #. Дуже добре, Гараліне, ви дуже добре боролися, однак чи зможеш ти назвати хоч одну причину чому я маю зберегти твоє життя?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1442
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1442
 msgid ""
 "Very well, Haralin, you fought most valiantly. However, can you name even a "
 "single reason why I should spare your life?"
@@ -3310,13 +3310,13 @@ msgstr ""
 
 #. [event]
 #. Зберегти?.. Що ви маєте на увазі, мій пане..?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1445
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1445
 msgid "Spare? What do you mean, my lord?"
 msgstr "Зберегти?.. Що ви маєте на увазі, мій пане..?"
 
 #. [then]
 #. Невже гадав, що твої дії загубляться в історії та будуть забуті усіма? Нами усіма було добре побачено як твоє чаклунство, так й оці дивні істоти (вказує своїм перстом на одного з духів).
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1453
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1453
 msgid ""
 "Did you truly think that your actions would be lost to history and forgotten "
 "by all? We all witnessed your sorcery well, as well as these peculiar "
@@ -3328,7 +3328,7 @@ msgstr ""
 
 #. [else]
 #. Невже гадав, що твої дії загубляться в історії та будуть забуті усіма? Нами усіма було добре побачено як твоє чаклунство, так й оті дивні істоти.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1457
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1457
 msgid ""
 "Did you truly think that your actions would be lost to history and forgotten "
 "by all? We all witnessed your sorcery well, as well as those peculiar "
@@ -3339,7 +3339,7 @@ msgstr ""
 
 #. [event]
 #. Схоже, пригоди чаклуна скінчилися... Що ж, мені його трохи шкода, все-таки він нас врятував...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1461
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1461
 msgid ""
 "quietly^<i>It looks like the sorcerer's adventures are over... Well, I feel "
 "a little sorry for him, after all, he saved us...</i>"
@@ -3349,7 +3349,7 @@ msgstr ""
 
 #. [event]
 #. Шкод' хлопчака... Без н'його ми б мертві були.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1463
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1463
 msgid "quietly^<i>Poor lad... Without 'im, we’d be dead fer sure.</i>"
 msgstr "quietly^<i>Шкод' хлопчака... Без н'його ми б мертві були.</i>"
 
@@ -3357,14 +3357,14 @@ msgstr "quietly^<i>Шкод' хлопчака... Без н'його ми б ме
 #. [then]
 #. Я...
 #. Я...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1465
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1465
 #: Chasing_the_Light/scenarios/04_Interlude.cfg:2510
 msgid "I am..."
 msgstr "Я..."
 
 #. [event]
 #. З якої причини нам варто вислуховувати цього мерзенного чаклуна? То є очевидно, що це 'західняцький' поклонник. Віддаймо наказ покінчити з ним, та й все на цьому.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1467
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1467
 msgid ""
 "For what reason should we bother listening to this wretched sorcerer? It is "
 "plain to see that he is a 'Wesfolk' worshipper. Let us give the order to "
@@ -3376,7 +3376,7 @@ msgstr ""
 
 #. [event]
 #. Стримай свій праведний гнів, брате мій. Спала мені на думку гарна ідея, тож вирішено мною й запитати.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1469
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1469
 msgid ""
 "Restrain your righteous fury, my brother. A fine idea has come to me, and so "
 "I am resolved to ask."
@@ -3386,13 +3386,13 @@ msgstr ""
 
 #. [event]
 #. ... Хай буде так.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1471
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1471
 msgid "... Let it be so."
 msgstr "... Хай буде так."
 
 #. [event]
 #. Відповідай, Гараліне, не варто випробовувати Королівське терпіння. Хто ти такий?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1473
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1473
 msgid "Answer me, Haralin, do not test the patience of the Crown. Who are you?"
 msgstr ""
 "Відповідай, Гараліне, не варто випробовувати Королівське терпіння. Хто ти "
@@ -3400,7 +3400,7 @@ msgstr ""
 
 #. [event]
 #. Обирай слова мудро, бо від твоєї відповіді залежить не лише твоє життя, а й навіть те, що лежить далеко поза ним...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1475
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1475
 msgid ""
 "Choose your words wisely, because not only your life, but even what lies far "
 "beyond it depends on your answer..."
@@ -3410,7 +3410,7 @@ msgstr ""
 
 #. [event]
 #. Я... Я — Гаралін — слуга Світла, силою якого я послуговуюся, щоб знищувати 'західняків' та інших мерзенних істот! Мій пане... я використовую свою магію лише заради добра, я не маю нічого спільного з тими темними чаклунами!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1477
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1477
 msgid ""
 "I... I am Haralin — servant of the Light, whose power I use to destroy "
 "'Wesfolk' and other vile creatures! My lord... I use my magic only for good, "
@@ -3422,7 +3422,7 @@ msgstr ""
 
 #. [event]
 #. Гарні слова було сказано тобою, та й я маю в них мало сумніву — бо ж усіма тут було бачено, як відважно боровся ти з істотами темряви. Тому, Гараліне, сьогодні ти не лише вижив, але й здобув мою Королівську ласку — скажи, чого ти бажаєш за службу при мені?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1479
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1479
 msgid ""
 "Fine words have been spoken by you, and I hold little doubt in them—for all "
 "here have witnessed how bravely you fought the creatures of darkness. "
@@ -3436,7 +3436,7 @@ msgstr ""
 
 #. [event]
 #. Брате, чи ти певен, що тобі потрібен цей селюк? Це чаклунство дуже схоже на...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1481
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1481
 msgid ""
 "quietly^<i>Brother, are you certain you need this peasant? This sorcery "
 "looks very much like...</i>"
@@ -3446,7 +3446,7 @@ msgstr ""
 
 #. [event]
 #. Мені зрозумілі твої почуття, брате мій, але настав той час, що кожна сила може знадобитися. І сила цього чоловіка, вона... надзвичайно дивна, надприродня, але все ж потрібна нам, бо нашим Королівстам доводиться мати справу з надприродним — з живими мерцями.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1483
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1483
 msgid ""
 "quietly^<i>I understand your feelings, my brother, but the time has come "
 "when every power may prove necessary. And the power of this man... it is "
@@ -3460,7 +3460,7 @@ msgstr ""
 
 #. [event]
 #. Гаразд, я поступлюся тобі брате, бо ти все ж є спадкоємцем Південної Бухти, однак не забудь вспом'янути мої слова, коли трапиться щось лихе.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1485
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1485
 msgid ""
 "quietly^<i>Very well, I will yield to you, brother, for you are, after all, "
 "the heir to the Southbay. But do not forget my words when something ill "
@@ -3472,12 +3472,12 @@ msgstr ""
 
 #. [event]
 #. Цього не станеться. То що, Гараліне, чого серце твоє бажає?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1487
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1487
 msgid "quietly^<i>That will not happen.</i>"
 msgstr "quietly^<i>Цього не станеться.</i>"
 
 #. [event]
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1487
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1487
 msgid ""
 "\n"
 "So, Haralin, what does your heart desire?"
@@ -3487,13 +3487,13 @@ msgstr ""
 
 #. [event]
 #. Для мене це честь, мій пане, але... я мушу відмовитися.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1490
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1490
 msgid "I am honored, my lord, but... I must decline."
 msgstr "Для мене це честь, мій пане, але... я мушу відмовитися."
 
 #. [event]
 #. Що?! Невже вистачило тобі нахабності перечити самому Спадкоємцю, дурню?!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1492
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1492
 msgid ""
 "What?! Did you truly have the audacity to defy the Heir himself, you fool?!"
 msgstr ""
@@ -3501,13 +3501,13 @@ msgstr ""
 
 #. [event]
 #. От тепер ми всі точно покійники...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1494
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1494
 msgid "quietly^<i>Now we are all dead for sure...</i>"
 msgstr "quietly^<i>От тепер ми всі точно покійники...</i>"
 
 #. [event]
 #. Гараліне, твій шлях зрозумілий, однак він незрозумілий їм. Ім'я Світла, скажи їм, чого бажає твоє серце!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1496
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1496
 msgid ""
 "Haralin, your path is clear, but they do not understand it. In the name of "
 "Light, tell them what your heart desires!"
@@ -3517,7 +3517,7 @@ msgstr ""
 
 #. [event]
 #. Ні-ні, ні в якому разі, Ваша величносте!.. Моя магія потребує самотності та відданості, Світло не потерпить... гучних збіговиськ. Тому я прошу лише тиху місцину, де я б далі зміг вивчати шлях Світла і... навчити йому інших, вам потрібна ця сила для боротьби з мерцями, мій пане.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1498
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1498
 msgid ""
 "No, no, no way, Your Majesty! My magic requires solitude and devotion, the "
 "Light will not tolerate... noisy gatherings. So I ask only for a quiet place "
@@ -3531,7 +3531,7 @@ msgstr ""
 
 #. [event]
 #. Що ж, вже покраще буде це, я все ж виявлю ласку та погоджуся, але скажи — чи не будуть учні твої теж усамітнюватися, замість служби Королям?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1500
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1500
 msgid ""
 "Very well, this is somewhat better. I shall show mercy and agree. But tell "
 "me — will your disciples, too, retreat into seclusion rather than serve the "
@@ -3542,7 +3542,7 @@ msgstr ""
 
 #. [event]
 #. Я... я не знаю, мій пане. Кожна людина має свій шлях, тож я певний, що знайдуться і такі, й інші.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1502
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1502
 msgid ""
 "I... I don't know, my lord. Every man has his own way, so I'm sure there "
 "will be some, and some others."
@@ -3552,7 +3552,7 @@ msgstr ""
 
 #. [event]
 #. Гаразд, Гараліне, хоч це й не те зовсім, що почути хотілося нам, проте, як на мою Королівську думку, варто спробувати. Однак обговорено буде все пізніше — наразі маємо прогнати ворогів! За мною, військо, ти, Гараліне, також!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1504
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1504
 msgid ""
 "Though this is not exactly what we wished to hear, in my Royal opinion, it "
 "is worth a try. However, all will be discussed later — right now, we must "
@@ -3565,13 +3565,13 @@ msgstr ""
 
 #. [event]
 #. Ось і все, хотів би я... щоб мій батько побачив нашу перемогу...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1595
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1595
 msgid "That's all, I wish my father could see our victory..."
 msgstr "Ось і все, хотів би я... щоб мій батько побачив нашу перемогу..."
 
 #. [event]
 #. Хай би що я не думав про твоє чаклунство, але впевнений, що він пишався б тобою...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1597
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1597
 msgid ""
 "Whatever I think of your witchcraft, I'm sure he would be proud of you..."
 msgstr ""
@@ -3580,13 +3580,13 @@ msgstr ""
 
 #. [then]
 #. Але як щодо мене, що мені робити тепер?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1614
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1614
 msgid "But what about me, what should I do now?"
 msgstr "Але як щодо мене, що мені робити тепер?"
 
 #. [then]
 #. Ім'ям Світла, що ти маєш на увазі? Хіба ти, як і інші духи, не маєш повернутися у потойбіччя?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1616
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1616
 msgid ""
 "In the name of Light, what do you mean? Don't you, like other spirits, have "
 "to return to the afterlife?"
@@ -3596,7 +3596,7 @@ msgstr ""
 
 #. [then]
 #. Хіба? То, може, підкажеш як це зробити? Я не відчуваю нічого, що може допомогти.
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1618
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1618
 msgid ""
 "Really? So maybe you can tell me how to do it? I don't feel anything that "
 "can help."
@@ -3606,31 +3606,31 @@ msgstr ""
 
 #. [then]
 #. Хай помилує нас Світло, невже...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1620
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1620
 msgid "May the Light have mercy on us, can it be..."
 msgstr "Хай помилує нас Світло, невже..."
 
 #. [then]
 #. ... всі, кого ти повернув, Гараліне, застрягли тут навічно?
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1623
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1623
 msgid "... everyone you brought back, Haralin, are they stuck here forever?"
 msgstr "... всі, кого ти повернув, Гараліне, застрягли тут навічно?"
 
 #. [then]
 #. (хапається за голову) Ні-ні, це неможливо...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1625
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1625
 msgid "(grabbing his head) No-no, it's impossible..."
 msgstr "(хапається за голову) Ні-ні, це неможливо..."
 
 #. [then]
 #. Все можливо, Гараліне...
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1627
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1627
 msgid "Everything is possible, Haralin..."
 msgstr "Все можливо, Гараліне..."
 
 #. [then]
 #. Що це ти одразу похнюпився? Мені варто було б це робити, все-таки це мене перетворили на істоту з казок. Але хай як там — мені довподоби, що я зможу затриматися тут та побачити, хто переможе в цій війні!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1629
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1629
 msgid ""
 "Why did you frown at once? I should be doing that, after all, I'm the one "
 "who was turned into a creature from fairy tales. But anyway, I'm glad I can "
@@ -3642,13 +3642,13 @@ msgstr ""
 
 #. [then]
 #. ІМ'ЯМ СВІТЛА, Я КЛЯНУСЯ НІКОЛИ НЕ ВИКОРИСТОВУВАТИ ЦЕ ЗАКЛЯТТЯ!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1632
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1632
 msgid "IN THE NAME OF THE LIGHT, I SWEAR TO NEVER USE THIS SPELL!"
 msgstr "ІМ'ЯМ СВІТЛА, Я КЛЯНУСЯ НІКОЛИ НЕ ВИКОРИСТОВУВАТИ ЦЕ ЗАКЛЯТТЯ!"
 
 #. [then]
 #. (знизує 'плечима') Ну як хочеш, а тепер нам час йти за Принцем, Гараліне!
-#: Chasing_the_Light/scenarios/03_Despair.cfg:1634
+#: Chasing_the_Light/scenarios/03_Coronach.cfg:1634
 msgid ""
 "(shrugging its 'shoulders') As you wish, but now it's time to follow the "
 "Prince, Haralin!"

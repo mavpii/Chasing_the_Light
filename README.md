@@ -51,8 +51,8 @@ Peaceful life of the Green Isle's inhabitants turned into a nightmare in an inst
 
 ### Chapter 1: First Omen
 - 01_Overture✔                                                                                                                                      
-- 02_Invasion✔                                                                                                                                      
-- 03_Despair✔ 
+- 02_Nocturne✔                                                                                                                                      
+- 03_Coronach✔ 
 ### Chapter 2: Inner Doubts                                                                                                                                     
 - 04_Interlude✔                                                                                                                                      
 - 04x_Southbay✔                                                                                                                                      
@@ -60,17 +60,24 @@ Peaceful life of the Green Isle's inhabitants turned into a nightmare in an inst
 - 06_Miscreants✔                                                                                                                              
 - 07_Scarhane✔                                                                                                                                        
 - 08_Quiescence✔
-### Chapter 3: Interrupted Cadence                                                                                                                                 
+### Chapter 3: Broken Cadence                                                                                                                                 
 - 09_Stormvale✔                                                                                                                             
 - 10_Unison🔁️                                                                                                                                
 - 11_Dissonance🔁️
 - 12_Refrain🔁️
 - 12x_Accord🔁
 - 13_Succour🔁
-- 14_Requiem🔁
+- 14_Valour🔁
 ### Chapter 4: (TBD)
-- 15_Guile
-- 16_Deceivers
-- 17_Gambit
-- 18_Lenvan
-- 19_Temple_in_the_Deep
+- S14_TBD. Зустріч H+F та A
+- S15_Stowaways
+- S16_Gambit
+- S16x_Revelations
+- S17_Blackmore
+- S18_Deceivers
+- S19_Lenvan
+- S20_Temple_in_the_Deep
+- S20x_Epilogue
+
+
+
