@@ -1,0 +1,1029 @@
+DOLMANNUMBIL — removed content
+Line numbers are approximate, they point to where the block stood when it was cut.
+
+
+############################################################
+# scenarios/05_Aftermath.cfg
+############################################################
+
+=== line 380 | met_wose var
+		{VARIABLE met_wose _"false"}
+
+=== line 1158 | {CTL_REACTION} WOSE
+                    (#po: Ще двоногих лише більше нечистих ми під землею знайшли в будівлі. Коріння наше вас сокрушить...
+			        {SPEAK Dolmannumbil _"More of the two-legged unclean, beneath the ground in structure of humans, we have found. Crush you, our roots will..."}) #wose
+
+=== line 1290 | reaction elseif
+	[elseif]
+	[variable]
+	name=unit.id
+	equals=Dolmannumbil
+	[/variable]
+	[then]
+	#po: Двоногих справи не обходять нас, ізийди тож дух нечистий...
+	{SPEAK unit _"Two-legged matters, ours they do not concern, depart, spirit unclean, you must..."}
+	[/then]
+	[/elseif]
+
+=== line 1365 | reaction elseif
+	[elseif]
+	[variable]
+	name=unit.id
+	equals=Dolmannumbil
+	[/variable]
+	[then]
+	#po: Двоногих справи не обходять нас, ізийди тож дух нечистий...
+	{SPEAK unit _"Two-legged matters, ours they do not concern, depart, spirit unclean, you must..."}
+	[/then]
+	[/elseif]
+
+=== line 1439 | reaction elseif
+	[elseif]
+	[variable]
+	name=unit.id
+	equals=Dolmannumbil
+	[/variable]
+	[then]
+	#po: Двоногих справи не обходять нас, ізийди тож дух нечистий...
+	{SPEAK unit _"Two-legged matters, ours they do not concern, depart, spirit unclean, you must..."}
+	[/then]
+	[/elseif]
+
+=== line 1512 | reaction elseif
+	[elseif]
+	[variable]
+	name=unit.id
+	equals=Dolmannumbil
+	[/variable]
+	[then]
+	#po: Двоногих справи не обходять нас, ізийди тож дух нечистий...
+	{SPEAK unit _"Two-legged matters, ours they do not concern, depart, spirit unclean, you must..."}
+	[/then]
+	[/elseif]
+
+=== line 1563 | reaction elseif
+	[elseif]
+	[variable]
+	name=unit.id
+	equals=Dolmannumbil
+	[/variable]
+	[then]
+	#po: Деревам не тільки двоногі шкодять, вони не лиш їх рубають, свій також рід.
+	{SPEAK unit _"Not only to the two-legged, the trees suffer, harm they do, their kind, too, they cut."}
+	[/then]
+	[/elseif]
+
+=== line 1611 | wose appears
+	##################
+	## WOSE APPEARS ##
+	##################
+	[event]
+	name=turn 7
+	
+	[remove_shroud]
+	[filter_side]
+        side=1,2
+    [/filter_side]
+        x=48
+		y=1
+        radius=5
+    [/remove_shroud]
+	
+	[lift_fog]
+        [filter_side]
+            side=1,2
+        [/filter_side]
+        x,y=48,1
+        radius=5
+    [/lift_fog]
+	
+    [unit]
+        id=Dolmannumbil
+		#ifdef EASY
+		type=Wose Shaman
+		#endif
+		#ifdef NORMAL
+		type=Wose
+		#endif
+		#ifdef HARD
+		type=Wose
+		#endif
+        side=1
+		facing=sw
+		name= _ "Dolmannumbil"
+		unrenamable=yes
+        x=46
+        y=2
+		[modifications]
+            {TRAIT_LOYAL}
+        [/modifications]
+    [/unit]
+	
+	[modify_unit]
+		[filter]
+		    id=Dolmannumbil
+		[/filter]
+		profile="portraits/woses/ancient-wose.png"
+	[/modify_unit]
+	
+	[store_unit]
+        [filter]
+            id=Dolmannumbil
+        [/filter]
+        variable=wose_type
+    [/store_unit]
+	
+	[hide_unit]
+	id=Dolmannumbil
+	[/hide_unit]
+	
+	[remove_shroud]
+	[filter_side]
+        side=1,2
+    [/filter_side]
+        x=48
+		y=1
+        radius=5
+    [/remove_shroud]
+	
+	[move_unit_fake]
+		type=$wose_type.type
+		side=1
+		x=48,47,46
+		y=1,1,2
+    [/move_unit_fake]
+	
+	{CLEAR_VARIABLE wose_type}
+	
+	[unhide_unit]
+	id=Dolmannumbil
+	[/unhide_unit]
+	
+	#po: Відчуваємо мудрого двоногого ми, йти варто до нього тож, по шляху ми дерев розсіватимемо семена також.
+	{SPEAK Dolmannumbil _"Feel the wise two-legged, we do, go to him we must, along the path, seeds of trees we shall plant."}
+	
+	{MILESTONE wose yes}
+	
+	[/event]
+	
+
+=== line 1722 | wose attacks undead, wose sighted by bandits
+	#########################
+	## WOSE ATTACKS UNDEAD ##
+	#########################
+	[event]
+		name=attack
+		[filter]
+            id=Dolmannumbil
+        [/filter]
+		[filter_second]
+		    race=undead
+		[/filter_second]
+		#po: Наше сокрушить коріння двоногих нечествих, мудрий двоногий вас про бо ж казав.
+		{SPEAK unit _"Crush of the evil two-legged, ours will roots, the wise two-legged spoke of you, yes."}
+	[/event]
+	
+	########################
+	## WOSE SIGHTED EVENT ##
+	########################
+	[event]
+        name=sighted
+        [filter]
+            id=Dolmannumbil
+        [/filter]
+        [filter_second]
+            side=6
+        [/filter_second]
+		[if]
+		[variable]
+            name=bandits_friendly
+            equals=false
+        [/variable]
+		[then]
+		
+		[if]
+		[variable]
+            name=second_unit.id
+            equals=Penella
+        [/variable]
+		[then]
+		#po: Ще жива дерев'янка тут, що за радість. Гей, хлопці, рубайте його — сьодні в хаті буде тепло!
+		{SPEAK second_unit _"Breathin' wood round here, what a joy. Hey, lads, chop it down — we'll have a warm house tonight!"}
+		[/then]
+		[else]
+		#po: Це шо живе дерево? Що нам робити з цим, Пенелло?
+        {SPEAK second_unit _"What's this, a livin' tree? What do we do with it, Penella?"}
+		#po: Та рубайте цю штуку — сьодні розведемо файне багаття та їжу посмажимо!
+		{SPEAK Penella _"Just chop the thing down — we'll make a fine bonfire tonight an' cook ourselves a proper meal!"}
+		[/else][/if]
+		
+		#po: Вибір нерозумний, двоногі, зробили ви. Наше каратиме вас коріння.
+		{SPEAK Dolmannumbil _"A foolish choice, two-legged, you made. The roots of ours will punish you."}
+		
+		[/then]
+		[else]
+		
+		[if]
+		[variable]
+            name=second_unit.id
+            equals=Penella
+        [/variable]
+		[then]
+		#po: Тут якась жива дерев'янка. Не чіпайте його поки, хлопці, походу воно з нашими 'друзями'.
+		{SPEAK second_unit _"There's some livin' wood here. Don't touch it just yet, lads; looks like it's with our 'friends'."}
+		[/then]
+		[else]
+		#po: Це шо живе дерево? Що нам робити з цим, Пенелло?
+        {SPEAK second_unit _"What's this, a livin' tree? What do we do with it, Penella?"}
+		#po: Походу воно з нашими 'друзями', тому поки не чіпайте.
+		{SPEAK Penella _"Looks like it's with our 'friends', so leave it be for now."}
+		[/else][/if]
+		
+		
+		[/else][/if]
+    [/event]
+	
+
+=== line 1804 | side 1 sighted: not wose filter
+			[not]
+			id=Dolmannumbil
+			[/not]
+
+=== line 1853 | wose meets Haralin / Daeola
+	########################
+	## WOSE MEETS HARALIN ##
+	########################
+	[event]
+	name=moveto
+    first_time_only=no
+    [filter]
+        id=Dolmannumbil,Haralin
+    [/filter]
+	
+	[if]
+	[have_unit]
+	id=Dolmannumbil
+	[/have_unit]
+	[then]
+	
+	[lua]
+    code= <<
+    local haralin_unit = (wesnoth.units.find_on_map({id = "Haralin"})) [1]
+	local wose_unit = (wesnoth.units.find_on_map({id = "Dolmannumbil"})) [1]
+	wml.variables["distance_between_wose_and_daeola"] = wesnoth.map.distance_between(haralin_unit.x, haralin_unit.y, wose_unit.x, wose_unit.y)
+    >>
+    [/lua]
+	
+	[if]
+	[variable]
+        name=distance_between_wose_and_daeola
+        less_than=10
+    [/variable]
+	[and]
+	[variable]
+        name=met_wose
+        equals=false
+    [/variable]
+	[/and]
+	[then]
+	
+	#po: Ім'ям Світла, шановний Долманнумбіле, хіба лісовики не прив'язані до Древнього лісу, що ви тут робите?
+	{SPEAK Haralin _"In the name of Light, dear Dolmannumbil, aren't the woses tied to the Oldwood, what are you doing here?"}
+	#po: Рушили у подорож ми, світ озеленити щоб, мудрий двоногий. Довкола зла бачено багато нами, приєднаємося до тебе, сяйва шляхом йдеш ж бо та дерев другом є.
+	{SPEAK Dolmannumbil _"Embarked on a journey, we have, to green the world, wise two-legged. Much evil seen by us, to you we join, on the path of light you walk, a friend to trees, you are."}
+	#po: Клянуся Світлом, я маю сумніви щодо правильності цього рішення, однак все ж добре, що ви вирішили приєднатися — нам не вистачає вашої сили.
+	{SPEAK Haralin _"I have my doubts about this decision, but it is still good that you have decided to join us - we need your knowledge and strength."}
+	
+	[set_variable]
+        name=met_wose
+        value=_ "true"
+    [/set_variable]
+	
+	[/then]
+	[else]
+	    [allow_undo][/allow_undo]
+	[/else][/if]
+	[/then][/if]
+	[/event]
+	
+	#######################
+	## WOSE MEETS DAEOLA ##
+	#######################
+	[event]
+	name=moveto
+    first_time_only=no
+    [filter]
+        id=Dolmannumbil,Daeola
+    [/filter]
+	
+	[if]
+	[have_unit]
+	id=Dolmannumbil
+	[/have_unit]
+	[and]
+	[have_unit]
+	id=Daeola
+	[/have_unit]
+	[/and]
+	[then]
+	
+	[lua]
+    code= <<
+    local daeola_unit = wesnoth.units.find_on_map({id = "Daeola"}) [1]
+	local wose_unit = wesnoth.units.find_on_map({id = "Dolmannumbil"}) [1]
+	wml.variables["distance_between_wose_and_daeola"] = wesnoth.map.distance_between(daeola_unit.x, daeola_unit.y, wose_unit.x, wose_unit.y)
+    >>
+    [/lua]
+	
+	[if]
+	[variable]
+        name=distance_between_wose_and_daeola
+        less_than=10
+    [/variable]
+	[and]
+	[variable]
+        name=met_wose
+        equals=false
+    [/variable]
+	[/and]
+	[then]
+	
+	#po: Пане лісовику, що це ви робите так далеко від рідного лісу?
+	{SPEAK Daeola _"Sir wose, what are you doing so far from your beloved woods?"}
+	#po: Ми як казали і, в подорож рушили, світ озеленити щоб, двоного. Мудрий двоногий сяйва шляхом йде поки, до нього ми приєднаємося тож.
+	{SPEAK Dolmannumbil _"As spoken, so we have traveled, the world to green, two-legged. The wise two-legged walks the path of light, to him we will join, yes."}
+	#po: Чудово, що ви на нашій стороні, пане! Разом з вами ми точно переможемо цих нечестивих некромантів!
+	{SPEAK Daeola _"It's great to have you on our side, sir! Together we will surely defeat these wicked necromancers!"}
+	
+	[set_variable]
+        name=met_wose
+        value=_ "true"
+    [/set_variable]
+	
+	[/then]
+	[else]
+	    [allow_undo][/allow_undo]
+	[/else][/if]
+	[/then][/if]
+	[/event]
+	
+
+=== line 2868 | clear met_wose
+	{CLEAR_VARIABLE met_wose}
+
+=== line 2885 | herodeath call
+	{HERODEATH_DOLMANNUMBIL}
+
+
+############################################################
+# scenarios/06_Miscreants.cfg
+############################################################
+
+=== line 424 | S6 prestart recall
+        {RECALL_LOYAL Dolmannumbil 5 32}
+		{MODIFY_UNIT id=Dolmannumbil facing ne}
+		
+
+=== line 1204 | S6 opening: bandit mocks walking tree
+		[if]
+		[have_unit]
+		id=Dolmannumbil
+		[/have_unit]
+		[then]
+		[message]
+		x,y=13,33
+		#po: Шче нє забувай про живоє дєрєво!
+		message= _"Oh, an' don't forget the walkin' tree!"
+		[/message]
+		[/then][/if]
+
+=== line 1255 | S6 opening: Daeola and wose at exit
+		##Даеола йде до виходу з копальні, її зупиняє лісовик
+		[if]
+		[have_unit]
+		id=Dolmannumbil
+		[/have_unit]
+		[then]
+		[move_unit]
+		id=Daeola
+		to_x,to_y=4,33
+		[/move_unit]
+		
+		#po: Спрагу відчуваємо до Сонця ми, під землі не були покровом бо ж ніколи...
+		{SPEAK Dolmannumbil _"Thirst for the Sun, we feel, under earth's cover never we were..."}
+		{MODIFY_UNIT id=Daeola facing ne}{DELAY 500}
+		#po: Тримайтеся, пане лісовику! Якщо Вчитель привів нас сюди, це найкраще, що могло з нами статися. Я вірю, що все буде добре — завдяки йому ми зовсім незабаром побачимо Сяйво!
+		{SPEAK Daeola _"Hold on, sir wose! If Teacher brought us here, it's the best thing that could have happened to us. I believe that everything will be fine — thanks to him we will see the Light again very soon!"}
+		[/then][/if]
+
+=== line 2373 | {CTL_REACTION_SECOND} WOSE
+        (#po: Мандруємо з людьми ми, що з вами роду одного є, не ворогими ми то...
+		{SPEAK Dolmannumbil _"With the two-legged we travel, of your kind some are, not enemi-..."}) #wose тому.
+
+=== line 2643 | {CTL_REACTION} WOSE
+	(#po: Людську ми річ бачимо, знаємо дерев не для знаряддя це ж бо.
+	{SPEAK Dolmannumbil _"Thing of the two-legged we see, know we do, trees not for tools this are..."}) #wose
+
+=== line 2676 | {CTL_REACTION} WOSE
+	(#po: Двоногий річ як хоче двоногого, нас не обходить то це.
+	{SPEAK Dolmannumbil _"Two-legged thing if of two-legged's wants, not our concern, this is."}
+	#po: Д'рев'яний мужик дєло каже... Як нє разумєєш, то й не лізь. А я шо, я цєй штукай буду в ворагів кидати!
+	{SPEAK Juangh _"The wooden fella's talkin' sense... If ye don't get it, don't stick yer nose in! Me? I'll be throwin' this thing at enemies!"}) #wose
+
+=== line 2753 | {CTL_REACTION} WOSE
+	(#po: З роду деревного руками зроблено двоногих це, відчуваємо тому жаль ми...
+	{SPEAK Dolmannumbil _"Of tree-kin by hands made, this of the two-legged is, sorrow we feel, yes..."}) #wose
+
+=== line 2780 | {CTL_REACTION} WOSE
+	(#po: Двоногий не зрушить цей нікуди вже, багатоногі вбили ж його бо.
+	{SPEAK Dolmannumbil _"Move this two-legged no longer will, many-legged have slain him, yes."}) #wose
+
+=== line 2830 | {CTL_REACTION} WOSE
+        (#po: Мудрий двоногий глянути має, свиток на підлозі бо лежить.
+		{SPEAK Dolmannumbil _"The wise two-legged must look, on the floor scroll lies, yes."}) #wose
+
+=== line 2866 | {CTL_REACTION} WOSE
+            (#po: Камінь живий йде про мова, зустрічали такий ми бо.
+			{SPEAK Dolmannumbil _"A living stone is spoken of, such met we have before, yes."}) #wose
+
+=== line 2887 | {CTL_REACTION} WOSE
+            (#po: Невідомий слів цих нам сенс. Статуї таке що та роблять не під Сонцем що?
+			{SPEAK Dolmannumbil _"Unknown, the meaning of these words to us is. A statue, what is, and why beneath the Sun, not?"}) #wose
+
+=== line 2925 | {CTL_REACTION} WOSE
+        (#po: Мудрий двоногий глянути має, свиток на підлозі бо лежить.
+		{SPEAK Dolmannumbil _"The wise two-legged must look, on the floor scroll lies, yes."}) #wose
+
+=== line 2950 | {CTL_REACTION} WOSE
+            (#po: Двоногий коли двоного жере, бути так не має, світ увесь каже так бо.
+			{SPEAK Dolmannumbil _"Two-legged when two-legged devours, not to be, this should. The whole world says so, yes."}) #wose
+
+=== line 2981 | {CTL_REACTION} WOSE
+            (#po: Двоногий коли двоного жере, бути так не має, світ увесь каже так бо.
+			{SPEAK Dolmannumbil _"Two-legged when two-legged devours, not to be, this should. The whole world says so, yes."}) #wose
+
+=== line 3031 | {CTL_REACTION} WOSE
+        (#po: Мудрий двоногий глянути має, свиток на підлозі бо лежить.
+		{SPEAK Dolmannumbil _"The wise two-legged must look, on the floor scroll lies, yes."}) #wose
+
+=== line 3099 | {CTL_REACTION} WOSE
+        (#po: Мертвий черговий тут двоногий лежить. Мудрий двоногий глянути має, того свиток в руках бо.
+		{SPEAK Dolmannumbil _"Another dead two-legged here lies. The wise two-legged must look, a scroll in his hands, holds he."}) #wose
+
+=== line 3163 | {CTL_REACTION} WOSE
+        (#po: Двоногих нечестивих і в землі тут повно, осквернена бо ж земля була певно.
+		{SPEAK Dolmannumbil _"Of unclean two-legged, the cave is full here, corrupted it was, surely."}) #wose
+
+=== line 3220 | {CTL_REACTION} WOSE
+        (#po: Мудрий двоногий глянути має, свиток на підлозі бо лежить.
+		{SPEAK Dolmannumbil _"The wise two-legged must look, on the floor scroll lies, yes."}) #wose
+
+=== line 3251 | {CTL_REACTION} WOSE
+        (#po: Темною людей Острову цього доля є, вас 'західняки' ці звані так зрубали багато...
+		{SPEAK Dolmannumbil _"The fate dark of this Isle's humans is, 'Wesfolk' they called, many they chopped down..."}) #wose
+
+=== line 3366 | {CTL_REACTION} WOSE
+        (#po: Бачимо людьське знаряддя ми бо, каміння трохи золотого також є.
+		{SPEAK Dolmannumbil _"Tool of the two-legged we see, a little gold stone as well, yes."}) #wose
+
+=== line 3523 | {CTL_REACTION} WOSE
+        (#po: Мудрий двоногий глянути має, сувій на підлозі бо лежить.
+		{SPEAK Dolmannumbil _"The wise two-legged must look, on the floor scroll lies, yes."}) #wose
+
+=== line 3650 | {CTL_REACTION} WOSE
+        (#po: Мудрий двоногий глянути має, свиток на підлозі бо лежить.
+		{SPEAK Dolmannumbil _"The wise two-legged must look, on the floor scroll lies, yes."}) #wose
+
+=== line 3686 | {CTL_REACTION} WOSE
+            (#po: В глибини далі землі тікати нерозумний є то вибір. Бачимо ми, було і справді помилкою це тепер.
+			{SPEAK Dolmannumbil _"Into the earth depths of to flee, a foolish choice that is. We see now, a mistake it was, yes."}) #wose
+
+=== line 3716 | {CTL_REACTION} WOSE
+            (#po: В глибини далі землі тікати нерозумний є то вибір.
+			{SPEAK Dolmannumbil _"Into the earth depths of to flee, a foolish choice that is."}) #wose
+
+=== line 3767 | {CTL_REACTION} WOSE
+        (#po: Харчів тут ваших частина є, але й виріб цей малий ліса був частиною живою, двоногими жорстокими умертвлений був з топорами.
+		{SPEAK Dolmannumbil _"Some of your food is here, yes, but creation this small once was part of the forest living, cruel two-legged with axes slain it have."}
+		#po: Пане лісовику, більшість наших хатин та речей зроблено саме з дерева. Тоді ви, певно, вважаєте всіх людей жорстокими?
+		 {SPEAK Daeola _"Sir wose, most of our huts and things are made of wood. Then you must think that all people are cruel?"}
+		 #po: Перейняла від мудрого двоногого мудрості ти частину, бачимо ж бо ми. Праліс ріс зелений по Острову усьому, його від того назва й, з гострим металом не лишили люди ваші нічого майже проте...
+		 {SPEAK Dolmannumbil _"Wisdom, a part of it from the wise two-legged you have taken, see it we do. Oldwood green upon all the Isle once grew, its name from this it had, but sharp metal with people of yours nothing left nearly of it..."}) #wose
+
+=== line 3829 | {CTL_REACTION} WOSE
+        (#po: Виріб цей малий ліса був частиною живою, двоногими жорстокими умертвлений був з топорами.
+		{SPEAK Dolmannumbil _"Creation this small once was part of the forest living, cruel two-legged with axes slain it have."}
+		#po: Пане лісовику, більшість наших хатин та речей зроблено саме з дерева. Тоді ви, певно, вважаєте всіх людей жорстокими?
+		 {SPEAK Daeola _"Sir wose, most of our huts and things are made of wood. Then you must think that all people are cruel?"}
+		 #po: Перейняла від мудрого двоногого мудрості ти частину, бачимо ж бо ми. Праліс ріс зелений по Острову усьому, його від того назва й, з гострим металом не лишили люди ваші нічого майже проте...
+		 {SPEAK Dolmannumbil _"Wisdom, a part of it from the wise two-legged you have taken, see it we do. Oldwood green upon all the Isle once grew, its name from this it had, but sharp metal with people of yours nothing left nearly of it..."}) #wose
+
+=== line 3893 | {CTL_REACTION} WOSE
+            (#po: Дихання відчуваємо ми вогню, маємо тому відійти, не згоріти щоб бо.
+			{SPEAK Dolmannumbil _"Breath of fire we feel, away we must go, to not burn, yes."}) #wose
+
+=== line 4099 | {CTL_REACTION_SECOND} WOSE
+        (#po: Двоногих бачимо нечистих ми, мудрий двоногих робитимеш ж що ти?
+		{SPEAK Dolmannumbil _"Two-legged unclean we see, wise two-legged, what shall you do?"}
+		#po: Ми маємо рухатися в глибини цієї печери, шановний Долманнумбіле. Але, якщо мерці продовжать гонитву, клянуся Світлом — ми потрощимо їх на крихти!
+		 {SPEAK Haralin _"We must move into the depths of this cave, honored Dolmannumbil. But if the undead continue to chase us, I swear by the Light, we will crush them to pieces!"}) #wose
+
+=== line 4207 | {CTL_REACTION_SECOND} WOSE
+        (#po: Двоногих бачимо ми прозорих повітрі у що літають. Мудрий двоногий, їх ти укорінити маєш певно.
+		{SPEAK Dolmannumbil _"Two-legged we see, transparent, flying in the air. Wise two-legged, root them down surely must you."}) #wose
+
+=== line 4249 | {CTL_REACTION_SECOND} WOSE
+        (#po: Бачимо істот ми підземних, бути вони не мають тут проте.
+		{SPEAK Dolmannumbil _"Creatures below the earth see we, yet they here not should be."}) #wose
+
+=== line 4376 | {CTL_REACTION} WOSE
+            ([message]
+			     speaker=Dolmannumbil
+				 image=$unit.profile + "~GS()"
+				 #po: Корінн-... *хрусь*
+				 message= _"Roo-... *crack*"
+			 [/message]) #wose
+
+=== line 4462 | {CTL_REACTION_SECOND} WOSE
+            ([message]
+			     speaker=Dolmannumbil
+				 image=$unit.profile + "~GS()"
+				 #po: Корінн-... *хрусь*
+				 message= _"Roo-... *crack*"
+			 [/message]) #wose
+
+=== line 4539 | {CTL_REACTION_SECOND} WOSE
+        (#po: Бачимо істот ми багатоногих, на двоногих не схожі вони.
+		{SPEAK Dolmannumbil _"Many-legged beings see we, two-legged they are not alike."}) #wose
+
+=== line 4572 | {CTL_REACTION_SECOND} WOSE
+        (#po: Гілки ми бачимо білі, між собою переплетені вони. Не дерево це однак.
+		{SPEAK Dolmannumbil _"White branches we see, entwined they are. Yet tree not, this is."}) #wose
+
+=== line 4624 | {CTL_REACTION_SECOND} WOSE
+        (#po: Не розуміємо призначення ми цієї кімнати, тримали паростків тут гнилих хіба що.
+		{SPEAK Dolmannumbil _"Of this place purpose, understand we do not. Kept, rotting saplings, perhaps here..."}) #wose
+
+=== line 4642 | {CTL_REACTION_SECOND} WOSE
+        (#po: Не розуміємо призначення ми цієї кімнати, тримали паростків тут гнилих хіба що.
+		{SPEAK Dolmannumbil _"Of this place purpose, understand we do not. Kept, rotting saplings, perhaps here..."}) #wose
+
+=== line 4691 | {CTL_REACTION_SECOND} WOSE
+                (#po: Нерохумими здаються істоти ці, живі проте вони. Мудрий двоногий, чому ти знати маєш.
+				{SPEAK Dolmannumbil _"Unmoving these seem creatures, yet living they are. Wise two-legged, why you know must."}) #wose
+
+=== line 4730 | {CTL_REACTION_SECOND} WOSE
+                (#po: Неживими ці є істоти, рухаються проте вони. Мудрий двоногий, чому ти знати маєш.
+				{SPEAK Dolmannumbil _"Lifeless these beings are, yet move they do. Wise two-legged, why you know must."}) #wose
+
+=== line 4810 | {CTL_REACTION} WOSE
+            (#po: Мудрий двоногий, шлях відчуваємо правильний ми далі.
+			{SPEAK Dolmannumbil _"Wise two-legged, we the path feel, the right one it is."}) #wose
+
+=== line 4882 | S6 leaving mines: wose comment
+	[if]
+	[have_unit]
+	id=Dolmannumbil
+	[/have_unit]
+	[then]
+	#po: Далі все й далі світла від йдемо ми, коріння відчувати наше слабкість почало тож.
+	{SPEAK Dolmannumbil _"Light from further and further go we, begin our roots to feel weak, yes..."}
+	#po: Ім'ям Світла, шановний Долманнумбіле, не варто вам було покидати Древній ліс, проте якщо ви вже тут, ми маємо рухатися далі та сподіватися, що підземні потвори не переслідуватимуть нас.
+	{SPEAK Haralin _"In the name of Light, honored Dolmannumbil, you shouldn't have left the Oldwood, but since you are here, we must move on and hope that the underground monsters will not pursue us."}
+	[/then][/if]
+
+=== line 4974 | put_to_recall_list exclusion
+		    id=Haralin,Daeola,Asa,Zeham,Juangh,Dolmannumbil
+
+=== line 5038 | S6 ending: wose teleport
+	[teleport]
+	    [filter]
+		id=Dolmannumbil
+		[/filter]
+		x,y=88,20
+		animate=no
+	[/teleport]
+	
+	{MODIFY_UNIT id=Dolmannumbil facing nw}
+	
+
+=== line 5110 | S6 ending: wose comment at camp
+	[if]
+	[have_unit]
+	id=Dolmannumbil
+	[/have_unit]
+	[then]
+	#po: Далі все й далі світла від йдемо ми, коріння відчувати наше слабкість почало тож.
+	{SPEAK Dolmannumbil _"Light from further and further go we, begin our roots to feel weak, yes..."}
+	{SPEAK Haralin _"In the name of Light, honored Dolmannumbil, you shouldn't have left the Oldwood, but since you are here, we must move on and hope that the underground monsters will not pursue us."}
+	[/then][/if]
+
+=== line 5259 | herodeath call
+    {HERODEATH_DOLMANNUMBIL}
+
+
+############################################################
+# scenarios/07_Scarhane.cfg
+############################################################
+
+=== line 43 | {LOAD_STORY_HERO} D
+		        #po: 
+				({STORY_MACRO {CTL_GREEN_ISLE_BIGMAP} {OLD_JOURNEY_06} _"But overall, everything was fine - during the halts, Daeola practiced a new spell and even talked a little with Asa, who, after their conversation in the Esten mines, became more talkative, while not forgetting her duties, always on the alert. But for sir wose, it was quite bad to be in the dark caves — without any access to the sun's warmth, he suffered greatly, but still continued to move forward. The mages were sorry to see him in such a state, but they could do nothing about it except cast healing spells when necessary."}) #Wose
+
+=== line 43 | {LOAD_STORY_HERO} ZDJ
+		        #po:                                                                                                       
+				({STORY_MACRO {CTL_GREEN_ISLE_BIGMAP} {OLD_JOURNEY_06} _"But overall, everything was fine - during the halts, Daeola practiced a new spell and even talked a little with Asa, who, after their conversation in the Esten mines, became more talkative, while not forgetting her duties, always on the alert. As for Zeham, he traveled in silence, trying to stay as far away from the mages as possible and closer to the sergeant's soldiers, although he occasionally exchanged a few words with Daeola. Juangh, as always, didn't care about anything: he was ready to go anywhere and everywhere if offered the chance to fight the undead or Wesfolk. But for sir wose, it was quite bad to be in the dark caves — without any access to the sun's warmth, he suffered greatly, but still continued to move forward. The mages were sorry to see him in such a state, but they could do nothing about it except cast healing spells when necessary."}) #Zeham Wose Juangh
+
+=== line 43 | {LOAD_STORY_HERO} ZD
+		        #po:                                                                                                       
+				({STORY_MACRO {CTL_GREEN_ISLE_BIGMAP} {OLD_JOURNEY_06} _"But overall, everything was fine - during the halts, Daeola practiced a new spell and even talked a little with Asa, who, after their conversation in the Esten mines, became more talkative, while not forgetting her duties, always on the alert. As for Zeham, he traveled in silence, trying to stay as far away from the mages as possible and closer to the sergeant's soldiers, although he occasionally exchanged a few words with Daeola. But for sir wose, it was quite bad to be in the dark caves — without any access to the sun's warmth, he suffered greatly, but still continued to move forward. The mages were sorry to see him in such a state, but they could do nothing about it except cast healing spells when necessary."}) #Zeham Wose
+
+=== line 43 | {LOAD_STORY_HERO} DJ
+		        #po:                                                                                                       
+				({STORY_MACRO {CTL_GREEN_ISLE_BIGMAP} {OLD_JOURNEY_06} _"But overall, everything was fine - during the halts, Daeola practiced a new spell and even talked a little with Asa, who, after their conversation in the Esten mines, became more talkative, while not forgetting her duties, always on the alert. Juangh, as always, didn't care about anything: he was ready to go anywhere and everywhere if offered the chance to fight the undead or Wesfolk. But for sir wose, it was quite bad to be in the dark caves — without any access to the sun's warmth, he suffered greatly, but still continued to move forward. The mages were sorry to see him in such a state, but they could do nothing about it except cast healing spells when necessary."}) #Wose Juangh
+
+=== line 43 | {LOAD_STORY_HERO} translator note on the Z variant
+				#po: А ось пану лісовику було доволі погано знаходитися в темних печерах — без жодного доступу до сонячного тепла він сильно страждав, але все одно продовжував рухатися вперед. Магам було шкода бачити його в такому стані, проте вони нічим не могли цьому зарадити, окрім як промовляти зцілювальні закляття, коли це було потрібно.
+
+=== line 66 | {LOAD_STORY_HERO} D
+		        #po: 
+				({STORY_MACRO {CTL_GREEN_ISLE_BIGMAP} {OLD_JOURNEY_06} _"But overall, everything was fine - during the halts, Daeola practiced a new spell and talked to Haralin's other students. And Sergeant Asa was always on the alert, watching closely for any movements in the darkness. But for sir wose, it was quite bad to be in the dark caves — without any access to the sun's warmth, he suffered greatly, but still continued to move forward. The mages were sorry to see him in such a state, but they could do nothing about it except cast healing spells when necessary."}) #Wose
+
+=== line 66 | {LOAD_STORY_HERO} ZDJ
+		        #po: 
+				({STORY_MACRO {CTL_GREEN_ISLE_BIGMAP} {OLD_JOURNEY_06} _"But overall, everything was fine - during the halts, Daeola practiced a new spell and talked to Haralin's other students. And Sergeant Asa was always on the alert, watching closely for any movements in the darkness. As for Zeham, he traveled in silence, trying to stay as far away from the mages as possible and closer to the sergeant's soldiers, although he occasionally exchanged a few words with Daeola. Juangh, as always, didn't care about anything: he was ready to go anywhere and everywhere if offered the chance to fight the undead or Wesfolk. But for sir wose, it was quite bad to be in the dark caves — without any access to the sun's warmth, he suffered greatly, but still continued to move forward. The mages were sorry to see him in such a state, but they could do nothing about it except cast healing spells when necessary."}) #Zeham Wose Juangh
+
+=== line 66 | {LOAD_STORY_HERO} ZD
+		        #po: 
+				({STORY_MACRO {CTL_GREEN_ISLE_BIGMAP} {OLD_JOURNEY_06} _"But overall, everything was fine - during the halts, Daeola practiced a new spell and talked to Haralin's other students. And Sergeant Asa was always on the alert, watching closely for any movements in the darkness. As for Zeham, he traveled in silence, trying to stay as far away from the mages as possible and closer to the sergeant's soldiers, although he occasionally exchanged a few words with Daeola. But for sir wose, it was quite bad to be in the dark caves — without any access to the sun's warmth, he suffered greatly, but still continued to move forward. The mages were sorry to see him in such a state, but they could do nothing about it except cast healing spells when necessary."}) #Zeham Wose
+
+=== line 66 | {LOAD_STORY_HERO} DJ
+		        #po: 
+				({STORY_MACRO {CTL_GREEN_ISLE_BIGMAP} {OLD_JOURNEY_06} _"But overall, everything was fine - during the halts, Daeola practiced a new spell and talked to Haralin's other students. And Sergeant Asa was always on the alert, watching closely for any movements in the darkness. Juangh, as always, didn't care about anything: he was ready to go anywhere and everywhere if offered the chance to fight the undead or Wesfolk. But for sir wose, it was quite bad to be in the dark caves — without any access to the sun's warmth, he suffered greatly, but still continued to move forward. The mages were sorry to see him in such a state, but they could do nothing about it except cast healing spells when necessary."}) #Wose Juangh
+
+=== line 904 | S7 intro recall
+		{RECALL_LOYAL Dolmannumbil 16 56}
+		{MODIFY_UNIT id=Dolmannumbil hitpoints 26}
+		{MOVE_UNIT id=Dolmannumbil 18 57}
+
+=== line 1677 | wose comment, turn 4
+	##################
+	## WOSE COMMENT ##
+	##################
+	[event]
+	name=turn 4
+	
+	[if]
+	[have_unit]
+	id=Dolmannumbil
+	[/have_unit]
+	[then]
+	#po: Шановні Долманнумбіле, сподіваюся, що ви відчуваєте полегшення, нарешті діставшись до поверхні? Бо ж бачить Світло, все ж досі вважаю я немудрою та нерозсудливою вашу мандрівку з нами.
+	{SPEAK Haralin _"Dear Dolmannumbil, I hope you are relieved to have finally reached the surface? Let Light be a witness, I still think it was unwise and foolish of you to travel with us."}
+	{ANIMATE_UNIT id=Dolmannumbil healed}
+	#po: Листяних скрони вершин наших радість відчувають знову, нарешті сонце бо ж їх теплом живить...
+	{SPEAK Dolmannumbil _"The leafy crowns of our peaks, joy they feel once more... nourished by sunlight at last, yes, warmed they are..."}
+	[/then][/if]
+	
+	[/event]
+	
+
+=== line 1735 | {CTL_REACTION_SECOND} WOSE
+    (
+	#po: Корені знищили наші двоногого нечистого, замля радіє, з нею і ми. Та це що мав за річ при собі він?
+	{SPEAK Dolmannumbil _"Destroyed, our roots have, the unclean two-legged one... rejoice, the soil does — and with it, we do too, hrrmm. But this thing carried he... was it what?"}) #wose
+
+=== line 1772 | book 3: wose agrees to burn the book
+	#po: Проти би зазвичай знищення з дерев речей, як і рід наш, ми створених були б, згодні але ми. Відчуваємо її звідси темряву бо ж навіть ми.
+	{SPEAK Dolmannumbil _"Against the destroying of tree-things, as is our kind, we would be... but agree, we do. Darkness from it, even we can feel... strong it is."}
+
+=== line 2206 | {CTL_REACTION_SECOND} WOSE
+    (
+	#po: Коріння знищило наше тебе, не повстанеш мрець як навіть більше...
+	{SPEAK Dolmannumbil _"Our roots have destroyed you... rise not, even as undead, you shall anymore..."}) #wose
+
+=== line 3047 | {CTL_REACTION} WOSE
+                    (
+		            #po: Є виробом з дерева це, не відчуваємо від нього ми темряви також, з собою заберемо тому.
+	                {SPEAK Dolmannumbil _"A thing of wood, this is... darkness from it, we feel not... with us, we shall take it then."}) #wose
+
+=== line 3113 | {CTL_REACTION} WOSE
+                (
+		        #po: Є виробом з дерева це, не відчуваємо від нього ми темряви також, з собою заберемо тому.
+	            {SPEAK Dolmannumbil _"A thing of wood, this is... darkness from it, we feel not... with us, we shall take it then."}) #wose
+
+=== line 3288 | {CTL_REACTION} WOSE
+    (#po: Символи нам ці людські невідомими є, у траві зникнуть вони колись проте, візьме природа ж своє, знаємо ми.
+	{SPEAK Dolmannumbil _"Unknown to us, these human symbols are... but vanish in the grass, they shall one day. Nature shall reclaim what is its — this, we know, yes..."}) #wose
+
+=== line 3313 | {CTL_REACTION} WOSE
+    (#po: Символи нам ці людські невідомими є, у траві зникнуть вони колись проте, візьме природа ж своє, знаємо ми.
+	{SPEAK Dolmannumbil _"Unknown to us, these human symbols are... but vanish in the grass, they shall one day. Nature shall reclaim what is its — this, we know, yes..."}) #wose
+
+=== line 3329 | {CTL_REACTION} WOSE
+    (#po: Символи нам ці людські невідомими є, відчуваємо корінням ми, що нелюдську істоту поховано в землі глибинах тут проте.
+	{SPEAK Dolmannumbil _"Unknown to us, these human symbols are... but vanish in the grass, they shall one day. Nature shall reclaim what is its — this, we know, yes..."}) #wose
+
+=== line 3356 | {CTL_REACTION} WOSE
+    (#po: Символи нам ці людські невідомими є, у траві зникнуть вони колись проте, візьме природа ж своє, знаємо ми.
+	{SPEAK Dolmannumbil _"Unknown to us, these human symbols are... but vanish in the grass, they shall one day. Nature shall reclaim what is its — this, we know, yes..."}) #wose
+
+=== line 3402 | {CTL_REACTION} WOSE
+    (#po: Символи нам ці людські невідомими є, у траві зникнуть вони колись проте, візьме природа ж своє, знаємо ми.
+	{SPEAK Dolmannumbil _"Unknown to us, these human symbols are... but vanish in the grass, they shall one day. Nature shall reclaim what is its — this, we know, yes..."}) #wose
+
+=== line 3418 | {CTL_REACTION} WOSE
+    (#po: Символи нам ці людські невідомими є, у траві зникнуть вони колись проте, візьме природа ж своє, знаємо ми.
+	{SPEAK Dolmannumbil _"Unknown to us, these human symbols are... but vanish in the grass, they shall one day. Nature shall reclaim what is its — this, we know, yes..."}
+	#po: Зачекайте-но, пане лісовику, здається, там написане щось дуже важливе! ... Ох, невже... Схоже, що Граф Чорнотопу зовсім недавно втратив свою дружину...
+	{SPEAK Daeola _"Wait a minute, sir wose, it seems that something very important is written there! ... Oh, really... Count of Blackmore seems to have lost his wife recently..."}
+	#po: 
+	{SPEAK Haralin _"Light be a witness, that explains Count's bad mood. Tsk, damn it... these Wesfolk take away everyone's loved ones, rich and poor..."}) #wose
+
+=== line 3493 | {CTL_REACTION} WOSE
+    (#po: Символи нам ці людські невідомими є, у траві зникнуть вони колись проте, візьме природа ж своє, знаємо ми.
+	{SPEAK Dolmannumbil _"Unknown to us, these human symbols are... but vanish in the grass, they shall one day. Nature shall reclaim what is its — this, we know, yes..."}) #wose
+
+=== line 3511 | {CTL_REACTION} WOSE
+    (#po: Символи нам ці людські невідомими є, у траві зникнуть вони колись проте, візьме природа ж своє, знаємо ми.
+	{SPEAK Dolmannumbil _"Unknown to us, these human symbols are... but vanish in the grass, they shall one day. Nature shall reclaim what is its — this, we know, yes..."}) #wose
+
+=== line 3543 | {CTL_REACTION} WOSE
+    (#po: Символи нам ці людські невідомими є, у траві зникнуть вони колись проте, візьме природа ж своє, знаємо ми.
+	{SPEAK Dolmannumbil _"Unknown to us, these human symbols are... but vanish in the grass, they shall one day. Nature shall reclaim what is its — this, we know, yes..."}) #wose
+
+=== line 3566 | {CTL_REACTION} WOSE
+    (#po: Символи нам ці людські невідомими є, у траві зникнуть вони колись проте, візьме природа ж своє, знаємо ми.
+	{SPEAK Dolmannumbil _"Unknown to us, these human symbols are... but vanish in the grass, they shall one day. Nature shall reclaim what is its — this, we know, yes..."}) #wose
+
+=== line 3585 | {CTL_REACTION} WOSE
+    (#po: Символи нам ці людські невідомими є, у траві зникнуть вони колись проте, візьме природа ж своє, знаємо ми.
+	{SPEAK Dolmannumbil _"Unknown to us, these human symbols are... but vanish in the grass, they shall one day. Nature shall reclaim what is its — this, we know, yes..."}) #wose
+
+=== line 3602 | {CTL_REACTION} WOSE
+    (#po: Символи нам ці людські невідомими є, у траві зникнуть вони колись проте, візьме природа ж своє, знаємо ми.
+	{SPEAK Dolmannumbil _"Unknown to us, these human symbols are... but vanish in the grass, they shall one day. Nature shall reclaim what is its — this, we know, yes..."}) #wose
+
+=== line 4170 | herodeath call
+	{HERODEATH_DOLMANNUMBIL}
+
+
+############################################################
+# scenarios/08_Quiescence.cfg
+############################################################
+
+=== line 842 | Voice line, variant when the wose is dead
+	[else]
+	    #po: Маєш рацію, Гараліне. Ті слова були лише словами, якими я намагався направити тебе на істинний шлях, корисний для <i>нас обох</i>.
+		#po: Але чи хіба не добре було тобі в Древньому Лісі? Якби не мої направляння, ти б ніколи там не опинився, ніколи б не познайомився з шановними лісовиками та нині покійним Долманнумбілом...
+	    {SPEAK Voice (_"You're right, Haralin. Those words were just words I used to guide you onto the right path, one that would be best for <i>both of us</i>.
+But wasn't it good to be in the Oldwood? If it weren't for my guidance, you would never have ended up there, never met the honorable woses and the now deceased Dolmannumbil...")}
+	[/else][/if]
+
+=== line 858 | wose_copy took type and experience from the living Dolmannumbil
+	[if]
+	[have_unit]
+	id=Dolmannumbil
+    search_recall_list=yes
+	[/have_unit]
+	[then]
+	[store_unit]
+        [filter]
+            id=Dolmannumbil
+        [/filter]
+        variable=wose_copy_var
+    [/store_unit]
+	[unit]
+	id=wose_copy
+	x,y=23,10
+	overwrite=yes 
+	side=5
+	type=$wose_copy_var.type
+	experience=$wose_copy_var.experience
+	animate=no
+	[modifications]
+        {TRAIT_LOYAL_HERO}
+    [/modifications]
+	[/unit]
+	[/then]
+	[else]
+	...
+	[/else][/if]
+	
+	{CLEAR_VARIABLE wose_copy_var}
+
+
+############################################################
+# scenarios/10_Unison.cfg
+############################################################
+
+=== line 1057 | S10 intro: wose arrives as Wose Shaman
+		##################
+		## DOLMANNUMBIL ##
+		##################
+		{RECALL_LOYAL Dolmannumbil 32 35}
+		[if]
+		[have_unit]
+		id=Dolmannumbil
+	    [/have_unit]
+		[then]
+		    [object]
+                silent=yes
+                duration=forever
+	        	[filter]
+	        	    id=Dolmannumbil
+	        	[/filter]
+                [effect]
+                    apply_to=image_mod
+	              	add=PAL(fefe72,f5da30,0b7a6d,235355,b3f08b,68c552,4cc934,81a435,718204,466818,3b5f0e,0d3d02,1f4b1f > f5c37a,e7805e,826e2f,47213c,f6d39b,e7c767,e7c767,ae6a42,904d39,75491e,75491e,321d0b,75491e)	
+                [/effect]
+            [/object]
+		    {MODIFY_UNIT id=Dolmannumbil facing nw}
+		    {MODIFY_UNIT id=Dolmannumbil type "Wose Shaman"}
+			
+			{MOVE_UNIT   id=Dolmannumbil 31 29}
+			{MODIFY_UNIT id=Dolmannumbil facing nw}
+		[/then][/if]
+		
+
+=== line 1375 | {CTL_REACTION} WOSE
+		({SPEAK Dolmannumbil _"Двоногий є головним ти тут, проти двоногих нечистих волі задля встань..."}) #wose
+
+=== line 1460 | {CTL_REACTION_SECOND} WOSE
+        (
+		{SPEAK Dolmannumbil _"Безсмерття неприроднім є, тому позбавляємо його тебе ми..."}) #wose
+
+=== line 1654 | {CTL_REACTION_SECOND} WOSE
+        (
+		{SPEAK Dolmannumbil _"Є виробом з дерева це, не відчуваємо від нього ми темряви також, з собою заберемо тому двоногого мудрого для."}
+		{SPEAK Haralin _"Вдячний навіки я вам, шановний Долманнумбіле. Вже не злічити, скільки їх побувало в моїх руках, проте кожного разу їхня сила оберталася на служіння нашому Острову. Хай так буде й цього разу!"}) #wose
+
+=== line 1883 | {CTL_REACTION} WOSE
+		() #wose
+
+=== line 2328 | {CTL_REACTION} WOSE
+					({SPEAK Dolmannumbil _"Ми кам'яних споруд повз лінію пройшли, двоногий мудрий далі йти велів, йдемо ми тож..."}) #wose
+
+=== line 2404 | {CTL_REACTION} WOSE
+		({SPEAK Dolmannumbil _"Пам'ять двоногих на шкірі з дерева записана, бачимо ми. Мудрішими від неї стали тож."}) #wose
+
+=== line 2422 | {CTL_REACTION} WOSE
+		({SPEAK Dolmannumbil _"Сяйво в залізі цьому відчуваємо ми. Коріння наше й воно нечистих разом карати будуть."}) #wose
+
+=== line 2793 | herodeath call
+	{HERODEATH_DOLMANNUMBIL}
+
+
+############################################################
+# scenarios/11_Dissonance.cfg
+############################################################
+
+=== line 466 | S11 intro recall
+	    {RECALL_XY Dolmannumbil 15 3}
+	    {MOVE_UNIT id=Dolmannumbil 13 15}
+
+=== line 500 | S11 wose stays behind
+		##Лісовик залишається, щоб не дозволити мерцям пройти до лісу та осквернити його знову
+		[if]
+		[have_unit]
+		    id=Dolmannumbil
+		[/have_unit]
+		[then]
+		
+		    {SPEAK Dolmannumbil _"TEST"}
+			
+			{MODIFY_UNIT id=Dolmannumbil side 3}
+			
+			{DELAY 700}
+		
+		[/then][/if]
+		
+
+=== line 686 | S11 talk stub
+	#wose
+	{S12_TALK Dolmannumbil X Y 
+	() #Haralin
+	() #Daeola
+	}
+	
+
+
+############################################################
+# utils/macros.cfg
+############################################################
+
+=== line 1336 | CTL_REACTION and CTL_REACTION_SECOND branch (unit.id / second_unit.id)
+        [elseif]
+            [variable]
+                name=unit.id
+                equals=Dolmannumbil
+            [/variable]
+            [then]
+                {WOSE}
+            [/then]
+        [/elseif]
+
+=== line 1573 | {CTL_REACTION} WOSE
+        (#po: Коріння крушить землю наше, прохід ми помітили бо ж.
+		{SPEAK Dolmannumbil _"Roots of ours crush the earth, we a passage noticed have, yes"}) #wose
+
+=== line 1600 | {CTL_REACTION} WOSE
+        (#po: Уважніше, двоногі, озирайтеся ви. Мають проходи бути ще такі.
+		{SPEAK Dolmannumbil _"Careful, two-legged, look around you must. More such passages there must be."}) #wose
+
+=== line 1626 | {CTL_REACTION} WOSE
+    (#po: Давніх сліди двоногих. Мудрий двоногий, на це маєш подивитися ти.
+	{SPEAK Dolmannumbil _"Traces of ancient two-legged see we. Wise two-legged, this at look must you."}) #wose
+
+=== line 2717 | SAVE_STORY_HERO
+	[if]
+	{STORY_HERO_SINGLE Dolmannumbil}
+	[then]
+	{VARIABLE story_hero_saved $story_hero_saved|"D"}	
+	[/then][/if]
+
+=== line 4406 | {CTL_REACTION} WOSE
+				({SPEAK Dolmannumbil _"У виробі людському цьому скринею зветься що, є золота трохи..."}) #wose
+
+
+############################################################
+# utils/characters.cfg
+############################################################
+
+=== line 188 | HERODEATH_DOLMANNUMBIL macro
+#############################
+# DOLMANNUMBIL
+#############################
+#define HERODEATH_DOLMANNUMBIL
+    [event]
+    name=last breath {FILTER id=Dolmannumbil}
+		#po: Коріння не зрушить наше з місця... Кінець це...
+        {SPEAK Dolmannumbil _"Move not our roots will... The end this is..."}
+        [if]
+        [have_unit]
+            id=Haralin
+        [/have_unit]
+        [then]
+		    #po: Хай помилує вас Світло, Долманнумбіле. Воістину, покидати ліс лісовику було неймовірно необачним кроком.
+		    {SPEAK Haralin _"May the Light have mercy on you, Dolmannumbil. Truly, it was an incredibly unwise move for the wose to leave their forest."}
+        [/then]
+        [else]
+		    #po: Прощавайте, пане Долманнумбіле, я щиро сумуватиму за вами...
+            {SPEAK Daeola _"Goodbye, sir Dolmannumbil, I will sincerely miss you..."}
+        [/else][/if]
+		{MILESTONE wose_dead no}
+    [/event]
+#enddef
+
+
+############################################################
+# journey/profiles.cfg
+############################################################
+
+=== line 210 | journal profile
+[character_profile]
+	id=Dolmannumbil
+	name= _ "Dolmannumbil"
+	affiliation= _ "Oldwood"
+	#+
+	requires_milestone=wose
+	race=wose
+	gender=?
+	portrait="portraits/woses/ancient-wose.png"
+	description= _ "TODO"
+	
+	##додати етап зі смерттю
+	[additional_info]
+	#+
+    	requires_milestone=wose_priorities
+    	description= _ "TODO"
+	[/additional_info]
+	
+	[additional_info]
+    	requires_milestone=wose_finale
+    	description= _ "TODO"
+	[/additional_info]
+	
+	[additional_info]
+	#+
+    	requires_milestone=wose_dead
+		status=dead
+    	description= _ "TODO"
+	[/additional_info]
+[/character_profile]
+
+
+############################################################
+# achievements.cfg
+############################################################
+
+=== line 410 | achievement ctl_end_wose
+	[achievement]
+        id = "ctl_end_wose"
+        name = _"Character Ending: Protector of the Forest"
+        description = _"See the end of Dolmannumbil's story, it's time to say goodbye."
+		hidden=yes
+        icon="data/core/images/units/woses/wose-shaman-defend.png~TC(1,magenta)~PAL(fefe72,f5da30,0b7a6d,235355,b3f08b,68c552,4cc934,81a435,718204,466818,3b5f0e,0d3d02,1f4b1f > f5c37a,e7805e,826e2f,47213c,f6d39b,e7c767,e7c767,ae6a42,904d39,75491e,75491e,321d0b,75491e)" 
+        icon_completed="data/core/images/units/woses/wose-shaman-defend.png~TC(1,magenta)~PAL(fefe72,f5da30,0b7a6d,235355,b3f08b,68c552,4cc934,81a435,718204,466818,3b5f0e,0d3d02,1f4b1f > f5c37a,e7805e,826e2f,47213c,f6d39b,e7c767,e7c767,ae6a42,904d39,75491e,75491e,321d0b,75491e)~SCALE(72,72)~BLIT("data/core/images/misc/achievement-frames/frame-8-acid.png",0,0)"
+    [/achievement]
+
