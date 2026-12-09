@@ -3,6 +3,17 @@
 ----------------------------------------------------------------
 local utils = wesnoth.require "wml-utils"
 
+function ctl_chess_human_side()
+    return tonumber(wml.variables["ctl_chess_human_side"]) or 1
+end
+
+function ctl_chess_opponent(side)
+    if side == ctl_chess_human_side() then
+        return tonumber(wml.variables["ctl_chess_ai_side"]) or 2
+    end
+    return ctl_chess_human_side()
+end
+
 function ctl_chess_get_piece_type(chess_id)
     local chess_piece = (wesnoth.units.find_on_map({id = chess_id})) [1]
     local ctl_chess_type
@@ -66,12 +77,8 @@ function ctl_chess_get_excluded_moves(chess_id)
     local chess_piece = wesnoth.units.find_on_map{ id = chess_id} [1]
     local all_moves_side
 	local king_side = chess_piece.side
-	
-	if chess_piece.side == 1 then
-	    all_moves_side = 2
-	else
-	    all_moves_side = 1
-	end
+
+	all_moves_side = ctl_chess_opponent(chess_piece.side)
 	 
     local king = wesnoth.units.find_on_map{
         side = king_side,
@@ -195,12 +202,8 @@ end
 function ctl_chess_check(chess_id)
     local chess_piece = wesnoth.units.find_on_map{ id = chess_id} [1]
 	local king_side
-	
-	if chess_piece.side == 1 then
-	    king_side = 2
-	else
-	    king_side = 1
-	end
+
+	king_side = ctl_chess_opponent(chess_piece.side)
 	 
     local king = wesnoth.units.find_on_map{
         side = king_side,
@@ -497,7 +500,7 @@ function ctl_chess_moveset_pawn(chess_id, image_move, image_attack, chess_debug)
 	
 	local directions
 
-    if chess_piece.side == 1 then
+    if chess_piece.side == ctl_chess_human_side() then
         directions = {"n","ne","nw"}
 	else 
 	    directions = {"s","se","sw"}
@@ -511,11 +514,11 @@ function ctl_chess_moveset_pawn(chess_id, image_move, image_attack, chess_debug)
 		--starting coords of pawns
 		if ((target_x == 9 and target_y == 9) or (target_x == 10 and target_y == 8)
         or (target_x == 11 and target_y == 8) or (target_x == 12 and target_y == 8)
-        or (target_x == 13 and target_y == 9)) and chess_piece.side == 1 then
+        or (target_x == 13 and target_y == 9)) and chess_piece.side == ctl_chess_human_side() then
             radius = 2
         elseif ((target_x == 9 and target_y == 5) or (target_x == 10 and target_y == 5)
             or (target_x == 11 and target_y == 6) or (target_x == 12 and target_y == 5)
-            or (target_x == 13 and target_y == 5)) and chess_piece.side ~= 1 then
+            or (target_x == 13 and target_y == 5)) and chess_piece.side ~= ctl_chess_human_side() then
             radius = 2
         else
             radius = 1
@@ -825,7 +828,7 @@ function ctl_chess_click(Table)
             --запуск ШІ для протилежної сторони
 			if wml.variables["ctl_chess_active"] then 
 			    local ai_side
-                if chess_piece.side == 1 then ai_side = 2 else ai_side = 1 end
+                ai_side = ctl_chess_opponent(chess_piece.side)
 			    local chess_side = wesnoth.sides[ai_side]
 			    if chess_side.controller == "null" then 
 			        wesnoth.interface.delay(300)
