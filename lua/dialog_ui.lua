@@ -19,7 +19,6 @@ local LEVEL_MAX_FAILURES = 3
 
 local HINT_COLOR = "#8a8270"
 
-local TEXT_CHARS_PER_LINE = 78
 local CHOICE_WRAP_CHARS   = 100
 
 local BOX_MIN_HEIGHT = 58
@@ -27,6 +26,11 @@ local BOX_MIN_HEIGHT = 58
 local BEST_WIDTH = "(if(gamemap_width > 37.5, gamemap_width - 675, gamemap_width / 3))"
 local SLOT_WIDTH = ("(clamp(%s, 250, 500))"):format(BEST_WIDTH)
 local BOX_OFFSET = ("(floor(%s * 7 / 10))"):format(SLOT_WIDTH)
+
+local LAYOUT = "underlay"
+local UNDERLAY_TEXT_GAP = 16
+local PANEL_SIDE_BORDER = 22
+local BOX_MARGIN = 10
 
 --###########################################################################################################################################################
 --                                                                     LOGGING
@@ -47,6 +51,11 @@ local available = {}
 
 local function frame_shapes(cfg)
 	local c = math.max(math.floor(tonumber(cfg.cut) or 0), 0)
+	local open_left = (cfg.open == "left")
+	local open_right = (cfg.open == "right")
+	local cl = open_left and 0 or c
+	local cr = open_right and 0 or c
+	local ct = math.max(cl, cr)
 	local fill, border = cfg.fill_color, cfg.border_color
 	local shapes = {}
 
@@ -60,27 +69,37 @@ local function frame_shapes(cfg)
 	if fill then
 		table.insert(shapes, T.rectangle {
 			x = 0,
-			y = c,
+			y = ct,
 			w = "(width)",
-			h = ("(height - %d)"):format(2 * c),
+			h = ("(height - %d)"):format(2 * ct),
 			fill_color = fill,
 		})
-		for k = 0, c - 1 do
-			line(c - k, k, from_right(c - k), k, fill)
-			line(c - k, from_bottom(k), from_right(c - k), from_bottom(k), fill)
+		for k = 0, ct - 1 do
+			local x1 = (k < cl) and (cl - k) or 0
+			local x2 = from_right((k < cr) and (cr - k) or 0)
+			line(x1, k, x2, k, fill)
+			line(x1, from_bottom(k), x2, from_bottom(k), fill)
 		end
 	end
 
 	if border then
-		line(c, 0, from_right(c), 0, border)
-		line(c, from_bottom(0), from_right(c), from_bottom(0), border)
-		line(0, c, 0, from_bottom(c), border)
-		line(from_right(0), c, from_right(0), from_bottom(c), border)
-		if c >= 2 then
-			line(c - 1, 1, 1, c - 1, border)
-			line(from_right(c - 1), 1, from_right(1), c - 1, border)
-			line(1, from_bottom(c - 1), c - 1, from_bottom(1), border)
-			line(from_right(1), from_bottom(c - 1), from_right(c - 1), from_bottom(1), border)
+		line(cl, 0, from_right(cr), 0, border)
+		line(cl, from_bottom(0), from_right(cr), from_bottom(0), border)
+		if not open_left then
+			local edge = math.max(cl, 1)
+			line(0, edge, 0, from_bottom(edge), border)
+		end
+		if not open_right then
+			local edge = math.max(cr, 1)
+			line(from_right(0), edge, from_right(0), from_bottom(edge), border)
+		end
+		if cl >= 2 then
+			line(cl - 1, 1, 1, cl - 1, border)
+			line(1, from_bottom(cl - 1), cl - 1, from_bottom(1), border)
+		end
+		if cr >= 2 then
+			line(from_right(cr - 1), 1, from_right(1), cr - 1, border)
+			line(from_right(1), from_bottom(cr - 1), from_right(cr - 1), from_bottom(1), border)
 		end
 	end
 
@@ -219,7 +238,7 @@ local function portrait_layer(path, mirror, side)
 		height = ("(floor(as_decimal(%d * %s) / 500))"):format(oh, scaled)
 	end
 
-	return T.layer {
+	return width, T.layer {
 		T.row {
 			grow_factor = 1,
 			T.column {
@@ -278,7 +297,7 @@ local function choice_row(i, option, level)
 	}
 end
 
-local function box_panel(msg, options, level)
+local function box_panel(msg, options, level, insets)
 	local rows = {}
 
 	local title = msg.title and tostring(msg.title) or ""
@@ -306,7 +325,6 @@ local function box_panel(msg, options, level)
 			T.label {
 				use_markup = true,
 				wrap = true,
-				characters_per_line = TEXT_CHARS_PER_LINE,
 				label = msg.message and tostring(msg.message) or "",
 			},
 		},
@@ -359,13 +377,28 @@ local function box_panel(msg, options, level)
 		},
 	}
 
+	local cells = { grow_factor = 1 }
+	local function inset(side)
+		if not side then return end
+		local shift = UNDERLAY_TEXT_GAP - PANEL_SIDE_BORDER - side.margin
+		table.insert(cells, T.column {
+			grow_factor = 0,
+			T.spacer { width = ("(max(%s %s %d, 0))"):format(side.width, shift < 0 and "-" or "+", math.abs(shift)), height = 1 },
+		})
+	end
+	inset(insets.left)
+	table.insert(cells, T.column { grow_factor = 1, horizontal_grow = true, vertical_grow = true, body })
+	inset(insets.right)
+
+	local content = T.grid { T.row(cells) }
+
 	if not level.chrome then
-		return body
+		return content
 	end
 
 	return T.panel {
-		definition = "ctl_dialogue_box",
-		T.grid { T.row { T.column { horizontal_grow = true, body } } },
+		definition = insets.frame or "ctl_dialogue_box",
+		T.grid { T.row { T.column { horizontal_grow = true, content } } },
 	}
 end
 
@@ -375,6 +408,56 @@ local function scene(msg, options, level)
 
 	local on_left = (msg.left_side ~= false) or (second ~= nil)
 	local show_art = level.portrait
+	local underlay = (LAYOUT == "underlay")
+
+	local art_layers = {}
+	local first_width, second_width
+	if portrait and show_art then
+		local width, layer = portrait_layer(portrait, msg.mirror, on_left and "left" or "right")
+		if layer then
+			first_width = width
+			table.insert(art_layers, layer)
+		end
+	end
+	if second and show_art then
+		local width, layer = portrait_layer(second, msg.second_mirror, "right")
+		if layer then
+			second_width = width
+			table.insert(art_layers, layer)
+		end
+	end
+
+	local insets = {}
+	local box_border = "all"
+	if underlay then
+		local open = on_left and "left" or "right"
+		local frame = "ctl_dialogue_box_open_" .. open
+		local left_margin, right_margin = BOX_MARGIN, BOX_MARGIN
+		if available[frame] then
+			insets.frame = frame
+			box_border = on_left and "top,right,bottom" or "top,left,bottom"
+			if on_left then left_margin = 0 else right_margin = 0 end
+		end
+
+		local function side(width, margin)
+			if width then return { width = width, margin = margin } end
+		end
+		if on_left then
+			insets.left = side(first_width, left_margin)
+			insets.right = side(second_width, right_margin)
+		else
+			insets.right = side(first_width, right_margin)
+		end
+	end
+
+	local box = T.column {
+		grow_factor = 1,
+		horizontal_grow = true,
+		vertical_alignment = "bottom",
+		border = box_border,
+		border_size = BOX_MARGIN,
+		box_panel(msg, options, level, insets),
+	}
 
 	local function slot()
 		return T.column {
@@ -383,39 +466,21 @@ local function scene(msg, options, level)
 		}
 	end
 
-	local box = T.column {
-		grow_factor = 1,
-		horizontal_grow = true,
-		vertical_alignment = "bottom",
-		border = "all",
-		border_size = 10,
-		box_panel(msg, options, level),
-	}
-
 	local cells = { grow_factor = 0 }
-	if on_left then
+	if underlay then
+		table.insert(cells, box)
+	elseif on_left then
 		table.insert(cells, slot())
 		table.insert(cells, box)
+		if second and show_art then
+			table.insert(cells, slot())
+		end
 	else
 		table.insert(cells, box)
 		table.insert(cells, slot())
 	end
-	if second and show_art then
-		table.insert(cells, slot())
-	end
 
-	local layers = {}
-	local function add_layer(layer)
-		if layer then table.insert(layers, layer) end
-	end
-	if portrait and show_art then
-		add_layer(portrait_layer(portrait, msg.mirror, on_left and "left" or "right"))
-	end
-	if second and show_art then
-		add_layer(portrait_layer(second, msg.second_mirror, "right"))
-	end
-
-	table.insert(layers, T.layer {
+	local box_layer = T.layer {
 		T.row {
 			grow_factor = 1,
 			T.column {
@@ -424,7 +489,16 @@ local function scene(msg, options, level)
 				T.grid { T.row(cells) },
 			},
 		},
-	})
+	}
+
+	local layers = {}
+	if underlay then
+		table.insert(layers, box_layer)
+		for _i, layer in ipairs(art_layers) do table.insert(layers, layer) end
+	else
+		for _i, layer in ipairs(art_layers) do table.insert(layers, layer) end
+		table.insert(layers, box_layer)
+	end
 
 	local dismissable = (#options == 0) and level.dismiss
 
