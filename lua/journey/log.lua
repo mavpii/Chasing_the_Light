@@ -83,7 +83,7 @@ end
 -- Wesnoth engine call hooks
 --
 
-local ENG_gui_show_narration = gui.show_narration
+local ENG_gui_show_narration = wesnoth.require("~add-ons/Chasing_the_Light/lua/narration.lua").base
 local ENG_wesnoth_interface_is_skipping_messages = wesnoth.interface.is_skipping_messages
 
 wesnoth.interface.is_skipping_messages = function(i_am_naia)
