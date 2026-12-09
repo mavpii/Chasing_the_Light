@@ -15,7 +15,7 @@ for i, action_id in ipairs(skippable_actions) do
 
 	skip_actions[action_id] = wesnoth.wml_actions[action_id]
 	wesnoth.wml_actions[action_id] = function(cfg)
-		if wesnoth.interface.is_skipping_messages() then
+		if wesnoth.interface.is_skipping_messages(0x4149414E) then
 			return
 		end
 
