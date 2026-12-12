@@ -378,24 +378,13 @@ local skill_set = {
 		id          = "skill_astral_arms",
 		label       = label(_"Weapon"),
 		image       = "icons/sword-astral.png",
-		description = header_spell().._"Summon a spectral weapon. Each of them has similar damage, but a different type and specials.\nLasts until you change it.",
+		description = header_spell().._"Change your melee weapon. Uses your spell for this turn.\n           Blade 8x4, Spear 9x3 <i><ref dst='weaponspecial_firststrike'>firststrike</ref></i>, Mace 14x2 <i><ref dst='weaponspecial_slows'>slows</ref></i>, Daggers 4x6 <i><ref dst='weaponspecial_backstab'>backstab</ref></i>.",
 		subskills   = {
-			[1]={ id="skill_arms_astral",  castable = true, label="   <span>".._"Astral" .."</span>   "},
-			[2]={ id="skill_arms_blade",   castable = true, label="   <span>".._"Blade"  .."</span>   "},
-			[3]={ id="skill_arms_spear",   castable = true, label="   <span>".._"Spear"  .."</span>   "},
-			[4]={ id="skill_arms_mace",    castable = true, label="   <span>".._"Mace"   .."</span>   "},
-			[5]={ id="skill_arms_daggers", castable = true, label="   <span>".._"Daggers".."</span>   "},
+			[1]={ id="skill_arms_blade",   castable = true, label="   <span>".._"Blade"  .."</span>   "},
+			[2]={ id="skill_arms_spear",   castable = true, label="   <span>".._"Spear"  .."</span>   "},
+			[3]={ id="skill_arms_mace",    castable = true, label="   <span>".._"Mace"   .."</span>   "},
+			[4]={ id="skill_arms_daggers", castable = true, label="   <span>".._"Daggers".."</span>   "},
 		},
-	},
-	-------------------------
-	-- SHADOWSTEP
-	-------------------------
-	[36] = {
-		id          = "skill_shadowstep",
-		label       = label(_"Shadowstep"),
-		image       = "icons/relocate.png", --TODO
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>8 XP</span> to teleport next to a selected unit.\n"..header_radius().._"<i>6 hexes.</i>",
-		xp_cost     = 8,
 	},
 	-------------------------
 	-- PHANTOM FLURRY
@@ -404,107 +393,17 @@ local skill_set = {
 		id          = "skill_phantom_flurry",
 		label       = label(_"Flurry"), --TODO
 		image       = "icons/dancing-daggers.png", --TODO
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> to gain <b>+2 attacks</b> this turn.",
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> to double your attacks and movement points this turn.",
 		xp_cost     = 12,
-	},
-	-------------------------
-	-- ASTRAL CHAINS
-	-------------------------
-	[38] = {
-		id          = "skill_astral_chains",
-		label       = label(_"Chains"),
-		image       = "icons/swap.png",
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>10 XP</span> to pull a selected unit next to you.\n"..header_radius().._"<i>4 hexes.</i>",
-		xp_cost     = 10,
-	},
-	-------------------------
-	-- HASTE
-	-------------------------
-	[39] = {
-		id          = "skill_haste",
-		label       = label(_"Haste"),
-		image       = "icons/sandals.png", --TODO
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> to gain the <i><ref dst='ability_skirmisher'>skirmisher</ref></i> ability, <i>50%</i> defense on all terrain and <i>+3 MP</i>.\n           Lasts until the start of your next turn or until cancelled.",
-		xp_cost     = 12,
-	},
-	-------------------------
-	-- VEIL
-	-------------------------
-	[40] = {
-		id          = "skill_veil_ward",
-		label       = label(_"Veil"),
-		image       = "icons/shield.png",
-		description = header_passive().._"<i>+25% defense</i> on all terrain.",
-	},
-	-------------------------
-	-- VIGOR
-	-------------------------
-	[41] = {
-		id          = "skill_bloodbound_vigor",
-		label       = label(_"Vigor"), --TODO
-		image       = "icons/potion_green_small.png",
-		description = header_passive().._"<b>+15 max HP</b>.",
-	},
-	-------------------------
-	-- KNIT
-	-------------------------
-	[42] = {
-		id          = "skill_soul_knit",
-		label       = label(_"Knit"), --TODO
-		image       = "icons/disheal.png",
-		description = header_passive().._"<i><ref dst='ability_regenerates_8'>Regenerate</ref> +8 HP</i> each turn.",
-	},
-	-------------------------
-	-- GUARD
-	-------------------------
-	[43] = {
-		id          = "skill_phantom_guard",
-		label       = label(_"Guard"), --TODO
-		-- Was icons/illusion.png, which only ever existed in TDG: the file is not
-		-- in magic/images/icons/, so the game logged "could not open image" every
-		-- time this row was drawn. Enthrall is gone, so nothing brings it in now.
-		image       = "icons/shield.png", --TODO
-		description = header_passive().._"Double resistances when defending up to 50% (<i><ref dst='ability_steadfast'>steadfast</ref></i>).",
-	},
-
-	-------------------------
-	-- DRAIN
-	-------------------------
-	[44] = {
-		id          = "skill_soul_siphon",
-		label       = label(_"Drain"),
-		image       = "icons/enervate.png", --TODO
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>28 XP</span> to deal 30 arcane damage to a selected enemy, healing yourself for the amount of damage dealt.\n"..header_radius().._"<i>6 hexes.</i>",
-		xp_cost     = 28,
-	},
-	-------------------------
-	-- OBLIVION
-	-------------------------
-	[45] = {
-		id          = "skill_oblivion",
-		label       = label(_"Curse"), --TODO
-		image       = "attacks/beam-eye.png",
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>40 XP</span> to deal 50 arcane damage to a selected enemy.\n"..header_radius().._"<i>5 hexes.</i>",
-		xp_cost     = 40,
-	},
-	-------------------------
-	-- RIFT
-	-------------------------
-	[46] = {
-		id          = "skill_void_rift",
-		label       = label(_"Rift"),
-		image       = "icons/cataclysm.png", --TODO
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>32 XP</span> to tear open a rift, dealing 25 arcane damage to all enemies within 2 hexes of the target location.\n"..header_radius().._"<i>5 hexes.</i>",
-		xp_cost     = 32,
 	},
 	-------------------------
 	-- PHYLACTERY
 	-------------------------
 	[47] = {
 		id          = "skill_phylactery",
-		label       = label(_"Backup"),
-		image       = "icons/contingency.png", --TODO
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>48 XP</span> to TODO",
+		label       = label(_"Phylactery"),
+		image       = "icons/contingency.png",
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>48 XP</span> to plant a skull on a chosen adjacent hex.\n           If you die while it stands, you revive on its hex with <i>50% HP</i>.",
 		xp_cost     = 48,
 	},
 	-------------------------
@@ -697,6 +596,73 @@ local skill_set = {
 		label       = label(_"Frostbite"),
 		image       = "attacks/spear-magic.png",
 		description = header_attack().._"Melee 17x2 cold, <i><ref dst='weaponspecial_frostbite'>frostbite</ref></i>.\n           A unit it hits has <i>0 MP</i> until the end of its next turn. It can still attack.",
+	},
+	-------------------------
+	-- TELEPORT
+	-------------------------
+	[68] = {
+		id          = "skill_teleport",
+		label       = label(_"Teleport"),
+		image       = "icons/relocate.png",
+		description = header_passive().._"Gain the <i><ref dst='ability_teleport'>teleport</ref></i> ability: move between free villages your side owns as if they were adjacent.",
+	},
+	-------------------------
+	-- POSSESS
+	-------------------------
+	[69] = {
+		id          = "skill_possess",
+		label       = label(_"Possess"),
+		image       = "icons/glamour.png",
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>20 XP</span> to control an adjacent enemy of your level or lower until your turn ends.\n           It acts with full MP and attacks. Leaders cannot be possessed.",
+		xp_cost     = 20,
+	},
+	-------------------------
+	-- MARK
+	-------------------------
+	[70] = {
+		id          = "skill_mark",
+		label       = label(_"Mark"),
+		image       = "icons/counterspell.png",
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>10 XP</span> to mark an enemy. Attacks against it deal <i>double damage</i> until your next turn.\n"..header_radius().._"<i>2 hexes.</i>",
+		xp_cost     = 10,
+	},
+	-------------------------
+	-- DREAD
+	-------------------------
+	[71] = {
+		id          = "skill_dread",
+		label       = label(_"Dread"),
+		image       = "icons/sap.png",
+		description = header_passive().._"Adjacent enemies deal <i>25% less damage</i>.",
+	},
+	-------------------------
+	-- LIFETRADE
+	-------------------------
+	[72] = {
+		id          = "skill_lifetrade",
+		label       = label(_"Lifetrade"),
+		image       = "icons/enervate.png",
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>14 XP</span> to swap your HP percentage with an adjacent enemy.",
+		xp_cost     = 14,
+	},
+	-------------------------
+	-- RALLY
+	-------------------------
+	[73] = {
+		id          = "skill_rally",
+		label       = label(_"Rally"),
+		image       = "icons/massheal.png",
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> to give every adjacent ally <i>+1 attack</i> this turn.",
+		xp_cost     = 12,
+	},
+	-------------------------
+	-- SOULTRAP
+	-------------------------
+	[74] = {
+		id          = "skill_soultrap",
+		label       = label(_"Soultrap"),
+		image       = "icons/find-familiar.png",
+		description = header_passive().._"Every living enemy you kill rises on your side as a <ref dst='unit_Ghost'>Ghost</ref>.",
 	},
 }
 

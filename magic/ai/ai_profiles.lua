@@ -106,16 +106,9 @@ return {
     skill_arms_spear   = { kind = "buff_self", in_place = true, threat = 1, weight = 4, base = 10 },
     skill_arms_mace    = { kind = "buff_self", in_place = true, threat = 1, weight = 4, base = 10 },
     skill_arms_daggers = { kind = "buff_self", in_place = true, threat = 1, weight = 4, base = 11 },
-    skill_arms_astral  = { kind = "buff_self", in_place = true, threat = 1, weight = 4, base = 9 },
 
     -- Faisim — Group 3 mobility / burst
-    skill_shadowstep     = { kind = "damage",    range = 6, power = 0, base = 8 },  -- gap-close to an enemy
-    skill_astral_chains  = { kind = "damage",    range = 4, power = 0, base = 8 },  -- yank an enemy in
     skill_phantom_flurry = { kind = "buff_self", in_place = true, threat = 1, weight = 4, base = 10 },
-    skill_haste          = { kind = "buff_self", in_place = true, threat = 2, weight = 4, base = 8 },
-
-    -- Faisim — Group 2 (veil_ward / bloodbound_vigor / soul_knit / phantom_guard)
-    -- are PASSIVE — auto-applied via refresh_skills, never cast — so no AI profile.
 
     -- Faisim — Group 4 soul & flame (strong, expensive; affordability gates them)
     -- Джев'ян. hp_swap кастується лише коли обмін дає йому щонайменше min_gain HP.
@@ -123,12 +116,7 @@ return {
     skill_reforge         = { kind = "upgrade_ally", range = 1, threat = 5, base = 18 },
     skill_effigy          = { kind = "transmute_ally", range = 1, max_level = 2, threat = 4, base = 22 },
     skill_decay           = { kind = "aoe_self", radius = 2, power = 24, min = 2, base = 16 },
-    skill_soul_siphon = { kind = "damage", range = 6, power = 30, dtype = "arcane", base = 22 },
-    skill_oblivion    = { kind = "damage", range = 5, power = 50, dtype = "arcane", base = 40 },
-    -- AoE on the clicked enemy's hex (harm_unit radius=2) -- score by cluster size, not just its own HP
-    skill_void_rift   = { kind = "aoe_targeted", range = 5, aoe_radius = 2, power = 25,
-                           dtype = "arcane", ally_penalty = 15, base = 30 },
-    skill_phylactery  = { kind = "buff_self", threat = 2, weight = 10, base = 20 },
+    skill_phylactery  = { kind = "summon", threat = 2, base = 30 },
 
     skill_haunt       = { kind = "buff_self", threat = 5, weight = 6, base = 25 },
 
