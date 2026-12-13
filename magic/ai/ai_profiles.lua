@@ -126,7 +126,4 @@ return {
     -- team tempo
     skill_time_dilation = { kind = "buff_team", radius = 6, weight = 8, min = 2, base = 10 },
 
-    -- ===== not auto-castable: skill_relocate (two interactive steps — pick a unit
-    -- AND a destination). Drive it from a scripted event with [cast_targeted_spell]
-    -- if you need it. =====
 }

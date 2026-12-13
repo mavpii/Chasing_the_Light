@@ -311,16 +311,6 @@ local skill_set = {
 		xp_cost=10,
 	},
 	-------------------------
-	-- RELOCATE
-	-------------------------
-	[28] = {
-		id          = "skill_relocate",
-		label       = label(_"Relocate"),
-		image       = "icons/relocate.png",
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>10 XP</span> to instantly teleport any friendly unit. \n"..header_radius().._"<i>3 hexes.</i>",
-		xp_cost=10,
-	},
-	-------------------------
 	-- ILLUMINATE
 	-------------------------
 	[29] = {
@@ -378,7 +368,7 @@ local skill_set = {
 		id          = "skill_astral_arms",
 		label       = label(_"Weapon"),
 		image       = "icons/sword-astral.png",
-		description = header_spell().._"Change your melee weapon. Uses your spell for this turn.\n           Blade 8x4, Spear 9x3 <i><ref dst='weaponspecial_firststrike'>firststrike</ref></i>, Mace 14x2 <i><ref dst='weaponspecial_slows'>slows</ref></i>, Daggers 4x6 <i><ref dst='weaponspecial_backstab'>backstab</ref></i>.",
+		description = header_spell().._"Change your melee weapon. Uses your spell for this turn.\n           Blade 8x4 astral <i><ref dst='weaponspecial_magical'>magical</ref></i>, Spear 18x2 <i><ref dst='weaponspecial_firststrike'>firststrike</ref></i>, Mace 12x2 <i><ref dst='weaponspecial_slows'>slows</ref></i>, Daggers 4x6 <i><ref dst='weaponspecial_backstab'>backstab</ref></i>.",
 		subskills   = {
 			[1]={ id="skill_arms_blade",   castable = true, label="   <span>".._"Blade"  .."</span>   "},
 			[2]={ id="skill_arms_spear",   castable = true, label="   <span>".._"Spear"  .."</span>   "},
@@ -432,7 +422,7 @@ local skill_set = {
 		id          = "skill_blindflash",
 		label       = label(_"Flash"),
 		image       = "icons/contingency.png",
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> and <span color='#c06a61' style='italic'>your attack</span> to blind every adjacent unit.\n           Blinded units have their attacks disabled and cannot enforce a <ref dst='movement'>ZoC</ref>.",
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> and <span color='#c06a61' style='italic'>your attack</span> to blind every adjacent unit and regain moves lost to their <ref dst='movement'>ZoC</ref>.\n           Blinded units have their attacks disabled and cannot enforce a <ref dst='movement'>ZoC</ref>.",
 		xp_cost=12, atk_cost=1,
 	},
 	-------------------------
