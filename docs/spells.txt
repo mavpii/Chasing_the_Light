@@ -31,6 +31,13 @@
 	
 	Сh2 total: 8
 	
+	
+	
+	
+	
+	
+	
+	
 	HARALIN. Ідея - мати стільки ж заклять у Chapter 2, як і Даеола. Без опційних
 	
 	
@@ -127,3 +134,31 @@
 	Inspire
 	Invincible
 	Bend Fire - замінити на Bend Vines, що замедлює усіх ворогів
+	
+	
+	
+FAISIM
+
+Group 0
+**Astral Arms** - changes the damage type of Faisim's melee attack, free to use
+Blade: 8×4 blade
+Spear: 9×3 pierce, firststrike
+Mace: 14×2 impact, slows
+Daggers: 4×6 blade, backstab
+
+Group 1
+**Flurry** - spell, double your attacks and moves this turn.
+**Teleport** - passive, gets a teleport ability
+**Possess** - spell, take control of an adjacent enemy of her level or lower for 1 turn
+
+
+Group 2
+**Mark** - spell, a chosen enemy within 2 hexes takes +100% damage from all attacks this turn
+**Dread** - passive, adjacent enemies deal 25% less damage
+**Lifetrade** - spell, swap HP percentage with an adjacent enemy
+
+
+Group 3
+**Rally** - spell, all adjacent allies get one extra attack this turn
+**Soultrap** - spell, turn any living enemy you defeat into Ghost
+**Phylactery** — spell, plants a skull beside Faisim. If she dies, she revives at the skull with 50% HP
