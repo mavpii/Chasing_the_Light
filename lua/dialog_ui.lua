@@ -6,6 +6,7 @@ local narration = wesnoth.require "~add-ons/Chasing_the_Light/lua/narration.lua"
 --                                                                    CONSTANTS
 --###########################################################################################################################################################
 local WIDGET_FILE = "~add-ons/Chasing_the_Light/gui/widget/dialogue.cfg"
+local SLANT_MASK = "misc/ctl_dialogue_slant.png"
 
 local WIDGET_ORDER = {
 	{ tag = "button_definition", kind = "button" },
@@ -27,7 +28,10 @@ local BEST_WIDTH = "(if(gamemap_width > 37.5, gamemap_width - 675, gamemap_width
 local SLOT_WIDTH = ("(clamp(%s, 250, 500))"):format(BEST_WIDTH)
 local BOX_OFFSET = ("(floor(%s * 7 / 10))"):format(SLOT_WIDTH)
 
-local LAYOUT = "underlay"
+local LAYOUT = "slant"
+local TAB_FREE_WIDTH = "(gamemap_width / 4)"
+local TEXT_RIGHT_RESERVE = 200
+local TEXT_MIN_INSET = ("(floor(%s * 4 / 5))"):format(SLOT_WIDTH)
 local UNDERLAY_TEXT_GAP = 16
 local PANEL_SIDE_BORDER = 22
 local BOX_MARGIN = 10
@@ -49,16 +53,88 @@ end
 local registered = nil
 local available = {}
 
-local function frame_shapes(cfg)
-	local c = math.max(math.floor(tonumber(cfg.cut) or 0), 0)
-	local open_left = (cfg.open == "left")
-	local open_right = (cfg.open == "right")
-	local cl = open_left and 0 or c
-	local cr = open_right and 0 or c
-	local ct = math.max(cl, cr)
+local function corner_insets(cfg)
+	local insets = {}
+
+	local radius = math.floor(tonumber(cfg.radius) or 0)
+	if radius > 0 then
+		for k = 0, radius - 1 do
+			local dy = radius - k - 0.5
+			local d = radius - math.sqrt(radius * radius - dy * dy)
+			insets[k + 1] = math.max(math.floor(d + 0.5), 0)
+		end
+		return insets
+	end
+
+	local cut = math.floor(tonumber(cfg.cut) or 0)
+	for k = 0, cut - 1 do
+		insets[k + 1] = cut - k
+	end
+	return insets
+end
+
+local function slant_shapes(cfg)
+	local angle = tonumber(cfg.slant) or 65
+	local run = ("%.4f"):format(1 / math.tan(math.rad(angle)))
+	local depth = ("(floor(as_decimal(height - 1) * %s))"):format(run)
+	local slant_left = (cfg.open == "right")
 	local fill, border = cfg.fill_color, cfg.border_color
 	local shapes = {}
 
+	local function line(x1, y1, x2, y2)
+		table.insert(shapes, T.line { x1 = x1, y1 = y1, x2 = x2, y2 = y2, color = border, thickness = 1 })
+	end
+
+	if fill then
+		local r, g, b, a = tostring(fill):match("(%d+)%s*,%s*(%d+)%s*,%s*(%d+)%s*,?%s*(%d*)")
+		a = tonumber(a) or 255
+		local mask = ("%s~BLEND(%s,%s,%s,1.0)~O(%.3f)"):format(SLANT_MASK, r, g, b, a / 255)
+
+		table.insert(shapes, T.rectangle {
+			x = slant_left and ("(%s + 1)"):format(depth) or 0,
+			y = 0,
+			w = ("(width - 1 - %s)"):format(depth),
+			h = "(height)",
+			fill_color = fill,
+		})
+		table.insert(shapes, T.image {
+			name = mask,
+			mirror = slant_left,
+			x = slant_left and 0 or ("(width - 1 - %s)"):format(depth),
+			y = 0,
+			w = ("(%s + 1)"):format(depth),
+			h = "(height)",
+		})
+	end
+
+	if border then
+		if slant_left then
+			line(("(%s + 1)"):format(depth), 0, "(width - 1)", 0)
+			line(1, "(height - 1)", "(width - 1)", "(height - 1)")
+			line(depth, 0, 0, "(height - 1)")
+		else
+			line(0, 0, ("(width - 2 - %s)"):format(depth), 0)
+			line(0, "(height - 1)", "(width - 2)", "(height - 1)")
+			line(("(width - 1 - %s)"):format(depth), 0, "(width - 1)", "(height - 1)")
+		end
+	end
+
+	return shapes
+end
+
+local function frame_shapes(cfg)
+	if cfg.slant then return slant_shapes(cfg) end
+
+	local corner = corner_insets(cfg)
+	local closed_left = (cfg.open ~= "left")
+	local closed_right = (cfg.open ~= "right")
+	local left = closed_left and corner or {}
+	local right = closed_right and corner or {}
+	local rows = math.max(#left, #right, 1)
+	local fill, border = cfg.fill_color, cfg.border_color
+	local shapes = {}
+
+	local function at(insets, k) return insets[k + 1] or 0 end
 	local function from_right(n) return ("(width - %d)"):format(1 + n) end
 	local function from_bottom(n) return ("(height - %d)"):format(1 + n) end
 
@@ -66,40 +142,47 @@ local function frame_shapes(cfg)
 		table.insert(shapes, T.line { x1 = x1, y1 = y1, x2 = x2, y2 = y2, color = color, thickness = 1 })
 	end
 
+	local function both_edges(k, draw)
+		draw(k)
+		draw(from_bottom(k))
+	end
+
 	if fill then
 		table.insert(shapes, T.rectangle {
 			x = 0,
-			y = ct,
+			y = rows,
 			w = "(width)",
-			h = ("(height - %d)"):format(2 * ct),
+			h = ("(height - %d)"):format(2 * rows),
 			fill_color = fill,
 		})
-		for k = 0, ct - 1 do
-			local x1 = (k < cl) and (cl - k) or 0
-			local x2 = from_right((k < cr) and (cr - k) or 0)
-			line(x1, k, x2, k, fill)
-			line(x1, from_bottom(k), x2, from_bottom(k), fill)
+		for k = 0, rows - 1 do
+			local x1 = at(left, k)
+			local x2 = from_right(at(right, k))
+			both_edges(k, function(y) line(x1, y, x2, y, fill) end)
 		end
 	end
 
 	if border then
-		line(cl, 0, from_right(cr), 0, border)
-		line(cl, from_bottom(0), from_right(cr), from_bottom(0), border)
-		if not open_left then
-			local edge = math.max(cl, 1)
-			line(0, edge, 0, from_bottom(edge), border)
+		both_edges(0, function(y) line(at(left, 0), y, from_right(at(right, 0)), y, border) end)
+
+		for k = 1, rows - 1 do
+			if closed_left then
+				local x1 = at(left, k)
+				local x2 = math.max(x1, at(left, k - 1) - 1)
+				both_edges(k, function(y) line(x1, y, x2, y, border) end)
+			end
+			if closed_right then
+				local d = at(right, k)
+				local d_end = math.max(d, at(right, k - 1) - 1)
+				both_edges(k, function(y) line(from_right(d_end), y, from_right(d), y, border) end)
+			end
 		end
-		if not open_right then
-			local edge = math.max(cr, 1)
-			line(from_right(0), edge, from_right(0), from_bottom(edge), border)
+
+		if closed_left then
+			line(0, rows, 0, from_bottom(rows), border)
 		end
-		if cl >= 2 then
-			line(cl - 1, 1, 1, cl - 1, border)
-			line(1, from_bottom(cl - 1), cl - 1, from_bottom(1), border)
-		end
-		if cr >= 2 then
-			line(from_right(cr - 1), 1, from_right(1), cr - 1, border)
-			line(from_right(1), from_bottom(cr - 1), from_right(cr - 1), from_bottom(1), border)
+		if closed_right then
+			line(from_right(0), rows, from_right(0), from_bottom(rows), border)
 		end
 	end
 
@@ -322,6 +405,8 @@ local function box_panel(msg, options, level, insets)
 		T.column {
 			horizontal_grow = true,
 			vertical_alignment = "top",
+			border = "right",
+			border_size = TEXT_RIGHT_RESERVE,
 			T.label {
 				use_markup = true,
 				wrap = true,
@@ -408,7 +493,8 @@ local function scene(msg, options, level)
 
 	local on_left = (msg.left_side ~= false) or (second ~= nil)
 	local show_art = level.portrait
-	local underlay = (LAYOUT == "underlay")
+	local tab = (LAYOUT == "tab") or (LAYOUT == "slant")
+	local underlay = tab or (LAYOUT == "underlay")
 
 	local art_layers = {}
 	local first_width, second_width
@@ -431,7 +517,10 @@ local function scene(msg, options, level)
 	local box_border = "all"
 	if underlay then
 		local open = on_left and "left" or "right"
-		local frame = "ctl_dialogue_box_open_" .. open
+		local prefix = "ctl_dialogue_box_open_"
+		if LAYOUT == "tab" then prefix = "ctl_dialogue_box_tab_" end
+		if LAYOUT == "slant" then prefix = "ctl_dialogue_box_slant_" end
+		local frame = prefix .. open
 		local left_margin, right_margin = BOX_MARGIN, BOX_MARGIN
 		if available[frame] then
 			insets.frame = frame
@@ -440,11 +529,18 @@ local function scene(msg, options, level)
 		end
 
 		local function side(width, margin)
-			if width then return { width = width, margin = margin } end
+			if width then
+				width = ("(max(%s, %s))"):format(width, TEXT_MIN_INSET)
+			else
+				width = TEXT_MIN_INSET
+			end
+			return { width = width, margin = margin }
 		end
 		if on_left then
 			insets.left = side(first_width, left_margin)
-			insets.right = side(second_width, right_margin)
+			if second_width then
+				insets.right = side(second_width, right_margin)
+			end
 		else
 			insets.right = side(first_width, right_margin)
 		end
@@ -468,7 +564,13 @@ local function scene(msg, options, level)
 
 	local cells = { grow_factor = 0 }
 	if underlay then
+		local filler = tab and T.column {
+			grow_factor = 0,
+			T.spacer { width = TAB_FREE_WIDTH, height = 1 },
+		}
+		if filler and not on_left then table.insert(cells, filler) end
 		table.insert(cells, box)
+		if filler and on_left then table.insert(cells, filler) end
 	elseif on_left then
 		table.insert(cells, slot())
 		table.insert(cells, box)
