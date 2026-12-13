@@ -519,7 +519,8 @@ local skill_set = {
 		id          = "skill_interdict",
 		label       = label(_"Interdict"),
 		image       = "attacks/kelp.png",
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>16 XP</span> to interdict one adjacent, empty hex.\n           No unit can enter or cross it. Lasts until cancelled.",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>16 XP</span>, щоб виростити ліс на сусідній порожній клітинці до скасування.\n           Суходіл стає непрохідним, а вода вкривається деревами.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>16 XP</span> to grow a forest on an adjacent empty hex until cancelled.\n           Land becomes impassable, water becomes covered in trees.",
 		xp_cost=16,
 	},
 	-------------------------
