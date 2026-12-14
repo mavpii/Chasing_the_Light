@@ -55,6 +55,9 @@ section "Spell ids used by scenarios"
 grep -vh '^[[:space:]]*#' "$ROOT"/scenarios/*.cfg \
     | grep -oh "skill_[a-z_0-9]*" | grep -v '^skill_set$' | sort -u > /tmp/lint_used.txt
 grep -oh 'id *= *"skill_[a-z_0-9]*"' "$TABLE" | sed 's/.*"\(.*\)"/\1/' | sort -u > /tmp/lint_have.txt
+grep -oE '(^|[^a-z_])id[[:space:]]*=[[:space:]]*"?skill_[a-z_0-9]*|duration,id=[a-z]+,skill_[a-z_0-9]*' "$SPELLS" \
+    | grep -o 'skill_[a-z_0-9]*' >> /tmp/lint_have.txt
+sort -u /tmp/lint_have.txt -o /tmp/lint_have.txt
 # Event names derived from a spell id are not catalogue entries.
 missing=$(comm -23 /tmp/lint_used.txt /tmp/lint_have.txt \
     | grep -v '_cast$\|_cast_pre$\|_cast_post$\|_pre$\|_post$\|_cancel$\|_casting$')
@@ -129,7 +132,6 @@ section "WML structure (spells.cfg)"
 # the call site closes them (or the other way round). What matters is that the
 # difference does not drift, so each is checked against its known delta.
 #   #define  +2 : two macros are opened inside other macros' bodies
-#   [object] +2 : macros that emit an opening [object] for the caller to close
 check_delta() { # name opens closes expected
     if [ $(( $2 - $3 )) -eq "$4" ]; then
         ok "$1 as expected ($2/$3)"
@@ -140,7 +142,8 @@ check_delta() { # name opens closes expected
 check_delta "#define/#enddef" \
     "$(grep -c '^[[:space:]]*#define' "$SPELLS")" "$(grep -c '^[[:space:]]*#enddef' "$SPELLS")" 2
 check_delta "[object]" \
-    "$(grep -o '\[object\]' "$SPELLS" | wc -l)" "$(grep -o '\[/object\]' "$SPELLS" | wc -l)" 2
+    "$(grep -v '^[[:space:]]*#' "$SPELLS" | grep -o '\[object\]' | wc -l)" \
+    "$(grep -v '^[[:space:]]*#' "$SPELLS" | grep -o '\[/object\]' | wc -l)" 0
 for pair in "if:/if" "then:/then" "elseif:/elseif" "event:/event" "foreach:/foreach"; do
     open="${pair%%:*}"; close="${pair##*:}"
     check_delta "[$open]" "$(grep -o "\[$open\]" "$SPELLS" | wc -l)" "$(grep -o "\[$close\]" "$SPELLS" | wc -l)" 0

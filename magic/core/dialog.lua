@@ -32,6 +32,8 @@ local MOD_LIVE_OPTIONS = {
     { id = "ctl_magic_mod_advance", kind = "choice", values = { "default", "amla", "levels" },
       labels = { _"Spells only", _"Spells + AMLAs", _"Spells + Level ups" },
       label = _"Experience is used for", default = "levels" },
+    { id = "ctl_magic_mod_scaling", kind = "bool",
+      label = _"Spell attacks grow with level", default = true },
     { id = "ctl_magic_mod_change",  kind = "bool",
       label = _"Spells can be changed later", default = true },
     { id = "ctl_magic_mod_ai",      kind = "bool",
@@ -130,8 +132,9 @@ local function describe(spell)
     local level    = desc_ctx and desc_ctx.level    or 1
     local unlocked = desc_ctx and desc_ctx.unlocked or {}
 
+    local scaling = wml.variables["ctl_magic_mod_scaling"]
     local text, needs_level
-    if spell.description_by_level then
+    if spell.description_by_level and (scaling == true or scaling == "yes" or not spell.description) then
         text, needs_level = description_for_level(spell.description_by_level, level)
     else
         text = spell.description

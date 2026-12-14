@@ -62,12 +62,7 @@ return {
 
     -- bend nature (rose spells). CAVEAT: their push/lava-damage extras live in the
     -- interactive click handler, so an auto-cast only runs the per-hex _cast body.
-    -- bend: every element now lasts 2 turns and the terrain always comes back, so
-    -- earth is worth more than it was (a wall AND the unit on it petrified for two
-    -- turns) and water less (shallow water + slow, no longer an impassable moat).
-    skill_bend_lava  = { kind = "damage", range = 4, power = 20, dtype = "fire", base = 8 },
     skill_bend_earth = { kind = "damage", range = 4, power = 6,  base = 8 },
-    skill_bend_water = { kind = "damage", range = 4, power = 3,  base = 5 },
 
     -- adjacent execute: undead and monsters only, half of the wounds they carry
     skill_dispel     = { kind = "execute", range = 1, share = 0.5, dtype = "arcane",

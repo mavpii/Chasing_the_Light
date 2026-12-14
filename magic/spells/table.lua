@@ -28,6 +28,7 @@ local skill_set = {
 		id          = "skill_magic_blast",
 		label       = label(_"Magic Blast"),
 		image       = "attacks/mud-missile.png",
+		description = header_attack().._"Ranged 9x2 impact, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
 		description_by_level = {
 			[1] = header_attack().._"Ranged 9x2 impact, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
 			[2] = header_attack().._"Ranged 12x3 impact, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
@@ -46,18 +47,14 @@ local skill_set = {
 		description = header_spell().._"Summon the spirit of nature to your aid, even when outside the keep.\n           This spell uses <span color='#FFD700' style='italic'>gold</span> and <span color='#00bbe6' style='italic'>experience</span>.",
 		description_extra_separator = ", ",
 		description_extra = {
-			skill_summon_mud   = _"           <i><ref dst='unit_Mudcrawler'>Mudcrawler</ref></i>",
-			skill_summon_rock  = _"           <i><ref dst='unit_Elemental Rock'>Rock Elemental</ref></i>",
 			skill_summon_water = _"           <i><ref dst='unit_Elemental Water'>Water Elemental</ref></i>",
 			skill_summon_air   = _"           <i><ref dst='unit_Elemental Air'>Air Elemental</ref></i>",
 			skill_summon_fire  = _"           <i><ref dst='unit_Elemental Fire'>Fire Elemental</ref></i>",
 		},
 		subskills   = {
-			[1]={ id="skill_summon_mud",     xp_cost=6,  gold_cost=8,  label="   <span>".._"Mud"  .." (<span color='#FFD700' style='italic'>".._"8G" .."</span> <span color='#00bbe6' style='italic'>".._"6 XP".."</span>)</span>   " },
-			[2]={ id="skill_summon_rock",    xp_cost=8,  gold_cost=14, label="   <span>".._"Stone".." (<span color='#FFD700' style='italic'>".._"14G".."</span> <span color='#00bbe6' style='italic'>".._"8 XP".."</span>)</span>   " },
-			[3]={ id="skill_summon_water",   xp_cost=8,  gold_cost=10, label="   <span>".._"Water".." (<span color='#FFD700' style='italic'>".._"10G".."</span> <span color='#00bbe6' style='italic'>".._"8 XP".."</span>)</span>   " },
-			[4]={ id="skill_summon_air",     xp_cost=8,  gold_cost=10, label="   <span>".._"Air"  .." (<span color='#FFD700' style='italic'>".._"10G".."</span> <span color='#00bbe6' style='italic'>".._"8 XP".."</span>)</span>   " },
-			[5]={ id="skill_summon_fire",    xp_cost=8,  gold_cost=12, label="   <span>".._"Fire" .." (<span color='#FFD700' style='italic'>".._"12G".."</span> <span color='#00bbe6' style='italic'>".._"8 XP".."</span>)</span>   " }, },
+			[1]={ id="skill_summon_water",   xp_cost=8,  gold_cost=10, label="   <span>".._"Water".." (<span color='#FFD700' style='italic'>".._"10G".."</span> <span color='#00bbe6' style='italic'>".._"8 XP".."</span>)</span>   " },
+			[2]={ id="skill_summon_air",     xp_cost=8,  gold_cost=10, label="   <span>".._"Air"  .." (<span color='#FFD700' style='italic'>".._"10G".."</span> <span color='#00bbe6' style='italic'>".._"8 XP".."</span>)</span>   " },
+			[3]={ id="skill_summon_fire",   xp_cost=8,  gold_cost=12, label="   <span>".._"Fire" .." (<span color='#FFD700' style='italic'>".._"12G".."</span> <span color='#00bbe6' style='italic'>".._"8 XP".."</span>)</span>   " }, },
 	},
 	-------------------------
 	-- SHIELD
@@ -76,7 +73,7 @@ local skill_set = {
  		id          = "skill_stasis",
  		label       = label(_"Stasis"),
  		image       = "icons/stasis.png",
- 		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> and <span color='#c06a61' style='italic'>your attack</span> to <i><ref dst='weaponspecial_petrifies'>petrify</ref></i> yourself and adjacent units until the start of your next turn.",
+ 		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> and <span color='#c06a61' style='italic'>your attack</span> to <i><ref dst='weaponspecial_petrifies'>petrify</ref></i> yourself and adjacent units\n           until the start of your next turn.",
  		xp_cost=12,
  	},
 	-------------------------
@@ -136,26 +133,13 @@ local skill_set = {
 		description = header_passive().._"Begin each scenario with your trusty pet <i><ref dst='unit_Raven'>raven</ref></i>.\n               Your familiar’s level and XP persist across scenarios, but reset if it dies.",
 	},
 	-------------------------
-	-- BEND NATURE
-	-------------------------
-	[10] = {
-		id          = "skill_bend",
-		label       = label(_"Bend Nature"),
-		image       = "icons/landmass.png",
-		-- #po: Змініть клітинки в обраному напрямку на <b>2 ходи</b>, після чого місцевість повертається.\n           Земля: непрохідна, <i>скам'яніння</i> · Вода: мілка вода, <i>сповільнення</i> · Лава: 50 вогняної шкоди.
-		description = header_spell().._"Bend the hexes in a chosen direction for <b>2 turns</b>, after which the terrain returns.\n           Earth: impassable, <ref dst='weaponspecial_petrifies'>petrifies</ref> · Water: shallow water, <ref dst='weaponspecial_slows'>slows</ref> · Lava: 50 fire damage.",
-		subskills   = {
-			[1]={ id="skill_bend_earth",  xp_cost=12, label="   <span>".._"Earth".." (<span color='#00bbe6' style='italic'>".._"12 XP".."</span>)</span>   " },
-			[2]={ id="skill_bend_water",  xp_cost=8,  label="   <span>".._"Water".." (<span color='#00bbe6' style='italic'>".._"8 XP" .."</span>)</span>   " },
-			[3]={ id="skill_bend_lava",   xp_cost=32, label="   <span>".._"Lava" .." (<span color='#00bbe6' style='italic'>".._"32 XP".."</span>)</span>   " },	},
-	},
-	-------------------------
 	-- FIREBALL2
 	-------------------------
 	[11] = {
 		id          = "skill_fireball2",
 		label       = label(_"Fireball"),
 		image       = "attacks/fireball.png",
+		description = header_attack().._"Ranged 8x4 fire, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
 		description_by_level = {
 			[1] = header_attack().._"Ranged 6x4 fire, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
 			[2] = header_attack().._"Ranged 8x4 fire, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
@@ -226,6 +210,7 @@ local skill_set = {
 		id          = "skill_lightning",
 		label       = label(_"Chain Lightning"),
 		image       = "attacks/lightning.png",
+		description = header_attack().._"Ranged 9x4 fire, <i><ref dst='weaponspecial_magical'>magical</ref></i>. If this attack kills an enemy, you may attack again.",
 		description_by_level = {
 			[1] = header_attack().._"Ranged 5x4 fire, <i><ref dst='weaponspecial_magical'>magical</ref></i>. If this attack kills an enemy, you may attack again.",
 			[3] = header_attack().._"Ranged 9x4 fire, <i><ref dst='weaponspecial_magical'>magical</ref></i>. If this attack kills an enemy, you may attack again.",
@@ -259,6 +244,7 @@ local skill_set = {
 		id          = "skill_magic_missile",
 		label       = label(_"Magic Missile"),
 		image       = "attacks/magic-missile.png",
+		description = header_attack().._"Ranged 10x3 fire, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
 		description_by_level = {
 			[1] = header_attack().._"Ranged 7x3 fire, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
 			[2] = header_attack().._"Ranged 10x3 fire, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
@@ -355,11 +341,8 @@ local skill_set = {
 		id          = "skill_fury",
 		label       = label(_"Magic Rage"),
 		image       = "attacks/frenzy.png",
-		description_by_level = {
-			[1] = header_attack().._"Melee 7x3 fire, <i><ref dst='weaponspecial_berserk'>berserk</ref></i>, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
-			[3] = header_attack().._"Melee 10x3 fire, <i><ref dst='weaponspecial_berserk'>berserk</ref></i>, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
-			[4] = header_attack().._"Melee 13x3 fire, <i><ref dst='weaponspecial_berserk'>berserk</ref></i>, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
-		},
+		-- #po: Ваша власна атака ближнього бою стає <i>вогняною</i> та отримує <i>берсерк</i>.
+		description = header_passive().._"Your own melee attack deals <i>fire</i> damage and gains <i><ref dst='weaponspecial_berserk'>berserk</ref></i>.",
 	},
 	-------------------------
 	-- ASTRAL ARMS
@@ -382,7 +365,7 @@ local skill_set = {
 	[37] = {
 		id          = "skill_phantom_flurry",
 		label       = label(_"Flurry"), --TODO
-		image       = "icons/dancing-daggers.png", --TODO
+		image       = "icons/boots_elven.png",
 		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> to double your attacks and movement points this turn.",
 		xp_cost     = 12,
 	},
@@ -392,7 +375,7 @@ local skill_set = {
 	[47] = {
 		id          = "skill_phylactery",
 		label       = label(_"Phylactery"),
-		image       = "icons/contingency.png",
+		image       = "icons/jewelry_necklace_amber.png",
 		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>48 XP</span> to plant a skull on a chosen adjacent hex.\n           If you die while it stands, you revive on its hex with <i>50% HP</i>.",
 		xp_cost     = 48,
 	},
@@ -442,7 +425,7 @@ local skill_set = {
 		id          = "skill_alien_bones",
 		label       = label(_"Alien Bones"),
 		image       = "icons/locked.png",
-		description = header_passive().._"Your skeleton is stitched together from beasts, not from a man.\n           Whenever an allied undead dies within <i>3</i> hexes of you, you scavenge its bones and heal <i>8 HP per its level</i>.",
+		description = header_passive().._"Whenever an allied undead dies within <i>3</i> hexes of you,\n           you heal <i>8 HP per its level</i>.",
 	},
 	-------------------------
 	-- MATTER EXCHANGE
@@ -554,7 +537,7 @@ local skill_set = {
 	-- SACRIFICE
 	-------------------------
 	[64] = {
-		id          = "skill_sacrifice",
+		id          = "skill_soulbound",
 		label       = label(_"Sacrifice"),
 		image       = "icons/locked.png",
 		description = header_passive().._"Every hit you take heals you to full and is passed on to a random ally instead.\n           That ally takes <i>100%</i> of the damage, and the blow can kill it.",
@@ -595,7 +578,7 @@ local skill_set = {
 		id          = "skill_teleport",
 		label       = label(_"Teleport"),
 		image       = "icons/relocate.png",
-		description = header_passive().._"Gain the <i><ref dst='ability_teleport'>teleport</ref></i> ability: move between free villages your side owns as if they were adjacent.",
+		description = header_passive().._"Gain the <i><ref dst='ability_teleport'>teleport</ref></i> ability.",
 	},
 	-------------------------
 	-- POSSESS
@@ -603,7 +586,7 @@ local skill_set = {
 	[69] = {
 		id          = "skill_possess",
 		label       = label(_"Possess"),
-		image       = "icons/glamour.png",
+		image       = "attacks/gaze-horhami.png",
 		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>20 XP</span> to control an adjacent enemy of your level or lower until your turn ends.\n           It acts with full MP and attacks. Leaders cannot be possessed.",
 		xp_cost     = 20,
 	},
@@ -613,7 +596,7 @@ local skill_set = {
 	[70] = {
 		id          = "skill_mark",
 		label       = label(_"Mark"),
-		image       = "icons/counterspell.png",
+		image       = "attacks/circle-destr.png",
 		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>10 XP</span> to mark an enemy. Attacks against it deal <i>double damage</i> until your next turn.\n"..header_radius().._"<i>2 hexes.</i>",
 		xp_cost     = 10,
 	},
@@ -623,7 +606,7 @@ local skill_set = {
 	[71] = {
 		id          = "skill_dread",
 		label       = label(_"Dread"),
-		image       = "icons/sap.png",
+		image       = "attacks/devour.png",
 		description = header_passive().._"Adjacent enemies deal <i>25% less damage</i>.",
 	},
 	-------------------------
@@ -632,7 +615,7 @@ local skill_set = {
 	[72] = {
 		id          = "skill_lifetrade",
 		label       = label(_"Lifetrade"),
-		image       = "icons/enervate.png",
+		image       = "attacks/pain-missile-big.png",
 		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>14 XP</span> to swap your HP percentage with an adjacent enemy.",
 		xp_cost     = 14,
 	},
@@ -642,7 +625,7 @@ local skill_set = {
 	[73] = {
 		id          = "skill_rally",
 		label       = label(_"Rally"),
-		image       = "icons/massheal.png",
+		image       = "icons/combined-arms.png",
 		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> to give every adjacent ally <i>+1 attack</i> this turn.",
 		xp_cost     = 12,
 	},
@@ -652,8 +635,116 @@ local skill_set = {
 	[74] = {
 		id          = "skill_soultrap",
 		label       = label(_"Soultrap"),
-		image       = "icons/find-familiar.png",
+		image       = "attacks/wail.png",
 		description = header_passive().._"Every living enemy you kill rises on your side as a <ref dst='unit_Ghost'>Ghost</ref>.",
+	},
+	-------------------------
+	-- SUMMON MUD
+	-------------------------
+	[75] = {
+		id          = "skill_summon_mud",
+		label       = label(_"Summon Mud"),
+		image       = "icons/summon-mud.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>6 XP</span>, щоб закликати <i>Грязьовика</i> на сусідню клітинку.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>6 XP</span> to summon a <i><ref dst='unit_Mudcrawler'>Mudcrawler</ref></i> on an adjacent hex.",
+		xp_cost     = 6,
+	},
+	-------------------------
+	-- SUMMON ROCK
+	-------------------------
+	[76] = {
+		id          = "skill_summon_rock",
+		label       = label(_"Summon Rock"),
+		image       = "icons/summon-rock.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>10 XP</span>, щоб закликати <i>Кам'яного елементаля</i> на сусідню клітинку.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>10 XP</span> to summon a <i><ref dst='unit_Elemental Rock'>Rock Elemental</ref></i> on an adjacent hex.",
+		xp_cost     = 10,
+	},
+	-------------------------
+	-- BEND EARTH
+	-------------------------
+	[77] = {
+		id          = "skill_bend_earth",
+		label       = label(_"Bend Earth"),
+		image       = "icons/landmass.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>12 XP</span>, щоб зробити клітинки в обраному напрямку непрохідними на <b>2 ходи</b>.\n           Юніти на них <i>скам'яніють</i>.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> to make the hexes in a chosen direction impassable for <b>2 turns</b>.\n           Units on them are <i><ref dst='weaponspecial_petrifies'>petrified</ref></i>.",
+		xp_cost     = 12,
+	},
+	-------------------------
+	-- BEND NATURE
+	-------------------------
+	[84] = {
+		id          = "skill_bend_nature",
+		label       = label(_"Bend Nature"),
+		image       = "attacks/kelp.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>8 XP</span>, щоб живопліт пробіг <b>4</b> клітинки в обраному напрямку.\n           Вороги на його шляху <i>сповільнюються</i>.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>8 XP</span> to send a hedge through <b>4</b> hexes in a chosen direction.\n           Enemies in its path are <i><ref dst='weaponspecial_slows'>slowed</ref></i>.",
+		xp_cost     = 8,
+	},
+	-------------------------
+	-- RIFT
+	-------------------------
+	[78] = {
+		id          = "skill_rift",
+		label       = label(_"Rift"),
+		image       = "icons/cataclysm.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>40 XP</span> та <span color='#c06a61' style='italic'>вашу атаку</span>, щоб поранити всіх у радіусі 3 клітинок на 40%-80%\n           їхніх поточних ОЗ. Спалює ліси й руйнує замки та села.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>40 XP</span> and <span color='#c06a61' style='italic'>your attack</span> to injure everyone in a 3-hex radius for 40%-80%\n           of their current HP. Burns forest and levels castles/villages.",
+		xp_cost=40, atk_cost=1,
+	},
+	-------------------------
+	-- EARTHSHAKE
+	-------------------------
+	[79] = {
+		id          = "skill_earthshake",
+		label       = label(_"Earthshake"),
+		image       = "attacks/rock_thrown.png",
+		-- #po: Дальня атака 12x3 дробляча, <i>магічна</i>.
+		description = header_attack().._"Ranged 12x3 impact, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
+	},
+	-------------------------
+	-- INVINCIBLE
+	-------------------------
+	[80] = {
+		id          = "skill_invincible",
+		label       = label(_"Invincible"),
+		image       = "attacks/bubble.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>12 XP</span>, щоб зробити сусіднього союзника невразливим до вашого наступного ходу.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> to make an adjacent ally <i>invulnerable</i> until your next turn.",
+		xp_cost     = 12,
+	},
+	-------------------------
+	-- SACRIFICE
+	-------------------------
+	[81] = {
+		id          = "skill_sacrifice",
+		label       = label(_"Sacrifice"),
+		image       = "attacks/curse.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>8 XP</span>, щоб позначити сусіднього юніта. Якщо він помре до вашого наступного ходу, він вибухне,\n           завдавши 15-20 вогняної шкоди кожному сусідньому юніту. Вороги лишаються щонайменше з 1 ОЗ.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>8 XP</span> to mark an adjacent unit. If it dies before your next turn, it explodes,\n           dealing <i>15-20 fire</i> damage to every adjacent unit. Enemies are left with at least 1 HP.",
+		xp_cost     = 8,
+	},
+	-------------------------
+	-- PROVOKE
+	-------------------------
+	[82] = {
+		id          = "skill_provoke",
+		label       = label(_"Provoke"),
+		image       = "attacks/heater-shield.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>4 XP</span>. До кінця свого наступного ходу сусідні вороги можуть атакувати лише вас.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>4 XP</span>. Until the end of their next turn, adjacent enemies can only attack you.",
+		xp_cost     = 4,
+	},
+	-------------------------
+	-- HEROISM
+	-------------------------
+	[83] = {
+		id          = "skill_heroism",
+		label       = label(_"Heroism"),
+		image       = "icons/crossed_sword_and_hammer.png",
+		-- #po: Сусідні союзники завдають на <i>50% більше</i> шкоди, коли атакують ворога вищого рівня.
+		description = header_passive().._"Adjacent allies deal <i>50% more</i> damage when attacking a higher-level enemy.",
 	},
 }
 
