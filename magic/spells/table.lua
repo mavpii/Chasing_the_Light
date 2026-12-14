@@ -135,7 +135,7 @@ local skill_set = {
 	-------------------------
 	-- FIREBALL2
 	-------------------------
-	[11] = {
+	[10] = {
 		id          = "skill_fireball2",
 		label       = label(_"Fireball"),
 		image       = "attacks/fireball.png",
@@ -150,7 +150,7 @@ local skill_set = {
 	-------------------------
 	-- GLAMOUR
 	-------------------------
-	[12] = {
+	[11] = {
 		id          = "skill_glamour",
 		label       = label(_"Glamour"),
 		image       = "icons/glamour.png",
@@ -159,7 +159,7 @@ local skill_set = {
 	-------------------------
 	-- ENERVATE
 	-------------------------
-	[13] = {
+	[12] = {
 		id          = "skill_enervate",
 		label       = label(_"Siphon"),
 		image       = "icons/enervate.png", -- better than fireball2 vs orcs or undead, but sarians resist arcane and are vulnerable to fire. You also get this a few scenarios later than fireball2.
@@ -168,7 +168,7 @@ local skill_set = {
 	-------------------------
 	-- BLIZZARD
 	-------------------------
-	[14] = {
+	[13] = {
 		id          = "skill_blizzard",
 		label       = label(_"Blizzard"),
 		image       = "icons/blizzard.png",
@@ -178,7 +178,7 @@ local skill_set = {
 	-------------------------
 	-- COUNTERSPELL
 	-------------------------
-	[15] = {
+	[14] = {
 		id          = "skill_counterspell",
 		label       = label(_"Counterspell"),
 		image       = "icons/counterspell.png",
@@ -188,7 +188,7 @@ local skill_set = {
 	-------------------------
 	-- DANCING DAGGERS
 	-------------------------
-	[17] = {
+	[15] = {
 		id          = "skill_dancing_daggers",
 		label       = label(_"Dancing Daggers"),
 		image       = "icons/dancing-daggers.png",
@@ -197,7 +197,7 @@ local skill_set = {
 	-------------------------
 	-- CONTINGENCY
 	-------------------------
-	[19] = {
+	[16] = {
 		id          = "skill_contingency",
 		label       = label(_"Contingency"),
 		image       = "icons/contingency.png",
@@ -206,7 +206,7 @@ local skill_set = {
 	-------------------------
 	-- LIGHTNING
 	-------------------------
-	[20] = {
+	[17] = {
 		id          = "skill_lightning",
 		label       = label(_"Chain Lightning"),
 		image       = "attacks/lightning.png",
@@ -220,7 +220,7 @@ local skill_set = {
 	-------------------------
 	-- TIME DILATION
 	-------------------------
-	[21] = {
+	[18] = {
 		id          = "skill_time_dilation",
 		label       = label(_"Time Dilation"),
 		image       = "icons/time-dilation.png",
@@ -230,7 +230,7 @@ local skill_set = {
 	-------------------------
 	-- CATACLYSM
 	-------------------------
-	[22] = {
+	[19] = {
 		id          = "skill_cataclysm",
 		label       = label(_"Cataclysm"),
 		image       = "icons/cataclysm.png",
@@ -240,7 +240,7 @@ local skill_set = {
 	-------------------------
 	-- MAGIC MISSILE
 	-------------------------
-	[23] = {
+	[20] = {
 		id          = "skill_magic_missile",
 		label       = label(_"Magic Missile"),
 		image       = "attacks/magic-missile.png",
@@ -255,7 +255,7 @@ local skill_set = {
 	-------------------------
 	-- DISTANT ATTACK
 	-------------------------
-	[24] = {
+	[21] = {
 		id          = "skill_disattack",
 		label       = label(_"Ray of Light"),
 		image       = "attacks/beam-eye.png",
@@ -266,7 +266,7 @@ local skill_set = {
 	-------------------------
 	-- SWAP
 	-------------------------
-	[25] = {
+	[22] = {
 		id          = "skill_swap",
 		label       = label(_"Swap"),
 		image       = "icons/swap.png",
@@ -277,7 +277,7 @@ local skill_set = {
 	-------------------------
 	-- DISTANT HEAL
 	-------------------------
-	[26] = {
+	[23] = {
 		id          = "skill_disheal",
 		label       = label(_"Distant Heal"),
 		image       = "icons/disheal.png",
@@ -288,7 +288,7 @@ local skill_set = {
 	-------------------------
 	-- WARD
 	-------------------------
-	[27] = {
+	[24] = {
 		id          = "skill_ward",
 		label       = label(_"Holy Ward"),
 		image       = "icons/ward.png",
@@ -299,7 +299,7 @@ local skill_set = {
 	-------------------------
 	-- ILLUMINATE
 	-------------------------
-	[29] = {
+	[25] = {
 		id          = "skill_illuminate",
 		label       = label(_"Illuminate"),
 		image       = "icons/illuminate.png",
@@ -308,7 +308,7 @@ local skill_set = {
 	-------------------------
 	-- LIGHTBEAM
 	-------------------------
-	[30] = {
+	[26] = {
 		id          = "skill_lightbeam",
 		label       = label(_"Lightbeam"),
 		image       = "attacks/lightbeam.png",
@@ -317,7 +317,7 @@ local skill_set = {
 	-------------------------
 	-- MASSHEAL
 	-------------------------
-	[32] = {
+	[27] = {
 		id          = "skill_massheal",
 		label       = label(_"Massive Heal"),
 		image       = "icons/massheal.png",
@@ -327,7 +327,7 @@ local skill_set = {
 	-------------------------
 	-- SMITE
 	-------------------------
-	[33] = {
+	[28] = {
 		id          = "skill_smite",
 		label       = label(_"Smite"),
 		image       = "attacks/banishment.png",
@@ -337,7 +337,7 @@ local skill_set = {
 	-------------------------
 	-- RAGE
 	-------------------------
-	[34] = {
+	[29] = {
 		id          = "skill_fury",
 		label       = label(_"Magic Rage"),
 		image       = "attacks/frenzy.png",
@@ -347,7 +347,7 @@ local skill_set = {
 	-------------------------
 	-- ASTRAL ARMS
 	-------------------------
-	[35] = {
+	[30] = {
 		id          = "skill_astral_arms",
 		label       = label(_"Weapon"),
 		image       = "icons/sword-astral.png",
@@ -362,7 +362,7 @@ local skill_set = {
 	-------------------------
 	-- PHANTOM FLURRY
 	-------------------------
-	[37] = {
+	[31] = {
 		id          = "skill_phantom_flurry",
 		label       = label(_"Flurry"), --TODO
 		image       = "icons/boots_elven.png",
@@ -372,7 +372,7 @@ local skill_set = {
 	-------------------------
 	-- PHYLACTERY
 	-------------------------
-	[47] = {
+	[32] = {
 		id          = "skill_phylactery",
 		label       = label(_"Phylactery"),
 		image       = "icons/jewelry_necklace_amber.png",
@@ -382,7 +382,7 @@ local skill_set = {
 	-------------------------
 	-- EMPATHY
 	-------------------------
-	[48] = {
+	[33] = {
 		id          = "skill_empathy",
 		label       = label(_"Empathy"),
 		image       = "icons/potion_red_small.png",
@@ -391,7 +391,7 @@ local skill_set = {
 	-------------------------
 	-- DISPEL
 	-------------------------
-	[49] = {
+	[34] = {
 		id          = "skill_dispel",
 		label       = label(_"Purge"),
 		image       = "attacks/eyeofstorm.png",
@@ -401,7 +401,7 @@ local skill_set = {
 	-------------------------
 	-- BLINDING FLASH
 	-------------------------
-	[50] = {
+	[35] = {
 		id          = "skill_blindflash",
 		label       = label(_"Flash"),
 		image       = "icons/contingency.png",
@@ -411,7 +411,7 @@ local skill_set = {
 	-------------------------
 	-- GLYPH
 	-------------------------
-	[51] = {
+	[36] = {
 		id          = "skill_glyph",
 		label       = label(_"Glyph"),
 		image       = "attacks/rune.png",
@@ -421,7 +421,7 @@ local skill_set = {
 	-------------------------
 	-- ALIEN BONES
 	-------------------------
-	[52] = {
+	[37] = {
 		id          = "skill_alien_bones",
 		label       = label(_"Alien Bones"),
 		image       = "icons/locked.png",
@@ -430,7 +430,7 @@ local skill_set = {
 	-------------------------
 	-- MATTER EXCHANGE
 	-------------------------
-	[53] = {
+	[38] = {
 		id          = "skill_matter_exchange",
 		label       = label(_"Matter Exchange"),
 		image       = "icons/locked.png",
@@ -440,7 +440,7 @@ local skill_set = {
 	-------------------------
 	-- DECAY
 	-------------------------
-	[54] = {
+	[39] = {
 		id          = "skill_decay",
 		label       = label(_"Decay"),
 		image       = "icons/locked.png",
@@ -450,7 +450,7 @@ local skill_set = {
 	-------------------------
 	-- REFORGE
 	-------------------------
-	[55] = {
+	[40] = {
 		id          = "skill_reforge",
 		label       = label(_"Reforge"),
 		image       = "icons/locked.png",
@@ -460,7 +460,7 @@ local skill_set = {
 	-------------------------
 	-- EFFIGY
 	-------------------------
-	[56] = {
+	[41] = {
 		id          = "skill_effigy",
 		label       = label(_"Effigy"),
 		image       = "icons/locked.png",
@@ -470,7 +470,7 @@ local skill_set = {
 	-------------------------
 	-- BONEMAIL
 	-------------------------
-	[57] = {
+	[42] = {
 		id          = "skill_bonemail",
 		label       = label(_"Bonemail"),
 		image       = "icons/cuirass_muscled.png",
@@ -480,7 +480,7 @@ local skill_set = {
 	-------------------------
 	-- REDEMPTION
 	-------------------------
-	[58] = {
+	[43] = {
 		id          = "skill_redemption",
 		label       = label(_"Redemption"),
 		image       = "icons/sap.png",
@@ -489,7 +489,7 @@ local skill_set = {
 	-------------------------
 	-- HEALING
 	-------------------------
-	[59] = {
+	[44] = {
 		id          = "skill_healing",
 		label       = label(_"Healing"),
 		image       = "attacks/entangle.png",
@@ -498,7 +498,7 @@ local skill_set = {
 	-------------------------
 	-- INTERDICT
 	-------------------------
-	[60] = {
+	[45] = {
 		id          = "skill_interdict",
 		label       = label(_"Interdict"),
 		image       = "attacks/kelp.png",
@@ -509,7 +509,7 @@ local skill_set = {
 	-------------------------
 	-- DAZZLE
 	-------------------------
-	[61] = {
+	[46] = {
 		id          = "skill_dazzle",
 		label       = label(_"Dazzle"),
 		image       = "attacks/fire-blast.png",
@@ -518,7 +518,7 @@ local skill_set = {
 	-------------------------
 	-- STING
 	-------------------------
-	[62] = {
+	[47] = {
 		id          = "skill_sting",
 		label       = label(_"Sting"),
 		image       = "attacks/spear-magic.png",
@@ -527,7 +527,7 @@ local skill_set = {
 	-------------------------
 	-- UNDEATH
 	-------------------------
-	[63] = {
+	[48] = {
 		id          = "skill_undeath",
 		label       = label(_"Undeath"),
 		image       = "icons/locked.png",
@@ -536,7 +536,7 @@ local skill_set = {
 	-------------------------
 	-- SACRIFICE
 	-------------------------
-	[64] = {
+	[49] = {
 		id          = "skill_soulbound",
 		label       = label(_"Sacrifice"),
 		image       = "icons/locked.png",
@@ -545,7 +545,7 @@ local skill_set = {
 	-------------------------
 	-- RUBY COMET
 	-------------------------
-	[65] = {
+	[50] = {
 		id          = "skill_ruby_comet",
 		label       = label(_"Comet"),
 		image       = "icons/locked.png",
@@ -554,7 +554,7 @@ local skill_set = {
 	-------------------------
 	-- HAUNT
 	-------------------------
-	[66] = {
+	[51] = {
 		id          = "skill_haunt",
 		label       = label(_"Haunt"),
 		image       = "icons/locked.png",
@@ -565,7 +565,7 @@ local skill_set = {
 	-------------------------
 	-- FROSTBITE
 	-------------------------
-	[67] = {
+	[52] = {
 		id          = "skill_frostbite",
 		label       = label(_"Frostbite"),
 		image       = "attacks/spear-magic.png",
@@ -574,7 +574,7 @@ local skill_set = {
 	-------------------------
 	-- TELEPORT
 	-------------------------
-	[68] = {
+	[53] = {
 		id          = "skill_teleport",
 		label       = label(_"Teleport"),
 		image       = "icons/relocate.png",
@@ -583,7 +583,7 @@ local skill_set = {
 	-------------------------
 	-- POSSESS
 	-------------------------
-	[69] = {
+	[54] = {
 		id          = "skill_possess",
 		label       = label(_"Possess"),
 		image       = "attacks/gaze-horhami.png",
@@ -593,7 +593,7 @@ local skill_set = {
 	-------------------------
 	-- MARK
 	-------------------------
-	[70] = {
+	[55] = {
 		id          = "skill_mark",
 		label       = label(_"Mark"),
 		image       = "attacks/circle-destr.png",
@@ -603,7 +603,7 @@ local skill_set = {
 	-------------------------
 	-- DREAD
 	-------------------------
-	[71] = {
+	[56] = {
 		id          = "skill_dread",
 		label       = label(_"Dread"),
 		image       = "attacks/devour.png",
@@ -612,7 +612,7 @@ local skill_set = {
 	-------------------------
 	-- LIFETRADE
 	-------------------------
-	[72] = {
+	[57] = {
 		id          = "skill_lifetrade",
 		label       = label(_"Lifetrade"),
 		image       = "attacks/pain-missile-big.png",
@@ -622,7 +622,7 @@ local skill_set = {
 	-------------------------
 	-- RALLY
 	-------------------------
-	[73] = {
+	[58] = {
 		id          = "skill_rally",
 		label       = label(_"Rally"),
 		image       = "icons/combined-arms.png",
@@ -632,7 +632,7 @@ local skill_set = {
 	-------------------------
 	-- SOULTRAP
 	-------------------------
-	[74] = {
+	[59] = {
 		id          = "skill_soultrap",
 		label       = label(_"Soultrap"),
 		image       = "attacks/wail.png",
@@ -641,7 +641,7 @@ local skill_set = {
 	-------------------------
 	-- SUMMON MUD
 	-------------------------
-	[75] = {
+	[60] = {
 		id          = "skill_summon_mud",
 		label       = label(_"Summon Mud"),
 		image       = "icons/summon-mud.png",
@@ -652,7 +652,7 @@ local skill_set = {
 	-------------------------
 	-- SUMMON ROCK
 	-------------------------
-	[76] = {
+	[61] = {
 		id          = "skill_summon_rock",
 		label       = label(_"Summon Rock"),
 		image       = "icons/summon-rock.png",
@@ -663,7 +663,7 @@ local skill_set = {
 	-------------------------
 	-- BEND EARTH
 	-------------------------
-	[77] = {
+	[62] = {
 		id          = "skill_bend_earth",
 		label       = label(_"Bend Earth"),
 		image       = "icons/landmass.png",
@@ -674,7 +674,7 @@ local skill_set = {
 	-------------------------
 	-- BEND NATURE
 	-------------------------
-	[84] = {
+	[63] = {
 		id          = "skill_bend_nature",
 		label       = label(_"Bend Nature"),
 		image       = "attacks/kelp.png",
@@ -685,7 +685,7 @@ local skill_set = {
 	-------------------------
 	-- RIFT
 	-------------------------
-	[78] = {
+	[64] = {
 		id          = "skill_rift",
 		label       = label(_"Rift"),
 		image       = "icons/cataclysm.png",
@@ -696,7 +696,7 @@ local skill_set = {
 	-------------------------
 	-- EARTHSHAKE
 	-------------------------
-	[79] = {
+	[65] = {
 		id          = "skill_earthshake",
 		label       = label(_"Earthshake"),
 		image       = "attacks/rock_thrown.png",
@@ -706,7 +706,7 @@ local skill_set = {
 	-------------------------
 	-- INVINCIBLE
 	-------------------------
-	[80] = {
+	[66] = {
 		id          = "skill_invincible",
 		label       = label(_"Invincible"),
 		image       = "attacks/bubble.png",
@@ -717,7 +717,7 @@ local skill_set = {
 	-------------------------
 	-- SACRIFICE
 	-------------------------
-	[81] = {
+	[67] = {
 		id          = "skill_sacrifice",
 		label       = label(_"Sacrifice"),
 		image       = "attacks/curse.png",
@@ -728,7 +728,7 @@ local skill_set = {
 	-------------------------
 	-- PROVOKE
 	-------------------------
-	[82] = {
+	[68] = {
 		id          = "skill_provoke",
 		label       = label(_"Provoke"),
 		image       = "attacks/heater-shield.png",
@@ -739,7 +739,7 @@ local skill_set = {
 	-------------------------
 	-- HEROISM
 	-------------------------
-	[83] = {
+	[69] = {
 		id          = "skill_heroism",
 		label       = label(_"Heroism"),
 		image       = "icons/crossed_sword_and_hammer.png",
