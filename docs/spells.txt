@@ -27,9 +27,14 @@
 	##First Trial - Swap
 	##Second Trial - Empathy, Healing, Flash . Гравець проходить повз одного ворога через Flash. Тоді має відхилити юніта з Healing/Empathy, щоб отримати досвід та пройти з Flash далі
 		
-	##Відкриваються пізніше у Chapter 2: Magic Missile, Ray of Light, Distant Heal, Ward
+	##Відкриваються пізніше у Chapter 2: Magic Blast, Earthshake, Distant Heal, Ward
 	
 	Сh2 total: 8
+
+	spell_group_1 = skill_magic_blast,   skill_swap,       skill_empathy
+	spell_group_2 = skill_earthshake,    skill_healing,    skill_ward,       skill_interdict
+	spell_group_3 = skill_dazzle,        skill_blindflash, skill_disheal,    skill_illuminate
+	spell_group_4 = skill_lightning,     skill_redemption, skill_smite,      skill_massheal
 	
 	
 	
@@ -86,6 +91,10 @@
 	
 	Закляття, які втрачаються назавжди після S8: Find Familiar, Sacrifice, Terra Shift, Electrify, Magic Blast2
 
+	spell_group_1 = skill_magic_blast,  skill_mnemonic,     skill_illuminate,  skill_bend_earth
+	spell_group_2 = skill_earthshake,   skill_fury,         skill_summon_mud,  skill_find_familiar
+	spell_group_3 = skill_rift,         skill_sacrifice,    skill_summon_rock, skill_levitate
+
 	
 	
 	##Chapter 3:
@@ -100,10 +109,10 @@
 	skill_invincible(обраний юніт стає невразливим на час свого ходу, range 1)
 	skill_bend_fire(bend_earth, але лава, яка зникає після нанесення шкоди)
 	
-	spell_group_1 = ?
-	spell_group_2 = ?
-	spell_group_3 = ?
-	spell_group_4 = optional daeola_spell from S9
+	spell_group_1 = skill_magic_blast,  skill_mnemonic,     skill_bend_earth,  skill_heroism,     skill_provoke
+	spell_group_2 = skill_fury,         skill_summon_mud,   skill_lightning,   skill_shield,      skill_bend_nature
+	spell_group_3 = skill_summon_rock,  skill_levitate,     skill_frostbite,   skill_bonemail,    skill_stasis
+	spell_group_4 = $necklace_spell (S9: swap, ward, interdict, blindflash, disheal, illuminate, massheal)
 	
 	Опційні:
 	skill_daeola (S9, будь-яке закляття Даеоли)
