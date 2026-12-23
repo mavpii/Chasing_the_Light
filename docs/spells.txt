@@ -31,10 +31,10 @@
 	
 	Сh2 total: 8
 
-	spell_group_1 = skill_magic_blast,   skill_swap,       skill_empathy
-	spell_group_2 = skill_earthshake,    skill_healing,    skill_ward,       skill_interdict
-	spell_group_3 = skill_dazzle,        skill_blindflash, skill_disheal,    skill_illuminate
-	spell_group_4 = skill_lightning,     skill_redemption, skill_smite,      skill_massheal
+	spell_group_1 = skill_earthshake,    skill_swap,       skill_empathy
+	spell_group_2 = skill_magic_blast,   skill_healing,    skill_ward,       skill_smite
+	spell_group_3 = skill_teleport,      skill_blindflash, skill_disheal,    skill_illuminate
+	spell_group_4 = skill_lightning,     skill_redemption, skill_massheal
 	
 	
 	
@@ -99,50 +99,57 @@
 	
 	##Chapter 3:
 	
-	Залишаються з Chapter 1/2: Levitate, Magic Blast, Mnemonic(optional), Summon Mud(optional), Magic Blast2, Summon Rock(optional), Bend Earth, Rage(optional).
-	Без опційних: Levitate, Magic Blast, Bend Earth
-	
-	skill_shield
-	skill_lightning
-	skill_stasis
-	skill_inspire(panacea, але без загибелі юніта та використовує атаку Гараліна)
-	skill_invincible(обраний юніт стає невразливим на час свого ходу, range 1)
-	skill_bend_fire(bend_earth, але лава, яка зникає після нанесення шкоди)
-	
-	spell_group_1 = skill_magic_blast,  skill_mnemonic,     skill_bend_earth,  skill_heroism,     skill_provoke
-	spell_group_2 = skill_fury,         skill_summon_mud,   skill_lightning,   skill_shield,      skill_bend_nature
-	spell_group_3 = skill_summon_rock,  skill_levitate,     skill_frostbite,   skill_bonemail,    skill_stasis
-	spell_group_4 = $necklace_spell (S9: swap, ward, interdict, blindflash, disheal, illuminate, massheal)
-	
+	У S8 Гаралін втрачає всі закляття, з Chapter 1/2 не повертається жодне.
+
+	spell_group_1 = skill_lightning,    skill_seal,        skill_frostbite
+	spell_group_2 = skill_firebolt,     skill_memory,      skill_heroism,     skill_bonemail
+	spell_group_3 = $necklace_spell (S9: swap, ward, disheal, illuminate, massheal)
+
+	skill_lightning (S10, спільне з Даеолою)
+		Атака: ranged 9x4 fire, magical. Якщо вбиває ворога, можна атакувати ще раз.
+	skill_seal (S10)
+		8 XP: сусідній юніт, свій чи ворожий, кам'яніє до наступного ходу Гараліна. Лідерів не бере.
+	skill_firebolt (S10)
+		Атака: ranged 8x3 fire, magical. Кожне влучання пробиває ціль і завдає тієї ж шкоди ворогу одразу за нею.
+	skill_memory (S10)
+		8 XP: поруч з'являється привид сусіднього союзника, діє один хід і зникає після першої атаки, своєї чи ворожої.
+		Половина HP, літає, захист 50%, опір 50% до blade, pierce та impact, атакує arcane.
+	skill_heroism (S10)
+		Пасивне: сусідні союзники завдають на 50% більше шкоди, коли атакують ворога вищого рівня.
+
 	Опційні:
-	skill_daeola (S9, будь-яке закляття Даеоли)
 	skill_bonemail (S10, з скелета-вершника. Раніше планувався за перемогу над Lich-Lord, але це практично неможливо)
-	skill_impale (S11, наносить шкоду ворогу, що відступає. Dalas'у не подобається, придумати щось нове)
-	
-	Ch3 total: (3 + 4 ) + (6 + 3) = 16 Без опційних: 9
-	Реалістично при нормальному геймплеї: Ch3 total: (3 + 2 ) + (6 + 2) = 13 Без опційних: 9
-	Spell groups = 4
-	
-	
-	
-	Разом Chapter 3:
-	
-	Levitate
-	Magic Blast
-	Mnemonic(optional)
-	Summon Mud(optional)
-	Summon Rock(optional)
-	Bend Earth
-	Rage(optional)
-	Daeola's Spell from S9(optional)
-	Shield
-	Lightning
-	Stasis
-	Bonemail(optional)
-	Impale(TBD, optional)
-	Inspire
-	Invincible
-	Bend Fire - замінити на Bend Vines, що замедлює усіх ворогів
+		12 XP: опори скелета, 40% blade, 60% pierce, 60% cold, але -20% impact, -20% fire, -40% arcane. Діє до скасування.
+	skill_frostbite (S11)
+		Атака: melee 17x2 cold. Хто отримав удар, має 0 MP до кінця свого наступного ходу.
+
+	Ch3 total: (2 + 3 + 1) + 2 = 8 Без опційних: 6
+	Spell groups = 3
+
+
+
+	##Chapter 4:
+
+	Закляття Chapter 3 лишаються, у S15 додаються чотири нові.
+
+	spell_group_1 = skill_lightning,    skill_seal,         skill_frostbite,   skill_soulflight
+	spell_group_2 = skill_firebolt,     skill_memory,       skill_heroism,     skill_bonemail,    skill_spectre
+	spell_group_3 = $necklace_spell,    skill_light_spirits, skill_zenith
+
+	skill_soulflight (S15)
+		24 XP: дух світла летить на 5 клітинок по прямій в обраний бік.
+		Вороги на шляху отримують 30 arcane, союзники лікуються на 30 HP.
+	skill_spectre (S15)
+		24 XP: Гаралін полишає тіло й стає духом зі статами Spectre. Тіло стоїть недієздатне, повторне застосування повертає в нього.
+		Гине дух, і Гаралін прокидається в тілі. Гине тіло, і це поразка.
+	skill_light_spirits (S15, від Файсім, варіація Soultrap)
+		Пасивне: загиблі свої люди одразу стають Light Spirit на тому ж місці й лишаються в загоні, як у S3.
+	skill_zenith (S15)
+		28 XP: союзник у межах 4 клітинок має подвійні HP, шкоду й рух, доки живий. Лише один союзник за раз.
+		Вигляд: позаду юніта стоїть його ж більший золотий силует.
+
+	Ch4 total: (3 + 4 + 3) + 2 = 12 Без опційних: 10
+	Spell groups = 3
 	
 	
 	
