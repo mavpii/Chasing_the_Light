@@ -678,7 +678,7 @@ wml_actions["caster_set_menu"] = function(_cfg)
                 description = CAST_SPELLS_LABEL,
                 synced      = false,
                 wml.tag.filter_location{
-                    wml.tag.filter{ id=unit_id, side=wml.variables["side_number"] }
+                    wml.tag.filter{ id=unit_id, side=wml.variables["side_number"], wml.tag["not"]{ status="sealed" } }
                 },
                 wml.tag.command{
                     wml.tag.show_caster_skills{
@@ -711,7 +711,7 @@ local pending_select_ids = {}
 local function open_for_unit(u, force_select, queue_if_early)
     if wml.variables["is_badly_timed"] then return end
     local data = CasterState.load(u.id)
-    if not data or data.spellcasting_disabled then return end
+    if not data or data.spellcasting_disabled or u.status.sealed then return end
 
     local owned, now = dialog_owner(u)
     if not (owned and now) then

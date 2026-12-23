@@ -783,7 +783,7 @@ Keep the numbers in step with the spell's `description_by_level` in `table.lua`.
 ## Spells whose machinery is worth knowing
 
 Most spells are an `[object]` or a `[harm_unit]` and need no explanation. These
-four do something the engine does not hand you.
+do something the engine does not hand you.
 
 ### Empathy (`skill_empathy`) — 2 XP per ally healed
 
@@ -937,6 +937,48 @@ restored, so an AMLA taken in animal form would be lost — and worse, the AMLA 
 `experience` to 0, and that zero is what gets copied back onto the caster. TDG marks
 its beast with `disable_stronger_amlas=yes`, but that variable only silences a TDG
 message; nothing in CtL reads it, so the block is what got ported, not the flag.
+
+### Firebolt (`skill_firebolt`) — the hit goes one hex further
+
+The weapon special `penetrates` has no effect of its own, it only marks the attack.
+`attacker hits` and `defender hits` both run `FIREBOLT_PENETRATE`, which steps one
+hex past the target along the line of the shot and hurts an enemy standing there
+through `[harm_unit]`, with the weapon's own damage and type.
+
+`[harm_unit]` is called with `experience=no` because its own XP code levels the
+harmer up on the spot, in the middle of the fight. The kill XP is added by hand and
+the engine advances the caster once the fight is over.
+
+The bolt is drawn by the attack animation. On a hit its `offset` runs to 2.0, which
+is the centre of the hex behind the target.
+
+### Seal (`skill_seal`) — stone with an owner
+
+The target gets the custom status `sealed` next to `petrified`, and
+`variables.ctl_seal_side` holds the side whose `side turn` breaks the seal. Only
+units with that variable are released, so whatever a scenario petrified on its own
+stays stone. `core.lua` checks `sealed` in `open_for_unit` and in the right-click
+menu, so a sealed caster cannot cast.
+
+### Memory (`skill_memory`) — a ghost built from the ally's own parts
+
+The ghost is a new unit of the ally's type that receives the ally's traits,
+advancements and objects again. Objects whose id starts with `skill_` are left out,
+so the ghost of a caster has no spells. Everything that makes it a ghost sits in one
+object, `skill_memory_ghost`, and the custom status `memory` marks the unit.
+`[not] status=memory [/not]` keeps ghosts away from pickups.
+
+It never dies, it only fades:
+
+* **After a fight** — `attack end`, priority −10. If its opponent is dying, the ghost
+  waits for `die`, because a death event may use it as `second_unit`. If a
+  `last breath` handler saves the opponent, there is no `die` and the ghost leaves
+  right there.
+* **When it is killed** — `last breath`, priority 1000. The unit is gone before any
+  scenario handler could take it for one of the player's own losses.
+* **At the start of its side's next turn**, all ghosts at once.
+* **On `victory`** — from the map and from the recall list, because several endings
+  move the player's units there first.
 
 ---
 

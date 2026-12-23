@@ -746,6 +746,38 @@ local skill_set = {
 		-- #po: Сусідні союзники завдають на <i>50% більше</i> шкоди, коли атакують ворога вищого рівня.
 		description = header_passive().._"Adjacent allies deal <i>50% more</i> damage when attacking a higher-level enemy.",
 	},
+	-------------------------
+	-- FIREBOLT
+	-------------------------
+	[70] = {
+		id          = "skill_firebolt",
+		label       = label(_"Firebolt"),
+		image       = "attacks/ember.png",
+		-- #po: Дальня атака 8x3 вогняна, <i>магічна</i>, <i>пробиває</i>.\n           Кожне влучання завдає ще й <i>8 вогняної</i> шкоди юніту одразу за ціллю.
+		description = header_attack().._"Ranged 8x3 fire, <i><ref dst='weaponspecial_magical'>magical</ref></i>, <i><ref dst='weaponspecial_penetrates'>penetrates</ref></i>.\n           Each hit also deals <i>8 fire</i> damage to the unit right behind the target.",
+	},
+	-------------------------
+	-- SEAL
+	-------------------------
+	[71] = {
+		id          = "skill_seal",
+		label       = label(_"Seal"),
+		image       = "attacks/circle-basic.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>8 XP</span>, щоб перетворити на камінь сусіднього юніта до вашого наступного ходу.\n           Камінь не може діяти, і його не можна атакувати.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>8 XP</span> to <i><ref dst='weaponspecial_petrifies'>petrify</ref></i> an adjacent unit until your next turn.\n           Petrified units cannot act or be attacked.",
+		xp_cost     = 8,
+	},
+	-------------------------
+	-- MEMORY
+	-------------------------
+	[72] = {
+		id          = "skill_memory",
+		label       = label(_"Memory"),
+		image       = "attacks/magic-astral.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>8 XP</span>, щоб прикликати привида сусіднього союзника до його першого бою або вашого наступного ходу.\n           Він літає, має половину ОЗ і завдає містичної шкоди.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>8 XP</span> to call the ghost of an adjacent ally until its first fight or your next turn.\n           It flies, has half the HP and deals arcane damage.",
+		xp_cost     = 8,
+	},
 }
 
 --###############################
