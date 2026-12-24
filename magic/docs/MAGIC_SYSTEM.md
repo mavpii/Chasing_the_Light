@@ -942,12 +942,12 @@ message; nothing in CtL reads it, so the block is what got ported, not the flag.
 
 The weapon special `penetrates` has no effect of its own, it only marks the attack.
 `attacker hits` and `defender hits` both run `FIREBOLT_PENETRATE`, which steps one
-hex past the target along the line of the shot and hurts an enemy standing there
-through `[harm_unit]`, with the weapon's own damage and type.
+hex past the target along the line of the shot and hurts whoever stands there, enemy
+or own, through `[harm_unit]`, with the weapon's own damage and type.
 
 `[harm_unit]` is called with `experience=no` because its own XP code levels the
-harmer up on the spot, in the middle of the fight. The kill XP is added by hand and
-the engine advances the caster once the fight is over.
+harmer up on the spot, in the middle of the fight. The kill XP is added by hand, for
+enemies only, and the engine advances the caster once the fight is over.
 
 The bolt is drawn by the attack animation. On a hit its `offset` runs to 2.0, which
 is the centre of the hex behind the target.
@@ -958,7 +958,15 @@ The target gets the custom status `sealed` next to `petrified`, and
 `variables.ctl_seal_side` holds the side whose `side turn` breaks the seal. Only
 units with that variable are released, so whatever a scenario petrified on its own
 stays stone. `core.lua` checks `sealed` in `open_for_unit` and in the right-click
-menu, so a sealed caster cannot cast.
+menu, so a sealed caster cannot cast, and `casters_for` in `ai.lua` skips everyone in
+stone.
+
+Leaders can be sealed like anyone else. Only a unit with the engine's `unpetrifiable`
+status cannot be picked.
+
+`victory` frees the caster's own side and its allies, on the map and in the recall
+list. An enemy only loses the marks and stays stone, so a finale can leave its boss
+petrified.
 
 ### Memory (`skill_memory`) — a ghost built from the ally's own parts
 
@@ -979,6 +987,73 @@ It never dies, it only fades:
 * **At the start of its side's next turn**, all ghosts at once.
 * **On `victory`** — from the map and from the recall list, because several endings
   move the player's units there first.
+
+### Soulflight (`skill_soulflight`) — one flight, not five hits
+
+`CTL_ROSE_SPELL` fires `_cast` once for every hex up to the clicked one. Here
+`_cast_pre` raises the flag `ctl_soulflight_ready`, the first `_cast` lowers it and
+does the whole flight, and the rest find it lowered. The click therefore only picks
+the direction. The spirit always flies 5 hexes, or up to the edge of the map.
+
+The spirit is an extra particle in the caster's own animation, one animation per
+length of the path (`skill_soulflight_1` to `skill_soulflight_5`), so no unit is ever
+created. The beam is a row of item images from `halo/soulflight/`, all removed before
+the event ends.
+
+Damage and healing are applied in one animator run, so all the numbers rise together.
+Everyone who falls shares one death animation, and each still gets its own
+`last breath` and `die`. Units in stone and `invulnerable` enemies are passed over.
+With no hex in the chosen direction the cast is refunded.
+
+### Light Spirits (`skill_light_spirits`) — a new unit on the hex of the old one
+
+A passive `[dummy]` ability, `ctl_light_spirits`, marks the caster. The work is done
+by a `die` handler with priority −20, after the scenario's own handlers. It puts a
+`Spirit Light` on the hex of the dying unit with `placement=map overwrite=yes`. The
+engine then finds the old unit gone and erases nothing.
+
+The spirit is a new unit with a new id. It keeps the name, the side and the `loyal`
+trait, and it can neither move nor attack on the turn it rises. Leaders, casters and
+units with the `unplagueable` status (undead, elementals, ghosts, the spirits
+themselves) do not rise. In co-op the partner's soldiers rise as well.
+
+### Zenith (`skill_zenith`) — two objects on one unit
+
+`skill_zenith` holds the effects: `hitpoints`, `movement` and a `[damage]` ability
+with `multiply=2`. `variables.ctl_zenith_by` holds the state key of the caster, and
+that is how the next cast finds the previous unit, on the map or in the recall list.
+When the blessing leaves, HP and moves are halved and rounded up.
+
+`skill_zenith_shine` holds the golden silhouette. It is an extra particle,
+`zenith_frame`, added to a copy of every animation of the unit type, so it walks,
+strikes and falls together with the unit. A new level has other pictures, so
+`post advance` builds the object again.
+
+### Spectre (`skill_spectre`) — two units, one caster
+
+The spirit is a unit of the mainline type `Spectre` with the id `<id>_ctl_spectre`,
+the status `spectre` and the object `skill_spectre`. The body keeps the original id,
+gets the status `hollow` and the object `skill_spectre_body`, and has no attacks,
+abilities, moves or zone of control.
+
+`sanitize_id` in `state.lua` cuts the suffix off, so both read and write one
+`caster_<id>`. The spirit is the one that casts: `find_equipped_spell` says no for a
+hollow unit, and `open_for_unit` hands the body's clicks to the spirit. The object is
+named after the spell, which is what makes the dialog show **Cancel** instead of the
+price.
+
+* **Cancel** — the spirit fades, the body wakes with the XP it earned and the same
+  share of moves and attacks it had left.
+* **The spirit dies** — `last breath,die`, priority 1000. It fades before any scenario
+  handler could take it for a loss, and the body wakes with 0 moves.
+* **The body dies** — the spirit fades first, then the body dies as usual, so the
+  scenario's own defeat handler sees the caster it knows.
+* **`side turn`** repairs a pair that a scenario tore apart, **`victory`** joins every
+  pair, on the map and in the recall list.
+
+Scenario code that filters on the caster's id finds the body, not the spirit. A
+cutscene that moves the caster should bring the spirit back first:
+`{FIRE_EVENT skill_spectre_cancel}` with `current_caster` set to the spirit's id.
 
 ---
 
@@ -1238,6 +1313,6 @@ magic/
 | `magic/ai/ai_profiles.lua` | Editable catalogue of how the AI uses each spell (add/remove a line) |
 | `magic/mod/mod.cfg` | Modification: loads `mod.lua`, defines `MAGIC_MOD__EVENTS` |
 | `magic/mod/mod.lua` | Modification: options, awaken action, menu item, AI arming |
-| `magic/units/` | Elemental Air/Fire/Rock/Water (Summon), Brazier (Holy Ward), Phylactery, and `Polymorph_Forms.cfg` — the four Polymorph forms as `[base_unit]` derivatives of mainline types. Mudcrawler comes straight from mainline |
-| `magic/images/` | **Every** image the magic system uses (692 files), the familiar sprites excepted — see below. Includes `halo/blindflash/`, the Heir to the Throne alchemist's smoke frames copied in for Flash, since core has no smoke halo |
+| `magic/units/` | Elemental Air/Fire/Rock/Water (Summon), Brazier (Holy Ward), Phylactery, `Spirit_Light.cfg` (Light Spirits, also used by the campaign), and `Polymorph_Forms.cfg` — the four Polymorph forms as `[base_unit]` derivatives of mainline types. Mudcrawler comes straight from mainline |
+| `magic/images/` | **Every** image the magic system uses (718 files), the familiar sprites excepted — see below. Includes `halo/blindflash/`, the Heir to the Throne alchemist's smoke frames copied in for Flash, since core has no smoke halo |
 | `magic/sounds/` | The 15 add-on sounds the spells and the air elemental play |
