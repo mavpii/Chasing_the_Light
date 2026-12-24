@@ -293,6 +293,8 @@ wml_actions["modify_caster"] = function(cfg)
         if data then
             CasterOps.apply_config(data, cfg)
             CasterState.save(data)
+            registry_add(u.id)
+            wml.fire("caster_set_menu")
             wml.fire("refresh_skills", { id=u.id })
             wml.variables["current_caster"] = u.id
             wml.fire.do_command({ wml.tag.fire_event{ raise="magic_system_add_animations" }})
@@ -396,7 +398,7 @@ wml_actions["find_equipped_spell"] = function(cfg)
     local units = wesnoth.units.find_on_map(require_filter(cfg, "find_equipped_spell"))
     for _, u in ipairs(units) do
         local data = CasterState.load(u.id)
-        if data and CasterOps.is_equipped(data, cfg.spell_id) then
+        if data and not u.status.hollow and CasterOps.is_equipped(data, cfg.spell_id) then
             wml.variables["equipped_spell_found"] = true
             return
         end
@@ -710,6 +712,7 @@ local pending_select_ids = {}
 
 local function open_for_unit(u, force_select, queue_if_early)
     if wml.variables["is_badly_timed"] then return end
+    if u.status.hollow then u = ctl_spectre_twin(u) or u end
     local data = CasterState.load(u.id)
     if not data or data.spellcasting_disabled or u.status.sealed then return end
 

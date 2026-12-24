@@ -151,7 +151,7 @@ end
 local function caster_count(side)
     local n = 0
     for _, u in ipairs(wesnoth.units.find_on_map{ side = side }) do
-        if CasterState.exists(u.id) then n = n + 1 end
+        if CasterState.exists(u.id) and not u.status.spectre then n = n + 1 end
     end
     return n
 end

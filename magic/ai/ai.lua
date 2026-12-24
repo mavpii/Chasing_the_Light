@@ -367,7 +367,8 @@ local function casters_for(cfg)
     local out = {}
     for _, u in ipairs(wesnoth.units.find_on_map(filter)) do
         local data = CasterState.load(u.id)
-        if data and not data.spellcasting_disabled and not data.in_guise and CasterOps.can_cast(data) then
+        if data and not data.spellcasting_disabled and not data.in_guise and not u.status.petrified
+           and not u.status.hollow and CasterOps.can_cast(data) then
             out[#out + 1] = { unit = u, data = data }
         end
     end

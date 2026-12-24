@@ -17,7 +17,7 @@ local CasterState = {}
 -- logged, never surfaced in-game). Replace anything outside that set with "_"
 -- before using an id as a variable path segment.
 local function sanitize_id(id)
-    return (id or ""):gsub("[^A-Za-z0-9_]", "_")
+    return (id or ""):gsub("_ctl_spectre$", ""):gsub("[^A-Za-z0-9_]", "_")
 end
 
 local function parse_list(str)

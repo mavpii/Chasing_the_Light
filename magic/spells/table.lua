@@ -778,6 +778,49 @@ local skill_set = {
 		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>8 XP</span> to call the ghost of an adjacent ally until its first fight or your next turn.\n           It flies, has half the HP and deals arcane damage.",
 		xp_cost     = 8,
 	},
+	-------------------------
+	-- SOULFLIGHT
+	-------------------------
+	[73] = {
+		id          = "skill_soulflight",
+		label       = label(_"Soulflight"),
+		image       = "attacks/fireball-blue.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>24 XP</span>, щоб послати духа світла крізь <b>5</b> клітинок в обраному напрямку.\n           Він завдає ворогам <i>30 містичної</i> шкоди й лікує союзників на <i>30 ОЗ</i>.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>24 XP</span> to send a spirit of light through <b>5</b> hexes in a chosen direction.\n           It deals <i>30 arcane</i> damage to enemies and heals allies for <i>30 HP</i>.",
+		xp_cost     = 24,
+	},
+	-------------------------
+	-- SPECTRE
+	-------------------------
+	[74] = {
+		id          = "skill_spectre",
+		label       = label(_"Spectre"),
+		image       = "attacks/scream.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>24 XP</span>, щоб полишити своє тіло й битися як <i>Фантом</i>, доки не скасуєте.\n           Якщо Фантом загине, ви прокинетеся. Якщо загине безпорадне тіло, загинете й ви.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>24 XP</span> to leave your body and fight as a <i><ref dst='unit_Spectre'>Spectre</ref></i> until cancelled.\n           If the Spectre dies, you wake up. If your helpless body dies, so do you.",
+		xp_cost     = 24,
+	},
+	-------------------------
+	-- LIGHT SPIRITS
+	-------------------------
+	[75] = {
+		id          = "skill_light_spirits",
+		label       = label(_"Light Spirits"),
+		image       = "attacks/faerie-fire.png",
+		-- #po: Ваші полеглі воїни одразу стають <i>Духами Світла</i> й лишаються у вашому війську.
+		description = header_passive().._"Your fallen soldiers immediately rise as <i><ref dst='unit_Spirit Light'>Light Spirits</ref></i> and stay in your army.",
+	},
+	-------------------------
+	-- ZENITH
+	-------------------------
+	[76] = {
+		id          = "skill_zenith",
+		label       = label(_"Zenith"),
+		image       = "attacks/missile-kharos.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>28 XP</span>, щоб назавжди подвоїти ОЗ, шкоду й рух одного союзника за раз.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>28 XP</span> to permanently double the HP, damage and movement of one ally at a time. \n"..header_radius().._"<i>4 hexes.</i>",
+		xp_cost     = 28,
+	},
 }
 
 --###############################
