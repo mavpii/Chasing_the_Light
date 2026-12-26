@@ -1,8 +1,9 @@
 # Magic System — Reference
 
 > Covers the catalogue as it stands: descriptions in TDG's style with help links,
-> the leveled-attack macro, Bend Nature's rework, and the Empathy / Purge / Flash
-> spells. Enthrall and Bend Air were removed and are documented nowhere but here.
+> the leveled-attack macro, Bend Nature's rework, and the Empathy / Purge / Firefly
+> spells. Enthrall, Bend Air and Flash were removed and are documented nowhere but
+> here.
 
 ---
 
@@ -521,21 +522,19 @@ shields when cornered, smites a cluster, etc. The shipped catalogue covers **eve
 castable spell and every subskill** — damage (disattack), summons (all five), bend
 (all three), polymorph (all four forms), smite, nature's revenge, blizzard,
 cataclysm, disheal, massheal, panacea, shield, levitate, flight, stasis,
-counterspell, time dilation, swap, ward, purge, flash. Equipping the **parent**
+counterspell, time dilation, swap, ward, purge. Equipping the **parent**
 (Summon/Bend/Polymorph) auto-expands to its subskills, and the AI picks the
 strongest one it can afford.
 
 `execute` exists for Purge: damage is `share` of the hitpoints the target has
 already lost, and `races` (a set of race ids) keeps the AI from spending a cast on
-something the spell cannot touch. Flash is an `aoe_self` with a deliberately high
-`ally_penalty` — it disarms the caster's own side too, so it should only fire when
-the caster is the one surrounded.
+something the spell cannot touch.
 
 A few carry caveats (bend's lava damage lives in the interactive handler; stasis
 petrifies the caster; panacea kills the healed ally next turn) — noted in
-`ai_profiles.lua`. The only spell that can't be auto-cast is `skill_relocate` (two
-interactive steps). Profiles can also be tweaked at runtime with `ai.lua`'s
-`set_profile`/`forget_profile`.
+`ai_profiles.lua`. Two spells can't be auto-cast: `skill_relocate` (two interactive
+steps) and `skill_firefly` (a unit to fly first and a jump to time). Profiles can
+also be tweaked at runtime with `ai.lua`'s `set_profile`/`forget_profile`.
 
 ### Explicit — you pick the spell + rule
 
@@ -811,34 +810,46 @@ the living give the spell nothing to work on and the cast is refunded
 (`[caster_refund]` + `[caster_restore_casts]`) instead of being spent. It can
 never open a fight — only extend one.
 
-### Flash (`skill_blindflash`) — a burst, not a lingering cloud
+### Firefly (`skill_firefly`) — a light the caster can trade itself for
 
-Blinds whatever stands on the caster's hex and the six around it at the moment of
-the cast (`remove_attacks` — not `attacks_left=0`, which would still let the unit
-strike back — plus `zoc=no`), and nothing else. The smoke is pure animation: the
-`[item]` halos go up, play, and are removed before the event returns, so the map
-carries no Flash state at all.
+The light is an ordinary unit of the type `Firefly` (`magic/units/Firefly.cfg`):
+`smallfly`, 8 MP, 1 HP and no attacks. Like every summoned unit it has no moves on
+the turn it appears. `variables.ctl_firefly_by` on the light holds the id of its
+caster, and the caster wears an empty object named after the spell, which is what
+makes the dialog show **Cancel** instead of the price. A light without
+`ctl_firefly_by` belongs to a scenario, and no handler touches it.
 
-It used to be a cloud that stayed until the caster's next turn, with a `moveto`
-handler blinding anyone who walked in and a `turn refresh` handler lifting the
-halos. That meant three events, three persistent WML variables and a hazard the
-player had to keep track of across turns; the spell is easier to read and to plan
-around as a one-shot burst, so the walk-in and dispersal events are gone.
+The hexes are offered by `CTL_ADJACENT_SPELL`. `adjacent_spell_unit_type`, set right
+before the macro, leaves only those that a unit of this type can enter, so no cast is
+wasted on a cave wall. The macro clears the variable itself.
 
-Because the halos never outlive the event, the cleanup (`clear(BURST)`,
-`clear(FADING)`) runs after the `pcall` and unconditionally — `[item]`s are saved
-scenario state, so one escaping through an error would survive a save/load.
+* **Cancel** — the caster vanishes, the light flares and the caster stands on its hex,
+  with the moves and attacks it had. `unit:teleport` fires no `moveto`, so the event
+  is fired by hand and everything a scenario hangs on a hex works on arrival. Where
+  the caster cannot stand (a chasm, deep water) the light only goes out.
+* **The light dies** — `die` takes the object off the caster, who may cast again.
+* **The caster dies** or puts another spell into the slot — the light goes out.
+* **`side turn`** repairs a pair that a scenario tore apart, **`victory`**, priority
+  1000, removes the lights before an ending moves the player's units.
+* **`sighted`**, priority 1000 — what the light sees counts as seen by its caster. The
+  handler fires the event again with the caster as `second_unit`, so the line goes to
+  the caster and a `first_time_only` event is spent before the light's own turn comes.
 
-The duration on the blindness is `"turn end"`, **not** `"turn"`: a modifier with
-`duration="turn"` is stripped in `unit::new_turn()` — at the *start* of its owner's
-turn — so an enemy would shake the blindness off before ever acting.
+Scenario events that run when a player's unit steps on a hex and then speaks, opens a
+door or picks something up carry `{NO_FIREFLY}` in their `[filter]`. It stands for
+`[not] type=Firefly [/not]`, so a light never speaks and never uses the event up.
 
-Art is the Heir to the Throne alchemist's flashpowder smoke, recoloured in the
-image path (`~GS()~CS(190,190,190)`); the three `~CS` values must stay equal or the
-cloud picks up a tint. The frames run at `:45` rather than `:90` so the puff reads
-inside its ~860 ms on screen, and the last stage swaps to the tail frames
-(`[0009~0015]`), scaled up to `~SCALE(170,145)` and faded to `~O(35%)`, so the
-smoke visibly thins out instead of being cut off mid-frame.
+The ball is a set of frames: `firefly-[1~32]` for standing, `firefly-fly-[1~4]` for
+the flight with three `firefly-trail` images on layer 15 behind it, `firefly-rise`
+for the arrival, `firefly-flare` for the jump and `firefly-death` for the end.
+
+### Dazzle (`skill_dazzle`) — blinded until its own turn is over
+
+A hit puts the object `skill_dazzle_blinded` on the target: `remove_attacks` (not
+`attacks_left=0`, which would still let the unit strike back), `zoc=no` and the
+custom status `blinded`. The duration is `"turn end"`, **not** `"turn"`: a modifier
+with `duration="turn"` is stripped in `unit::new_turn()`, at the *start* of its
+owner's turn, so an enemy would shake the blindness off before ever acting.
 
 ### Glyph (`skill_glyph`) — a trap that is an image, not a unit
 
@@ -968,6 +979,9 @@ status cannot be picked.
 list. An enemy only loses the marks and stays stone, so a finale can leave its boss
 petrified.
 
+Nothing plays on the caster. The ring is an item halo on the target's hex, removed
+before the unit turns to stone, and the sound is fired on its own.
+
 ### Memory (`skill_memory`) — a ghost built from the ally's own parts
 
 The ghost is a new unit of the ally's type that receives the ally's traits,
@@ -975,6 +989,9 @@ advancements and objects again. Objects whose id starts with `skill_` are left o
 so the ghost of a caster has no spells. Everything that makes it a ghost sits in one
 object, `skill_memory_ghost`, and the custom status `memory` marks the unit.
 `[not] status=memory [/not]` keeps ghosts away from pickups.
+
+The ghost is drawn in sepia and fades towards the feet. Blue belongs to the Spectre,
+so the two are never mistaken for each other.
 
 It never dies, it only fades:
 
@@ -1005,6 +1022,9 @@ Everyone who falls shares one death animation, and each still gets its own
 `last breath` and `die`. Units in stone and `invulnerable` enemies are passed over.
 With no hex in the chosen direction the cast is refunded.
 
+Kill XP is added by hand after the last `die`: `kill_experience` per level of the
+fallen, half of it for level 0. Then `advance` runs once. Smite does the same.
+
 ### Light Spirits (`skill_light_spirits`) — a new unit on the hex of the old one
 
 A passive `[dummy]` ability, `ctl_light_spirits`, marks the caster. The work is done
@@ -1024,10 +1044,19 @@ with `multiply=2`. `variables.ctl_zenith_by` holds the state key of the caster, 
 that is how the next cast finds the previous unit, on the map or in the recall list.
 When the blessing leaves, HP and moves are halved and rounded up.
 
-`skill_zenith_shine` holds the golden silhouette. It is an extra particle,
-`zenith_frame`, added to a copy of every animation of the unit type, so it walks,
-strikes and falls together with the unit. A new level has other pictures, so
-`post advance` builds the object again.
+`skill_zenith_shine` holds the golden silhouette. The silhouette and the unit are one
+picture in every frame of every animation, so nothing can lag behind or vanish in a
+strike. The unit's own picture is the base of the path and the larger golden shape is
+laid around it. The engine recolours only the base for the side, and a unit drawn by
+`~BLIT` would stay magenta. The shape is laid opaque and the last `~MASK` brings its
+transparency back, because a half-transparent picture darkens on an empty canvas. The
+copies come from the unit type and from every `new_animation` effect the unit carries,
+the spell attacks of a caster included, and score 20 higher than the originals.
+
+`post advance` builds the object again, because a new level has other pictures.
+`magic_system_add_animations` does it for a blessed caster, because the spells have
+just brought new animations. A separate particle, `zenith_frame`, is used only while
+the silhouette rises and fades.
 
 ### Spectre (`skill_spectre`) — two units, one caster
 
@@ -1041,6 +1070,10 @@ abilities, moves or zone of control.
 hollow unit, and `open_for_unit` hands the body's clicks to the spirit. The object is
 named after the spell, which is what makes the dialog show **Cancel** instead of the
 price.
+
+The spirit wears the caster's own picture in blue, with a glow around it and a loose
+shadow under it. Its bob is written as `y` inside the `[frame]`. On the
+`[standing_anim]` tag itself the engine runs such a value once and then freezes it.
 
 * **Cancel** — the spirit fades, the body wakes with the XP it earned and the same
   share of moves and attacks it had left.
@@ -1313,6 +1346,6 @@ magic/
 | `magic/ai/ai_profiles.lua` | Editable catalogue of how the AI uses each spell (add/remove a line) |
 | `magic/mod/mod.cfg` | Modification: loads `mod.lua`, defines `MAGIC_MOD__EVENTS` |
 | `magic/mod/mod.lua` | Modification: options, awaken action, menu item, AI arming |
-| `magic/units/` | Elemental Air/Fire/Rock/Water (Summon), Brazier (Holy Ward), Phylactery, `Spirit_Light.cfg` (Light Spirits, also used by the campaign), and `Polymorph_Forms.cfg` — the four Polymorph forms as `[base_unit]` derivatives of mainline types. Mudcrawler comes straight from mainline |
-| `magic/images/` | **Every** image the magic system uses (718 files), the familiar sprites excepted — see below. Includes `halo/blindflash/`, the Heir to the Throne alchemist's smoke frames copied in for Flash, since core has no smoke halo |
+| `magic/units/` | Elemental Air/Fire/Rock/Water (Summon), Brazier (Holy Ward), Phylactery, `Spirit_Light.cfg` (Light Spirits, also used by the campaign), `Firefly.cfg` (Firefly), and `Polymorph_Forms.cfg` — the four Polymorph forms as `[base_unit]` derivatives of mainline types. Mudcrawler comes straight from mainline |
+| `magic/images/` | **Every** image the magic system uses (784 files), the familiar sprites excepted — see below. Includes `halo/blindflash/`, the Heir to the Throne alchemist's smoke frames, which only scenario 14 plays, since core has no smoke halo |
 | `magic/sounds/` | The 15 add-on sounds the spells and the air elemental play |
