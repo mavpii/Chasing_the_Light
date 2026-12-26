@@ -684,15 +684,14 @@ local skill_set = {
 		xp_cost     = 8,
 	},
 	-------------------------
-	-- RIFT
+	-- THUNDERBOLT
 	-------------------------
 	[64] = {
-		id          = "skill_rift",
-		label       = label(_"Rift"),
-		image       = "icons/cataclysm.png",
-		-- #po: Використайте <span color='#00bbe6' style='italic'>40 XP</span> та <span color='#c06a61' style='italic'>вашу атаку</span>, щоб поранити всіх у радіусі 3 клітинок на 40%-80%\n           їхніх поточних ОЗ. Спалює ліси й руйнує замки та села.
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>40 XP</span> and <span color='#c06a61' style='italic'>your attack</span> to injure everyone in a 3-hex radius for 40%-80%\n           of their current HP. Burns forest and levels castles/villages.",
-		xp_cost=40, atk_cost=1,
+		id          = "skill_thunderbolt",
+		label       = label(_"Thunderbolt"),
+		image       = "attacks/eyeofstorm.png",
+		-- #po: Дальня атака 40x1 вогняна, <i>магічна</i>.
+		description = header_attack().._"Ranged 40x1 fire, <i><ref dst='weaponspecial_magical'>magical</ref></i>.",
 	},
 	-------------------------
 	-- EARTHSHAKE
