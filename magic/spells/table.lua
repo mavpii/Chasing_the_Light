@@ -399,14 +399,15 @@ local skill_set = {
 		xp_cost=14,
 	},
 	-------------------------
-	-- BLINDING FLASH
+	-- FIREFLY
 	-------------------------
 	[35] = {
-		id          = "skill_blindflash",
-		label       = label(_"Flash"),
-		image       = "icons/contingency.png",
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> and <span color='#c06a61' style='italic'>your attack</span> to blind every adjacent unit and regain moves lost to their <ref dst='movement'>ZoC</ref>.\n           Blinded units have their attacks disabled and cannot enforce a <ref dst='movement'>ZoC</ref>.",
-		xp_cost=12, atk_cost=1,
+		id          = "skill_firefly",
+		label       = label(_"Firefly"),
+		image       = "icons/firefly.png",
+		-- #po: Використайте <span color='#00bbe6' style='italic'>12 XP</span>, щоб випустити <i>Світлячка</i>, яким ви керуєте. Він літає, має <b>8</b> ОР, <b>1</b> ОЗ і не атакує.\n           Скасуйте закляття, щоб з’явитися на його місці, якщо там можна стояти.
+		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>12 XP</span> to release a <i><ref dst='unit_Firefly'>Firefly</ref></i> you control. It flies, has <b>8</b> MP, <b>1</b> HP and no attack.\n           Cancel the spell to appear in its place, if you can stand there.",
+		xp_cost     = 12,
 	},
 	-------------------------
 	-- GLYPH
