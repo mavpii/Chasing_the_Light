@@ -539,7 +539,7 @@ local function sole_unlocked(group)
     return only
 end
 
-local function prepare_groups(caster_data)
+local function prepare_groups(caster_data, selecting)
     -- Returns an ordered array of display groups (no sparse keys).
     -- Order follows the numeric order of caster_data.groups keys.
     local spell_index = build_spell_index()
@@ -554,6 +554,7 @@ local function prepare_groups(caster_data)
         local group = caster_data.groups[i]
         local display_group = {}
         local all_locked = true
+        local has_equipped = false
 
         for _, spell_id in ipairs(group) do
             local spell_def = spell_index[spell_id]
@@ -561,13 +562,14 @@ local function prepare_groups(caster_data)
                 if caster_data.unlocked_set[spell_id] then
                     table.insert(display_group, spell_def)
                     all_locked = false
+                    if caster_data.equipped_set[spell_id] then has_equipped = true end
                 else
                     table.insert(display_group, spell_data.locked)
                 end
             end
         end
 
-        if not all_locked and #display_group > 0 then
+        if not all_locked and (selecting or has_equipped) then
             table.insert(result, display_group)
         end
     end
@@ -638,6 +640,9 @@ local function build_skill_rows(groups, selecting, equipped_list, unlocked_set)
     for _, s in ipairs(equipped_list) do equipped_set[s] = true end
 
     local skill_grid = T.grid{}
+    if #groups == 0 then
+        table.insert(skill_grid[2], T.row{ T.column{ T.spacer{ width=1, height=1 }}})
+    end
 
     for i, group in ipairs(groups) do
 
@@ -1389,7 +1394,7 @@ local function open_dialog(caster, caster_data, selecting)
     local free_slots = (selecting and (caster_data.free_assign or caster_data.free_unlocked))
         and prepare_free_slots(caster_data) or nil
 
-    local groups = free_slots and {} or prepare_groups(caster_data)
+    local groups = free_slots and {} or prepare_groups(caster_data, selecting)
     local dialog = build_layout(caster, caster_data, groups, selecting, free_slots)
     local preshow = make_preshow(caster, caster_data, groups, selecting, free_slots)
 
