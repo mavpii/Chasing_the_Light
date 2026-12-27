@@ -299,7 +299,7 @@ KINDS.transmute_ally = function(u, p)
     if #enemies_within(u, p.threat or 4) < 1 then return nil end
     local best, bv
     for _, a in ipairs(allies_within(u, p.range or 1, false)) do
-        if (a.level or 1) <= (p.max_level or 2) then
+        if (a.level or 1) <= (p.max_level or 2) and (not p.races or p.races[a.race]) then
             local v = 20 - (a.level or 1) * 4
             if not best or v > bv then best, bv = a, v end
         end

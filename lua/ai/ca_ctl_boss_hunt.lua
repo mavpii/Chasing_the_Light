@@ -22,7 +22,7 @@ end
 -- ATTACK
 ----------------------------
 local function best_attack(boss, reach, enemies, priority)
-    local best, best_r
+    local best, best_r, on_goal
     for _, r in ipairs(reach) do
         local x, y = r[1], r[2]
         if usable_hex(boss, x, y) then
@@ -39,12 +39,13 @@ local function best_attack(boss, reach, enemies, priority)
                     if not best_r or rating > best_r then
                         best_r = rating
                         best = { src = { boss.x, boss.y }, dst = { x, y }, target = { e.x, e.y } }
+                        on_goal = priority[e.id]
                     end
                 end
             end
         end
     end
-    return best
+    return best, on_goal
 end
 
 ----------------------------
@@ -93,12 +94,8 @@ end
 ----------------------------
 -- PLAN
 ----------------------------
-local function find_plan(cfg)
-    local boss = wesnoth.units.find_on_map{
-        side = wesnoth.current.side,
-        wml.tag["and"](wml.get_child(cfg, "filter") or {})
-    }[1]
-    if not boss or boss.status.petrified then return nil end
+local function plan_for(boss, cfg)
+    if boss.status.petrified then return nil end
     if boss.moves <= 0 and boss.attacks_left <= 0 then return nil end
 
     local priority, goals = {}, {}
@@ -126,13 +123,23 @@ local function find_plan(cfg)
         reach = { { boss.x, boss.y, 0 } }
     end
 
+    local att, on_goal
     if boss.attacks_left > 0 then
-        local att = best_attack(boss, reach, enemies, priority)
-        if att then return att end
+        att, on_goal = best_attack(boss, reach, enemies, priority)
+        if att and (on_goal or not cfg.chase) then return att end
     end
 
-    if boss.moves > 0 then
-        return best_approach(boss, reach, goals)
+    return boss.moves > 0 and best_approach(boss, reach, goals) or att
+end
+
+local function find_plan(cfg)
+    local hunters = wesnoth.units.find_on_map{
+        side = wesnoth.current.side,
+        wml.tag["and"](wml.get_child(cfg, "filter") or {})
+    }
+    for _, boss in ipairs(hunters) do
+        local p = plan_for(boss, cfg)
+        if p then return p end
     end
 end
 
