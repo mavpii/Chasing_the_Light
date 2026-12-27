@@ -813,8 +813,8 @@ never open a fight — only extend one.
 ### Firefly (`skill_firefly`) — a light the caster can trade itself for
 
 The light is an ordinary unit of the type `Firefly` (`magic/units/Firefly.cfg`):
-`smallfly`, 8 MP, 1 HP and no attacks. Like every summoned unit it has no moves on
-the turn it appears. `variables.ctl_firefly_by` on the light holds the id of its
+`smallfly`, 8 MP, 1 HP and no attacks. Unlike the other summoned units it has all its
+moves on the turn it appears. `variables.ctl_firefly_by` on the light holds the id of its
 caster, and the caster wears an empty object named after the spell, which is what
 makes the dialog show **Cancel** instead of the price. A light without
 `ctl_firefly_by` belongs to a scenario, and no handler touches it.
