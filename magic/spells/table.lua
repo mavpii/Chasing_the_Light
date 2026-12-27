@@ -449,16 +449,6 @@ local skill_set = {
 		xp_cost=22,
 	},
 	-------------------------
-	-- REFORGE
-	-------------------------
-	[40] = {
-		id          = "skill_reforge",
-		label       = label(_"Reforge"),
-		image       = "icons/locked.png",
-		description = header_spell().._"Spend <span color='#00bbe6' style='italic'>20 XP</span> to remake an adjacent ally into the next level of its type.",
-		xp_cost=20,
-	},
-	-------------------------
 	-- EFFIGY
 	-------------------------
 	[41] = {

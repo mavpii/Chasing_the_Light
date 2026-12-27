@@ -104,7 +104,6 @@ return {
     -- Faisim — Group 4 soul & flame (strong, expensive; affordability gates them)
     -- Джев'ян. hp_swap кастується лише коли обмін дає йому щонайменше min_gain HP.
     skill_matter_exchange = { kind = "hp_swap", range = 5, min_gain = 12, loss_weight = 0.5, base = 20 },
-    skill_reforge         = { kind = "upgrade_ally", range = 1, threat = 5, base = 18 },
     skill_effigy          = { kind = "transmute_ally", range = 1, max_level = 2, threat = 4, base = 22 },
     skill_decay           = { kind = "aoe_self", radius = 2, power = 24, min = 2, base = 16 },
     skill_phylactery  = { kind = "summon", threat = 2, base = 30 },

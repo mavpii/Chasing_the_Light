@@ -293,20 +293,6 @@ KINDS.hp_swap = function(u, p)
     if best then return { util = (p.base or 20) + bv, target = best } end
 end
 
--- Підняти сусіда на рівень ("Перековка"). Вартує лише коли поруч є бій і коли
--- є кого підіймати -- юніт без advances_to від закляття нічого не отримає.
-KINDS.upgrade_ally = function(u, p)
-    if #enemies_within(u, p.threat or 5) < 1 then return nil end
-    local best, bv
-    for _, a in ipairs(allies_within(u, p.range or 1, false)) do
-        if a.advances_to and #a.advances_to > 0 then
-            local v = (a.level or 1) * 10 + (a.max_hitpoints - a.hitpoints) * 0.1
-            if not best or v > bv then best, bv = a, v end
-        end
-    end
-    if best then return { util = (p.base or 18) + bv, target = best } end
-end
-
 -- Переліпити сусіда на слабку копію себе ("Подоба"). Придатна лише дрібнота
 -- (max_level), і серед неї беремо найдешевшу втрату -- найнижчий рівень.
 KINDS.transmute_ally = function(u, p)
