@@ -6840,15 +6840,16 @@ msgstr ""
 "необхідно Світлу, а не давати волю своїм бажанням."
 
 #. [event]
-#. Чи не забув ти за книгу темного чаклуна, Гараліне? Чи не забув, що лише вказівки Світла захищають тебǽ ȵɮʑ ʨȣƔȡǂƛ ƪƢ...
+#. Чи не забув ти за книгу темного чаклуна, Гараліне? Чи не забув, що жодне закляття не скорилося тобі, поки Світло не вказало тобі шлях? Лише його вказівки захищають тебǽ ȵɮʑ ʨȣƔȡǂƛ ƪƢ...
 #: Chasing_the_Light/scenarios/04x_Southbay.cfg:603
 msgid ""
 "Have you forgotten the book of the dark sorcerer, Haralin? Have you "
-"forgotten that only the guidance of the Light protects you froǽ ȵɮʑ "
-"ʨȣƔȡǂƛƪƢ..."
+"forgotten that not a single spell obeyed you until the Light showed you the "
+"way? Only its guidance protects you froǽ ȵɮʑ ʨȣƔȡǂƛƪƢ..."
 msgstr ""
-"Чи не забув ти за книгу темного чаклуна, Гараліне? Чи не забув, що лише "
-"вказівки Світла захищають тебǽ ȵɮʑ ʨȣƔȡǂƛ ƪƢ..."
+"Чи не забув ти за книгу темного чаклуна, Гараліне? Чи не забув, що жодне "
+"закляття не скорилося тобі, поки Світло не вказало тобі шлях? Лише його "
+"вказівки захищають тебǽ ȵɮʑ ʨȣƔȡǂƛ ƪƢ..."
 
 #. [event]
 #: Chasing_the_Light/scenarios/04x_Southbay.cfg:604
@@ -8084,6 +8085,28 @@ msgstr ""
 "таке виправдання, проте кожного разу одне й те ж саме."
 
 #. [event]
+#. Вчителю, мені здалося, наче здригнулося усе болото! Навіть у Гаеніса ніколи не виходило настільки потужного закляття!
+#: Chasing_the_Light/scenarios/05_Aftermath.cfg:1594
+msgid ""
+"Teacher, it felt as if the whole swamp shook! Even Haenys has never managed "
+"such a powerful spell!"
+msgstr ""
+"Вчителю, мені здалося, наче здригнулося усе болото! Навіть у Гаеніса ніколи "
+"не виходило настільки потужного закляття!"
+
+#. [event]
+#. Мушу зізнатися, Даеоло, за всі ці роки в святилищі я жодного разу не використовував його на повну силу, тому й сам не знав, чого очікувати. Проте надалі не стій надто близько до мене!
+#: Chasing_the_Light/scenarios/05_Aftermath.cfg:1596
+msgid ""
+"I must admit, Daeola, in all these years in the sanctuary I have never once "
+"used it at full power, so I didn't know what to expect myself. But from now "
+"on, don't stand too close to me!"
+msgstr ""
+"Мушу зізнатися, Даеоло, за всі ці роки в святилищі я жодного разу не "
+"використовував його на повну силу, тому й сам не знав, чого очікувати. Проте "
+"надалі не стій надто близько до мене!"
+
+#. [event]
 #. Наше сокрушить коріння двоногих нечествих, мудрий двоногий вас про бо ж казав.
 #: Chasing_the_Light/scenarios/05_Aftermath.cfg:1513
 msgid ""
@@ -8805,17 +8828,19 @@ msgstr ""
 "тебе не чув?</i>"
 
 #. [then]
-#. Чи зміг би я врятувати свого батька, сім'ю Даеоли, Еніца, а також багатьох інших, кого вже не можу навіть пригадати? Чи був би я потужнішим магом, якби не витратив безліч років у святилищі? Може, я зміг би вчасно зупинити цю жахливу Естенську бійню?
+#. Чи зміг би я врятувати свого батька, сім'ю Даеоли, Еніца, а також багатьох інших, кого вже не можу навіть пригадати? Усі довкола лише й кажуть, що жоден інший маг Острову не здатен на те, що можу я, проте я просидів зі своєю силою безліч років у святилищі. Може, я зміг би вчасно зупинити цю жахливу Естенську бійню?
 #: Chasing_the_Light/scenarios/05_Aftermath.cfg:2462
 msgid ""
 "<i>Would I have been able to save my Father, Daeola's family, Aenyc, and "
-"many others I can't even remember? Would I have been a more powerful mage if "
-"I hadn't spent so many years in the sanctuary? Would I have been able to "
-"stop this terrible Esten slaughter in time?</i>"
+"many others I can't even remember? Everyone around me keeps saying that no "
+"other mage on the Isle is capable of what I can do, but I spent so many "
+"years sitting in the sanctuary with this power of mine. Would I have been "
+"able to stop this terrible Esten slaughter in time?</i>"
 msgstr ""
 "<i>Чи зміг би я врятувати свого батька, сім'ю Даеоли, Еніца, а також "
-"багатьох інших, кого вже не можу навіть пригадати? Чи був би я потужнішим "
-"магом, якби не витратив безліч років у святилищі? Може, я зміг би вчасно "
+"багатьох інших, кого вже не можу навіть пригадати? Усі довкола лише й "
+"кажуть, що жоден інший маг Острову не здатен на те, що можу я, проте я "
+"просидів зі своєю силою безліч років у святилищі. Може, я зміг би вчасно "
 "зупинити цю жахливу Естенську бійню?</i>"
 
 #. [then]
@@ -8833,17 +8858,19 @@ msgstr ""
 "вчасно зупинити цю жахливу Естенську бійню?</i>"
 
 #. [then]
-#. Чи зміг би я врятувати свого батька, сім'ю Даеоли, Зегама, Еніца, а також багатьох інших, кого вже не можу навіть пригадати? Чи був би я потужнішим магом, якби не витратив безліч років у святилищі? Може, я зміг би вчасно зупинити цю жахливу Естенську бійню?
+#. Чи зміг би я врятувати свого батька, сім'ю Даеоли, Зегама, Еніца, а також багатьох інших, кого вже не можу навіть пригадати? Усі довкола лише й кажуть, що жоден інший маг Острову не здатен на те, що можу я, проте я просидів зі своєю силою безліч років у святилищі. Може, я зміг би вчасно зупинити цю жахливу Естенську бійню?
 #: Chasing_the_Light/scenarios/05_Aftermath.cfg:2496
 msgid ""
 "<i>Would I have been able to save my Father, Daeola's family, Zeham, Aenyc, "
-"and many others I can't even remember? Would I have been a more powerful "
-"mage if I hadn't spent so many years in the sanctuary? Would I have been "
+"and many others I can't even remember? Everyone around me keeps saying that "
+"no other mage on the Isle is capable of what I can do, but I spent so many "
+"years sitting in the sanctuary with this power of mine. Would I have been "
 "able to stop this terrible Esten slaughter in time?</i>"
 msgstr ""
 "<i>Чи зміг би я врятувати свого батька, сім'ю Даеоли, Зегама, Еніца, а також "
-"багатьох інших, кого вже не можу навіть пригадати? Чи був би я потужнішим "
-"магом, якби не витратив безліч років у святилищі? Може, я зміг би вчасно "
+"багатьох інших, кого вже не можу навіть пригадати? Усі довкола лише й "
+"кажуть, що жоден інший маг Острову не здатен на те, що можу я, проте я "
+"просидів зі своєю силою безліч років у святилищі. Може, я зміг би вчасно "
 "зупинити цю жахливу Естенську бійню?</i>"
 
 #. [then]
@@ -8861,14 +8888,16 @@ msgstr ""
 "би вчасно зупинити цю жахливу Естенську бійню?</i>"
 
 #. [then]
-#. Гараліне, отямся! Ти ж маєш розуміти, що без вказівок Світла, ти б не пережив навіть найпершої сутƔȡǂƛ!
+#. Гараліне, отямся! Невже ти й справді гадаєш, що то <i>твоя</i> сила? Ти ж маєш розуміти, що без вказівок Світла тобі б не скорилося навіть найперше заклƔȡǂƛ!
 #: Chasing_the_Light/scenarios/05_Aftermath.cfg:2519
 msgid ""
-"Haralin, come to your senses! You must realize that without the guidance of "
-"Light, you wouldn;t have survived even the very first comƔȡǂƛ!"
+"Haralin, come to your senses! Do you really think that this power is "
+"<b>yours</b>? You must realize that without the guidance of the Light, even "
+"the very first spell would never have obeyƔȡǂƛ!"
 msgstr ""
-"Гараліне, отямся! Ти ж маєш розуміти, що без вказівок Світла, ти б не "
-"пережив навіть найпершої сутƔȡǂƛ!"
+"Гараліне, отямся! Невже ти й справді гадаєш, що то <i>твоя</i> сила? Ти ж "
+"маєш розуміти, що без вказівок Світла тобі б не скорилося навіть найперше "
+"заклƔȡǂƛ!"
 
 #. [then]
 #. Дякувати Світлу, схоже, мене знову рятують від розмови з тобою...
@@ -12988,13 +13017,14 @@ msgstr ""
 "чаклуна ніяк не могла полишити дивна думка, а точніше питання — чому?"
 
 #. [part]
-#. Чому цей голос, істота чи щоб це не було, чому воно кардинально змінило свою думку та тепер не виступає проти подорожі та порятунку Графа Чорнотопу? Чому воно без жодних заперечень вказує правильну путь, чому допомагає знаходити їстівні гриби та оминати печерних тварюк? Відповідей Гаралін не знав, та й знати не міг, хіба що... Голос оберігав саме його, хвилювався за долю лише одного мага і більше нікого? Така думка промайнула в голові чоловіка, на що він одразу ж відчув засуджуючий мовчазний тиск голосу і більше нічого.
+#. Чому цей голос, істота чи щоб це не було, чому воно кардинально змінило свою думку та тепер не виступає проти подорожі та порятунку Графа Чорнотопу? Чому воно без жодних заперечень вказує правильну путь, чому допомагає знаходити їстівні гриби та оминати печерних тварюк, чому навіть навчило його новому закляттю, щоб прокладати шлях крізь завали? Відповідей Гаралін не знав, та й знати не міг, хіба що... Голос оберігав саме його, хвилювався за долю лише одного мага і більше нікого? Така думка промайнула в голові чоловіка, на що він одразу ж відчув засуджуючий мовчазний тиск голосу і більше нічого.
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:31
 msgid ""
 "Why is this voice, entity, or whatever it is, why has it changed its mind "
 "and now doesn't oppose the journey and the rescue of Count of Blackmore? Why "
 "does it point the right way without any objections, why does it help him "
-"find edible mushrooms and avoid cave creatures? Haralin didn't know the "
+"find edible mushrooms and avoid cave creatures, why did it even teach him a "
+"new spell to clear a way through the rubble? Haralin didn't know the "
 "answers, and he couldn't know them, unless... the voice was only protecting "
 "him, worried about the fate of only the mage and no one else? This thought "
 "flashed through the man's mind, and he immediately felt the voice's "
@@ -13003,7 +13033,8 @@ msgstr ""
 "Чому цей голос, істота чи щоб це не було, чому воно кардинально змінило свою "
 "думку та тепер не виступає проти подорожі та порятунку Графа Чорнотопу? Чому "
 "воно без жодних заперечень вказує правильну путь, чому допомагає знаходити "
-"їстівні гриби та оминати печерних тварюк? Відповідей Гаралін не знав, та й "
+"їстівні гриби та оминати печерних тварюк, чому навіть навчило його новому "
+"закляттю, щоб прокладати шлях крізь завали? Відповідей Гаралін не знав, та й "
 "знати не міг, хіба що... Голос оберігав саме його, хвилювався за долю лише "
 "одного мага і більше нікого? Така думка промайнула в голові чоловіка, на що "
 "він одразу ж відчув засуджуючий мовчазний тиск голосу і більше нічого."
@@ -13635,6 +13666,16 @@ msgid ""
 "Aye... We gonna smash that... that noisy sorcerer, I tells ya! Gonna do it "
 "with ma own mace, I will!"
 msgstr "Гарна думка, а подальший план дій обговоримо вже в таборі!"
+
+#. [event]
+#. не варто... купка магів не потребує його уваги, принаймні поки що... хоч закляття й було надто сильним, як для цього острова.
+#: Chasing_the_Light/scenarios/07_Scarhane.cfg:1135
+msgid ""
+"no need... a handful of mages isn't worth his attention, at least not yet... "
+"though that spell was far too strong for this isle."
+msgstr ""
+"не варто... купка магів не потребує його уваги, принаймні поки що... хоч "
+"закляття й було надто сильним, як для цього острова."
 
 #. [event]
 #. Мені й справді потрібні люди, мерці, хто-небудь і негайно! Вони збираються мене вбити!
