@@ -82,7 +82,7 @@ end
 -- Geometry / unit helpers
 ---------------------------------------------------------------------------
 local function same_team(a, b)
-    return wesnoth.sides[a.side].team_name == wesnoth.sides[b.side].team_name
+    return not wesnoth.sides.is_enemy(a.side, b.side)
 end
 
 local unit_snapshot
