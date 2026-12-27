@@ -6627,14 +6627,13 @@ msgstr "Рішучість."
 #: Chasing_the_Light/scenarios/04x_Southbay.cfg:536
 msgid ""
 "I am truly pleased to hear that my disciples, even after many years, "
-"remember and honor the name of their Teacher, the Light be a witness — it's "
-"a great honor for me. But what is this task that even you, who are among the "
-"best, cannot cope with?"
+"remember and honor the name of their Teacher — it's a great honor for me. "
+"But what is this task that even you, who are among the best, cannot cope "
+"with?"
 msgstr ""
 "Воістину приємно мені чути, що мої учні навіть після багатьох років "
-"пам'ятають та шанують ім'я свого Вчителя, ім'ям Світла, це велика честь для "
-"мене. Проте що ж це за завдання, з яким нездатні впоратися навіть ви — одні "
-"з найкращих?"
+"пам'ятають та шанують ім'я свого Вчителя, це велика честь для мене. Проте що "
+"ж це за завдання, з яким нездатні впоратися навіть ви — одні з найкращих?"
 
 #. [event]
 #. То ж, слухай мене уважно, Гараліне. Улюблений брат мій Едвар, Принц Південної Бухти та Граф Чорнотопу, опинився у достатньо скрутному становищі — війська його було розбито та захоплено місто Чорнотоп нечестивими західняками.
@@ -6731,15 +6730,14 @@ msgstr "Гараліне, ти не маєш цим займатися, це н�
 #. Хіба? Клянуся Світлом, хіба допомога людям та війна проти проклятих західняків не є тим, за що ми усі маємо боротися? Хіба ми, маги та захисники Зеленого Острову, не повинні проганяти злих духів та живих мерців? Я...
 #: Chasing_the_Light/scenarios/04x_Southbay.cfg:561
 msgid ""
-"quietly^<i>Isn't it? By the Light, isn't helping people and fighting the war "
-"against the cursed Wesfolk something we should all be standing up for? "
-"Aren't we, the mages and defenders of the Green Isle, supposed to be driving "
-"away evil spirits and the living dead? I am...</i>"
+"quietly^<i>Isn't it? Isn't helping people and fighting the war against the "
+"cursed Wesfolk something we should all be standing up for? Aren't we, the "
+"mages and defenders of the Green Isle, supposed to be driving away evil "
+"spirits and the living dead? I am...</i>"
 msgstr ""
-"quietly^<i>Хіба? Клянуся Світлом, хіба допомога людям та війна проти "
-"проклятих західняків не є тим, за що ми усі маємо боротися? Хіба ми, маги та "
-"захисники Зеленого Острову, не повинні проганяти злих духів та живих мерців? "
-"Я...</i>"
+"quietly^<i>Хіба? Хіба допомога людям та війна проти проклятих західняків не "
+"є тим, за що ми усі маємо боротися? Хіба ми, маги та захисники Зеленого "
+"Острову, не повинні проганяти злих духів та живих мерців? Я...</i>"
 
 #. [event]
 #. Ім'ям Світла, дослухайся, тому що все в цьому світі має своє призначення і це не твоє призначення йти до Графства Блекмор.
@@ -6755,15 +6753,13 @@ msgstr ""
 #. Ім'ям Світла, хоч як би я не хотів відправитися в подорож, проте чуття моє повстає супроти цього. Невідомо мені, що коїться чи то на шляху, чи то в самому Скархейні, але я відчуваю, що туди не можна йти ні мені, ні жодному іншому магу.
 #: Chasing_the_Light/scenarios/04x_Southbay.cfg:570
 msgid ""
-"In the name of Light, as much as I would like to go on the voyage, my heart "
-"is against it. I do not know what is happening either on the road or in "
-"Scarhane itself, but I feel that neither I nor any other mage should go "
-"there."
+"As much as I would like to go on the voyage, my heart is against it. I do "
+"not know what is happening either on the road or in Scarhane itself, but I "
+"feel that neither I nor any other mage should go there."
 msgstr ""
-"Ім'ям Світла, хоч як би я не хотів відправитися в подорож, проте чуття моє "
-"повстає супроти цього. Невідомо мені, що коїться чи то на шляху, чи то в "
-"самому Скархейні, але я відчуваю, що туди не можна йти ні мені, ні жодному "
-"іншому магу."
+"Хоч як би я не хотів відправитися в подорож, проте чуття моє повстає супроти "
+"цього. Невідомо мені, що коїться чи то на шляху, чи то в самому Скархейні, "
+"але я відчуваю, що туди не можна йти ні мені, ні жодному іншому магу."
 
 #. [event]
 #. То є так, Вчителю, ваше чуття ніколи вас не підводить — навколо Скархейну певно, що бродять сотні та тисячі мерзенних мерців, котрі є неймовірною загрозою для будь-якої живої істоти.
@@ -6822,15 +6818,14 @@ msgstr ""
 #. Ім'ям Світла, багато років я прислуховувався до тебе, тому що кожне твоє слово мало сенс, воно приносило користь. Проте зараз... Ти виступаєш проти доброї справи, проти порятунку людей. Чому ж? Моїм бажанням є їхній порятунок, чому ж ти проти цього?
 #: Chasing_the_Light/scenarios/04x_Southbay.cfg:599
 msgid ""
-"<i>Light be a witness, for many years I listened to you because every word "
-"you said made sense, it was useful. But now... You are against a good cause, "
-"against saving people. Why? My desire is to save them, so why are you "
-"against it?</i>"
+"<i>For many years I listened to you because every word you said made sense, "
+"it was useful. But now... You are against a good cause, against saving "
+"people. Why? My desire is to save them, so why are you against it?</i>"
 msgstr ""
-"<i>Ім'ям Світла, багато років я прислуховувався до тебе, тому що кожне твоє "
-"слово мало сенс, воно приносило користь. Проте зараз... Ти виступаєш проти "
-"доброї справи, проти порятунку людей. Чому ж? Моїм бажанням є їхній "
-"порятунок, чому ж ти проти цього?</i>"
+"<i>Багато років я прислуховувався до тебе, тому що кожне твоє слово мало "
+"сенс, воно приносило користь. Проте зараз... Ти виступаєш проти доброї "
+"справи, проти порятунку людей. Чому ж? Моїм бажанням є їхній порятунок, чому "
+"ж ти проти цього?</i>"
 
 #. [event]
 #. Навіть ти, Гараліне, нездатний усвідомити шляхи Світла, але все ж маєш розуміти, що кого ти <i>повинен</i> дослухатися. Необхідно робити те, що необхідно Світлу, а не давати волю своїм бажанням.
@@ -7136,12 +7131,12 @@ msgstr "Табір розбито, ворогів поблизу немає."
 #. Ім'ям Світла, я сподівався застати тут пекло з ордами мерців та ще живих покидьків-західняків, проте поки що ми не зустріли нічого, окрім цього оскверненого болота. Що ж, тоді я подам знак іншим, бо ж затримуватися не можна — серце кличе мене далі на північ.
 #: Chasing_the_Light/scenarios/05_Aftermath.cfg:534
 msgid ""
-"In the name of Light, I had hoped to find a hell with hordes of dead and "
-"still living Wesfolk, but so far we have found nothing but this desecrated "
-"swamp. Well, then, I will give a sign to the others, for I cannot linger — "
-"my heart calls me further north."
+"I had hoped to find a hell with hordes of dead and still living Wesfolk, but "
+"so far we have found nothing but this desecrated swamp. Well, then, I will "
+"give a sign to the others, for I cannot linger — my heart calls me further "
+"north."
 msgstr ""
-"Ім'ям Світла, я сподівався застати тут пекло з ордами мерців та ще живих "
+"Я сподівався застати тут пекло з ордами мерців та ще живих "
 "покидьків-західняків, проте поки що ми не зустріли нічого, окрім цього "
 "оскверненого болота. Що ж, тоді я подам знак іншим, бо ж затримуватися не "
 "можна — серце кличе мене далі на північ."
@@ -7233,12 +7228,12 @@ msgstr ""
 msgid ""
 "I am glad to see that at least one of the noble people of Esten has "
 "survived, albeit in such a poor state, in this cursed swamp. As for "
-"supplies, by the Light, we have enough, but probably not enough to share."
+"supplies, we have enough, but probably not enough to share."
 msgstr ""
 "Мені радісно бачити, що хоч хтось з благородного народу Естену лишився в "
 "живих, хоч і в такому невтішному становищі, на цьому проклятому болоті. Щодо "
-"припасів, клянуся Світлом, ми маємо їх достатньо, проте, напевно, "
-"недостатньо, щоб ділитися ними."
+"припасів, ми маємо їх достатньо, проте, напевно, недостатньо, щоб ділитися "
+"ними."
 
 #. [event]
 #. Точна, ти впевнений, старий? Посмотрі, довкола, твої супутникі такі відгодовані та сокови... Проте, хай-хай. У мєня єсть угода — ви ж знаєте, що водиться в цих місцях?
@@ -8579,12 +8574,12 @@ msgstr ""
 #. Схоже, темному чаклуну вдалося втекти. Бачить Світло, ми припустилися великої помилки, дозволивши це, проте зараз вже запізно щось з цим робити.
 #: Chasing_the_Light/scenarios/05_Aftermath.cfg:2048
 msgid ""
-"It seems that the dark sorcerer has managed to escape. The Light sees that "
-"we have made a great mistake in allowing this to happen, but it is too late "
-"to do anything about it now."
+"It seems that the dark sorcerer has managed to escape. We have made a great "
+"mistake in allowing this to happen, but it is too late to do anything about "
+"it now."
 msgstr ""
-"Схоже, темному чаклуну вдалося втекти. Бачить Світло, ми припустилися "
-"великої помилки, дозволивши це, проте зараз вже запізно щось з цим робити."
+"Схоже, темному чаклуну вдалося втекти. Ми припустилися великої помилки, "
+"дозволивши це, проте зараз вже запізно щось з цим робити."
 
 #. [event]
 #. Чи не було це надто жорстоко, Вчителю? Він виглядав дуже наляканим...
@@ -8705,10 +8700,9 @@ msgstr ""
 #. Дякувати Світлу, Даеола та сержант вже всередині, тому час і мені спусти...
 #: Chasing_the_Light/scenarios/05_Aftermath.cfg:2385
 msgid ""
-"Thank the Light, Daeola and the sergeant are already inside, so it's time "
-"for me to go dow-..."
-msgstr ""
-"Дякувати Світлу, Даеола та сержант вже всередині, тому час і мені спусти-..."
+"Daeola and the sergeant are already inside, so it's time for me to go "
+"dow-..."
+msgstr "Даеола та сержант вже всередині, тому час і мені спусти-..."
 
 #. [then]
 #. Ти добре прислужився Світлу, Гараліне, знищивши темних чаклунів Естену. Але зараз ти маєш зупинитися, інакше буде запізно!
@@ -8759,13 +8753,13 @@ msgstr ""
 msgid ""
 "<i>Daeola? Yes, lately it was she who pulled me out of your traps, in which "
 "you are trying to impose your will on me, to force me to abandon the "
-"salvation of people and return to the Oldwood. Let Light be a witness, I "
-"wish that she were with me now.</i>"
+"salvation of people and return to the Oldwood. I wish that she were with me "
+"now.</i>"
 msgstr ""
 "<i>Даеола? Так, останнім часом саме вона витягала мене з твоїх пасток, в "
 "котрих ти намагаєшся нав'язати мені свою волю, змусити відмовитися від "
-"спасіння людей та повернутися до Древнього лісу. Бачить Світло, я бажаю, щоб "
-"зараз вона опинилася поруч.</i>"
+"спасіння людей та повернутися до Древнього лісу. Я бажаю, щоб зараз вона "
+"опинилася поруч.</i>"
 
 #. [then]
 #. Годі цього, Гараліне. Ти ж знаєш, що не існує ні моєї волі, ні моїх бажань, тому що існує лише шлях Світла, яким ти маєш йти, щоб принести користь людям та вберегтися від темряви, котру ти вивільнив, вперше відкривши ту темну книгу.
@@ -8801,14 +8795,14 @@ msgstr ""
 msgid ""
 "<i>Now I hear that I am being haunted by an imperceptible curse, even though "
 "I have changed everything, rewritten everything in that book — I haven't "
-"left a single dark word there. In the name of Light, I no longer understand "
-"you at all, and the thought creeps into my mind... what would have happened "
-"if I had never heard you?</i>"
+"left a single dark word there. I no longer understand you at all, and the "
+"thought creeps into my mind... what would have happened if I had never heard "
+"you?</i>"
 msgstr ""
 "<i>Зараз же я чую, що мене переслідує невідчутне прокляття, хоча я змінив "
-"все, переписав все у тій книзі — не залишив там жодного темного слова. Ім'ям "
-"Світла, я вже зовсім не розумію тебе й до мене закрадається думка... що б "
-"сталося, якби я тебе не чув?</i>"
+"все, переписав все у тій книзі — не залишив там жодного темного слова. Я вже "
+"зовсім не розумію тебе й до мене закрадається думка... що б сталося, якби я "
+"тебе не чув?</i>"
 
 #. [then]
 #. Чи зміг би я врятувати свого батька, сім'ю Даеоли, Еніца, а також багатьох інших, кого вже не можу навіть пригадати? Чи був би я потужнішим магом, якби не витратив безліч років у святилищі? Може, я зміг би вчасно зупинити цю жахливу Естенську бійню?
@@ -9308,11 +9302,8 @@ msgstr ""
 #. [event]
 #. Ім'ям Світла, сержанте, доповідай — що відбувається в цій проклятій усіма копальні?
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:1361
-msgid ""
-"In the name of Light, sergeant, report — what's going on in this cursed mine?"
-msgstr ""
-"Ім'ям Світла, сержанте, доповідай — що відбувається в цій проклятій усіма "
-"копальні?"
+msgid "Sergeant, report — what's going on in this cursed mine?"
+msgstr "Сержанте, доповідай — що відбувається в цій проклятій усіма копальні?"
 
 #. [then]
 #. Люди пішли, лишилися черепи та гори костей. Вони свіжі.
@@ -9330,13 +9321,13 @@ msgstr "Вчителю, ви ж можете відчути, що саме ту�
 #. Бачить Світло — зараз це за межами моїх сил... я лиш відчуваю, що ми маємо продовжувати рухатися далі. Далі у печери, поки саме Світло не візьме нас за руку та не проведе до самого Скархейну...
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:1383
 msgid ""
-"Light be a witness — it's beyond my power now... I just feel that we have to "
-"keep moving on. Further into the caves, until the Light itself takes us by "
-"the hand and leads to Scarhane itself..."
+"It's beyond my power now... I just feel that we have to keep moving on. "
+"Further into the caves, until the Light itself takes us by the hand and "
+"leads to Scarhane itself..."
 msgstr ""
-"Бачить Світло — зараз це за межами моїх сил... я лиш відчуваю, що ми маємо "
-"продовжувати рухатися далі. Далі у печери, поки саме Світло не візьме нас за "
-"руку та не проведе до самого Скархейну..."
+"Зараз це за межами моїх сил... я лиш відчуваю, що ми маємо продовжувати "
+"рухатися далі. Далі у печери, поки саме Світло не візьме нас за руку та не "
+"проведе до самого Скархейну..."
 
 #. [then]
 #. Вони людожери.
@@ -9359,14 +9350,14 @@ msgstr ""
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:1400
 msgid ""
 "...\n"
-" Light be a witness — our goal is more important than that... I just feel "
-"that we have to keep moving on. Further into the caves, until the Light "
-"itself takes us by the hand and leads to Scarhane itself..."
+" Our goal is more important than that... I just feel that we have to keep "
+"moving on. Further into the caves, until the Light itself takes us by the "
+"hand and leads to Scarhane itself..."
 msgstr ""
 "...\n"
-"Бачить Світло — наша мета важливіша за це... я відчуваю, що ми маємо "
-"продовжувати рухатися далі. Далі у печери, поки саме Світло не візьме нас за "
-"руку та не проведе до самого Скархейну..."
+"Наша мета важливіша за це... я відчуваю, що ми маємо продовжувати рухатися "
+"далі. Далі у печери, поки саме Світло не візьме нас за руку та не проведе до "
+"самого Скархейну..."
 
 #. [else]
 #. Ще більше людожерів.
@@ -9387,14 +9378,14 @@ msgstr ""
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:1412
 msgid ""
 "...\n"
-"Light be a witness — our goal is more important than that... I just feel "
-"that we have to keep moving on. Further into the caves, until the Light "
-"itself takes us by the hand and leads to Scarhane itself..."
+"Our goal is more important than that... I just feel that we have to keep "
+"moving on. Further into the caves, until the Light itself takes us by the "
+"hand and leads to Scarhane itself..."
 msgstr ""
 "...\n"
-"Бачить Світло — наша мета важливіша за це... я відчуваю, що ми маємо "
-"продовжувати рухатися далі. Далі у печери, поки саме Світло не візьме нас за "
-"руку та не проведе до самого Скархейну..."
+"Наша мета важливіша за це... я відчуваю, що ми маємо продовжувати рухатися "
+"далі. Далі у печери, поки саме Світло не візьме нас за руку та не проведе до "
+"самого Скархейну..."
 
 #. [event]
 #. Тобто ці дивні речі анітрохи не хвилюють тебе, Гараліне?.. З тобою точно щось не так, я це <i>відчуваю</i>.
@@ -9554,11 +9545,11 @@ msgstr ""
 #. Як Островом підуть мерці... Ім'ям Світла, невже тут сказано про наш Зелений Острів?...
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:1624
 msgid ""
-"quietly^When island suffers undead threat... In the name of Light, is it "
-"referring to our Green Isle?"
+"quietly^When island suffers undead threat... Is it referring to our Green "
+"Isle?"
 msgstr ""
-"quietly^Як Островом підуть мерці... Ім'ям Світла, невже тут сказано про наш "
-"Зелений Острів?..."
+"quietly^Як Островом підуть мерці... Невже тут сказано про наш Зелений "
+"Острів?..."
 
 #. [then]
 #. Вчителю, що там написано? Чи є щось цікаве?
@@ -9691,13 +9682,13 @@ msgstr ""
 #. Бачить Світло, я почув багато дивних та страшних слів, але принаймні тепер кам'яні духи задоволені та погодилися підкоритись мені. Я відчуваю, що вони та подібні їм істоти дуже знадобляться в нашій подорожі...
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:1918
 msgid ""
-"Light be a witness, I have heard many strange and frightening words, but at "
-"least now the stone spirits are satisfied and have agreed to obey me. I feel "
-"that they and other creatures like them will be very useful in our journey..."
+"I have heard many strange and frightening words, but at least now the stone "
+"spirits are satisfied and have agreed to obey me. I feel that they and other "
+"creatures like them will be very useful in our journey..."
 msgstr ""
-"Бачить Світло, я почув багато дивних та страшних слів, але принаймні тепер "
-"кам'яні духи задоволені та погодилися підкоритись мені. Я відчуваю, що вони "
-"та подібні їм істоти дуже знадобляться в нашій подорожі..."
+"Я почув багато дивних та страшних слів, але принаймні тепер кам'яні духи "
+"задоволені та погодилися підкоритись мені. Я відчуваю, що вони та подібні їм "
+"істоти дуже знадобляться в нашій подорожі..."
 
 #. [then]
 #. Знову твої чаклунські трюки, Гараліне?.. Мені здається, що в нас є більш важливі речі, ніж розбиратися з живим камінням.
@@ -10056,19 +10047,18 @@ msgstr "Підтримую, нам знадобляться солдати."
 #. Клянуся Світлом, я маю великі сумніви, що це спрацює, тому що я бачу, що вражено було не лише їхнє тіло, а й саму душу було викривлено до невпізнанності. На жаль, ми нічого не зможемо тут зробити... Проте хоч ми й маємо просто прийняти умови гри, яку нам нав'язав один з цих 'Владик-Лічів', бийтеся з естенцями лише за необхідності, не варто зайвий раз проливати людську кров.
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:2444
 msgid ""
-"By the Light, I have great doubts that this will work, because I see not "
-"only their body was affected, but their very soul was corrupted beyond "
-"recognition. Unfortunately, there is nothing we can do here... But even "
-"though we have to simply accept the terms of the game imposed on us by one "
-"of these 'Lich-Lords', fight Estenians only if necessary, we shouldn't spill "
-"our people's blood."
+"I have great doubts that this will work, because I see not only their body "
+"was affected, but their very soul was corrupted beyond recognition. "
+"Unfortunately, there is nothing we can do here... But even though we have to "
+"simply accept the terms of the game imposed on us by one of these "
+"'Lich-Lords', fight Estenians only if necessary, we shouldn't spill our "
+"people's blood."
 msgstr ""
-"Клянуся Світлом, я маю великі сумніви, що це спрацює, тому що я бачу, що "
-"вражено було не лише їхнє тіло, а й саму душу було викривлено до "
-"невпізнанності. На жаль, ми нічого не зможемо тут зробити... Проте хоч ми й "
-"маємо просто прийняти умови гри, яку нам нав'язав один з цих 'Владик-Лічів', "
-"бийтеся з естенцями лише за необхідності, не варто зайвий раз проливати "
-"людську кров."
+"Я маю великі сумніви, що це спрацює, тому що я бачу, що вражено було не лише "
+"їхнє тіло, а й саму душу було викривлено до невпізнанності. На жаль, ми "
+"нічого не зможемо тут зробити... Проте хоч ми й маємо просто прийняти умови "
+"гри, яку нам нав'язав один з цих 'Владик-Лічів', бийтеся з естенцями лише за "
+"необхідності, не варто зайвий раз проливати людську кров."
 
 #. [event]
 #. Вчителю, невже ж...? ... О ні, тепер і я це відчуваю — навіть всередині, вони вже не є людьми... Пробачте, естенці, мені шкода, що я дала марну надію...
@@ -10511,11 +10501,11 @@ msgstr ""
 #. [then]
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:2855
 msgid ""
-"In the name of Light, this is yet another proof of the crimes of those "
-"miscreants-cannibals. May the souls of their innocent victims rest in peace."
+"This is yet another proof of the crimes of those miscreants-cannibals. May "
+"the souls of their innocent victims rest in peace."
 msgstr ""
-"Ім'ям Світла, це черговий доказ злочинів тих нелюдів-людожерів. Хай "
-"спочивають душі їхніх невинних жертв з миром."
+"Це черговий доказ злочинів тих нелюдів-людожерів. Хай спочивають душі їхніх "
+"невинних жертв з миром."
 
 #. [then]
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:2857
@@ -10542,13 +10532,11 @@ msgstr "Карор? Чаклуне, тут був Карор?"
 #. Ім'ям Світла, сержанте, не прислуховуйтеся до людських пліток. Хоч про цього проклятого ліча й багато хто згадує, проте він ніяк не міг опинитися в Естені.
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:2871
 msgid ""
-"In the name of Light, sergeant, don't listen to people's gossip. Although "
-"many talk about this damned lich, there is no way he could have ended up in "
-"Esten."
+"Sergeant, don't listen to people's gossip. Although many talk about this "
+"damned lich, there is no way he could have ended up in Esten."
 msgstr ""
-"Ім'ям Світла, сержанте, не прислуховуйтеся до людських пліток. Хоч про цього "
-"проклятого ліча й багато хто згадує, проте він ніяк не міг опинитися в "
-"Естені."
+"Сержанте, не прислуховуйтеся до людських пліток. Хоч про цього проклятого "
+"ліча й багато хто згадує, проте він ніяк не міг опинитися в Естені."
 
 #. [then]
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:2874
@@ -10699,13 +10687,13 @@ msgstr ""
 #. [event]
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:3020
 msgid ""
-"In the name of Light, I can feel what a terrible death this man died — of "
-"starvation, unable to go further or return back. It looks like his dead hand "
-"is still holding something, some kind of note."
+"I can feel what a terrible death this man died — of starvation, unable to go "
+"further or return back. It looks like his dead hand is still holding "
+"something, some kind of note."
 msgstr ""
-"Ім'ям Світла, я відчуваю якою жахливою смертю помер цей чоловік — від "
-"голоду, не здатний ні пройти далі, ні повернутися назад. Схоже, його мертва "
-"рука досі тримає щось, якусь записку."
+"Я відчуваю якою жахливою смертю помер цей чоловік — від голоду, не здатний "
+"ні пройти далі, ні повернутися назад. Схоже, його мертва рука досі тримає "
+"щось, якусь записку."
 
 #. [event]
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:3022
@@ -10944,13 +10932,13 @@ msgstr "Розповідь чергового зрадника."
 #. Ім'ям Світла, сержанте, я розділяю твоє бажання стояти за своїх... захищати людей <i>нашого</i> Острову, проте цей шахтар, я відчуваю, що він не мав жодної іншої долі, окрім смерті.
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:3235
 msgid ""
-"In the name of Light, sergeant, I share your desire to stand up for your "
-"own... to protect the people of <i>our</i> Isle, but this miner, I feel that "
-"he had no other fate but death."
+"Sergeant, I share your desire to stand up for your own... to protect the "
+"people of <i>our</i> Isle, but this miner, I feel that he had no other fate "
+"but death."
 msgstr ""
-"Ім'ям Світла, сержанте, я розділяю твоє бажання стояти за своїх... захищати "
-"людей <i>нашого</i> Острову, проте цей шахтар, я відчуваю, що він не мав "
-"жодної іншої долі, окрім смерті."
+"Сержанте, я розділяю твоє бажання стояти за своїх... захищати людей "
+"<i>нашого</i> Острову, проте цей шахтар, я відчуваю, що він не мав жодної "
+"іншої долі, окрім смерті."
 
 #. [event]
 #. Втечею він осоромив свій рід, ми дізналися про це. Це гірше смерті.
@@ -11221,11 +11209,9 @@ msgstr ""
 #. Ім'ям Світла, я теж схиляюся до того, що це був саме мерзенний Карор, проте як щод-...
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:3613
 msgid ""
-"In the name of the Light, I, too, am inclined to believe that it was the "
-"vile Caror, but what ab-..."
+"I, too, am inclined to believe that it was the vile Caror, but what ab-..."
 msgstr ""
-"Ім'ям Світла, я теж схиляюся до того, що це був саме мерзенний Карор, проте "
-"як щод-..."
+"Я теж схиляюся до того, що це був саме мерзенний Карор, проте як щод-..."
 
 #. [event]
 #. Чаклуне, це вагомий доказ. Пан Рурогін був людиною честі, він не казав неправди.
@@ -11266,13 +11252,13 @@ msgstr "Так, знала... Неважливо. Що скажеш, чаклу�
 #. Клянуся Світлом, тепер я змушений... змушений визнати, що я помилився — загадковий артефакт тепер точно не в того мерця Карора, а в невідомого нам 'Владики-Ліча', певно, набагато потужнішого за нього...
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:3635
 msgid ""
-"By the Light, now I have to... I have to admit that I was wrong — the "
-"mysterious artifact is definitely not in the possession of that undead "
-"Caror, but of an unknown 'Lich-Lord', probably much more powerful than him..."
+"Now I have to... I have to admit that I was wrong — the mysterious artifact "
+"is definitely not in the possession of that undead Caror, but of an unknown "
+"'Lich-Lord', probably much more powerful than him..."
 msgstr ""
-"Клянуся Світлом, тепер я змушений... змушений визнати, що я помилився — "
-"загадковий артефакт тепер точно не в того мерця Карора, а в невідомого нам "
-"'Владики-Ліча', певно, набагато потужнішого за нього..."
+"Тепер я змушений... змушений визнати, що я помилився — загадковий артефакт "
+"тепер точно не в того мерця Карора, а в невідомого нам 'Владики-Ліча', "
+"певно, набагато потужнішого за нього..."
 
 #. [then]
 #. Що ж ти так причепився до того 'артєфакта', Гараліне?
@@ -11330,18 +11316,17 @@ msgstr " Має сенс, що з іншим 'лічом'?"
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:3653
 msgid ""
 "Perhaps that artifact requires skill or some knowledge, which is why they "
-"couldn't use it immediately. And, Light be a witness, if the damned Wesfolk "
-"have begun their offensive again, not only near Blackmore, but also in other "
-"directions, that bastard has learned something... However, we have no time "
-"to think now, because we must save the Count, but afterwards I will have one "
-"request to the King..."
+"couldn't use it immediately. And if the damned Wesfolk have begun their "
+"offensive again, not only near Blackmore, but also in other directions, that "
+"bastard has learned something... However, we have no time to think now, "
+"because we must save the Count, but afterwards I will have one request to "
+"the King..."
 msgstr ""
 "Певно, той артефакт потребує майстерності чи якихось знань, через що він не "
-"зміг одразу ним скористатися. І, бачить Світло, якщо прокляті західняки "
-"знову почали свій наступ не лише біля Чорнотопу, а й на інших напрямках, той "
-"мерзотник щось-таки вивчив чи дізнався... Проте зараз в нас нема часу на "
-"роздуми, бо ж ми маємо рятувати Графа, але потому я матиму одне прохання до "
-"Короля..."
+"зміг одразу ним скористатися. І якщо прокляті західняки знову почали свій "
+"наступ не лише біля Чорнотопу, а й на інших напрямках, той мерзотник "
+"щось-таки вивчив чи дізнався... Проте зараз в нас нема часу на роздуми, бо ж "
+"ми маємо рятувати Графа, але потому я матиму одне прохання до Короля..."
 
 #. [event]
 #. <span font-family='Akademie Alte' font-size='24000' color='white'>З журналу Тозарія, наглядача Східних Дальніх печер.
@@ -11612,11 +11597,11 @@ msgstr ""
 #. Схоже, у них і справді не було жодних припасів, проте, бачить Світло, я анітрохи не шкодую, що ми не допомогли цим людожерам!
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:3886
 msgid ""
-"It seems that they really did not have any supplies, but, by the Light, I do "
-"not regret that we did not help these cannibals!"
+"It seems that they really did not have any supplies, but I do not regret "
+"that we did not help these cannibals!"
 msgstr ""
-"Схоже, у них і справді не було жодних припасів, проте, бачить Світло, я "
-"анітрохи не шкодую, що ми не допомогли цим людожерам!"
+"Схоже, у них і справді не було жодних припасів, проте я анітрохи не шкодую, "
+"що ми не допомогли цим людожерам!"
 
 #. [else]
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:3890
@@ -11660,13 +11645,12 @@ msgstr ""
 #. [then]
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:3940
 msgid ""
-"By the Light, I feel that we need to go even deeper into the caves, but this "
-"is definitely not the way. We must continue to look for the right passage "
-"into the depths of the earth."
+"I feel that we need to go even deeper into the caves, but this is definitely "
+"not the way. We must continue to look for the right passage into the depths "
+"of the earth."
 msgstr ""
-"Клянуся Світлом, я відчуваю, що нам треба ще глибше зануритися в печери, "
-"проте це точно не той шлях. Ми маємо продовжувати шукати правильний прохід в "
-"глибини землі."
+"Я відчуваю, що нам треба ще глибше зануритися в печери, проте це точно не "
+"той шлях. Ми маємо продовжувати шукати правильний прохід в глибини землі."
 
 #. [then]
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:3942
@@ -11808,13 +11792,13 @@ msgstr ""
 #. Зегаме, клянуся Світлом, з того часу як ми покинули святилище, ти зовсім занепав духом. Нас-бо ж веде не лише моє чуття, а й саме Світло, без сили якого ми, і ти, і я, давно б загинули!
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:4101
 msgid ""
-"Zeham, I swear by the Light, since we left the temple, you have lost your "
-"spirit. For we are guided not only by my senses, but by the Light itself, "
-"without whose power we, you and I, would have perished long ago!"
+"Zeham, since we left the temple, you have lost your spirit. For we are "
+"guided not only by my senses, but by the Light itself, without whose power "
+"we, you and I, would have perished long ago!"
 msgstr ""
-"Зегаме, клянуся Світлом, з того часу як ми покинули святилище, ти зовсім "
-"занепав духом. Нас-бо ж веде не лише моє чуття, а й саме Світло, без сили "
-"якого ми, і ти, і я, давно б загинули!"
+"Зегаме, з того часу як ми покинули святилище, ти зовсім занепав духом. "
+"Нас-бо ж веде не лише моє чуття, а й саме Світло, без сили якого ми, і ти, і "
+"я, давно б загинули!"
 
 #. [event]
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:4103
@@ -11868,13 +11852,12 @@ msgstr ""
 #. [event]
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:4198
 msgid ""
-"The Light sees that we made a big mistake by not destroying those monoliths, "
-"and now we are suffering the consequences — the curse has intensified, and "
-"restless spirits are flying into the caves."
+"We made a big mistake by not destroying those monoliths, and now we are "
+"suffering the consequences — the curse has intensified, and restless spirits "
+"are flying into the caves."
 msgstr ""
-"Бачить Світло, ми припустилися великої помилки, не знищивши ті моноліти, і "
-"тепер ми маємо наслідки — прокляття посилилося, і невпокоєні духи лізуть у "
-"печери."
+"Ми припустилися великої помилки, не знищивши ті моноліти, і тепер ми маємо "
+"наслідки — прокляття посилилося, і невпокоєні духи лізуть у печери."
 
 #. [event]
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:4200
@@ -12056,11 +12039,10 @@ msgstr ""
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:4300
 msgid ""
 "I think that with the help of the stone spirits that I have subdued, I will "
-"be able to free them, but it will take time, as the Light sees, a lot of "
-"time."
+"be able to free them, but it will take time, a lot of time."
 msgstr ""
 "Гадаю, за допомогою підкорених мені духів каміння я зможу їх звільнити, "
-"проте на це знадобиться час, бачить Світло, дуже багато часу."
+"проте на це знадобиться час, дуже багато часу."
 
 #. [then]
 #. ...якого в нас немає.
@@ -12073,10 +12055,10 @@ msgstr "...якого в нас немає."
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:4306
 msgid ""
 "I think that if I subdued the that stone spirits, they could help free them, "
-"but the Light sees that it will take a long time."
+"but it will take a long time."
 msgstr ""
 "Гадаю, якби я підкорив місцевих духів, вони могли б допомогти їх звільнити, "
-"проте, бачить Світло, невідомо скільки на це знадобиться часу."
+"проте невідомо скільки на це знадобиться часу."
 
 #. [else]
 #. Тобто, якщо щось станеться, порятунку можна не чекати. Дякую, Гараліне, ти вмієш заспокоювати.
@@ -12751,12 +12733,10 @@ msgstr "Чаклуне, півнів знищено. Збираймося у с�
 #. [then]
 #. Дякувати Світло, нам вдалося перемогти тих мерзенних тварюк та захопити цю шахтарську стоянку.
 #: Chasing_the_Light/scenarios/06_Miscreants.cfg:5128
-msgid ""
-"Thanks to the Light, we managed to defeat those vile creatures and seize "
-"this mining camp."
+msgid "We managed to defeat those vile creatures and seize this mining camp."
 msgstr ""
-"Дякувати Світло, нам вдалося перемогти тих мерзенних тварюк та захопити цю "
-"шахтарську стоянку."
+"Нам вдалося перемогти тих мерзенних тварюк та захопити цю шахтарську "
+"стоянку."
 
 #. [then]
 #. Також я розставила навколо стоянки оберіги, щоб освітити місцевість та прокляті істоти боялися підійти до нас. Але що ми робитимемо тепер, Вчителю? Я навіть не уявляю куди нам йти — печера розгалуджується на безліч тунелів!
@@ -13612,29 +13592,29 @@ msgstr ""
 #. Бачить Світло, це ледь не вперше, коли я повністю згоден з тобою, Зегаме — закляття й справді привабило надто багато ворожої уваги. Проте навіть так у нас є перевага — погляньте, на того темного чаклуна неподалік: він вже встиг відіслати майже всі свої війська до стін Скархейну і залишився майже один.
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:918
 msgid ""
-"Light be a witness, this is almost the first time I've ever agreed with you, "
-"Zeham — the spell has indeed attracted too much enemy attention. But even "
-"so, we have an advantage — look at that dark sorcerer over there: he's "
-"already sent most of his troops to the walls of Scarhane and is almost alone."
+"This is almost the first time I've ever agreed with you, Zeham — the spell "
+"has indeed attracted too much enemy attention. But even so, we have an "
+"advantage — look at that dark sorcerer over there: he's already sent most of "
+"his troops to the walls of Scarhane and is almost alone."
 msgstr ""
-"Бачить Світло, це ледь не вперше, коли я повністю згоден з тобою, Зегаме — "
-"закляття й справді привабило надто багато ворожої уваги. Проте навіть так у "
-"нас є перевага — погляньте, на того темного чаклуна неподалік: він вже встиг "
+"Це ледь не вперше, коли я повністю згоден з тобою, Зегаме — закляття й "
+"справді привабило надто багато ворожої уваги. Проте навіть так у нас є "
+"перевага — погляньте, на того темного чаклуна неподалік: він вже встиг "
 "відіслати майже всі свої війська до стін Скархейну і залишився майже один."
 
 #. [else]
 #. Бачить Світло, виною цьому очевидно є моє закляття, яке привабило надто багато ворожої уваги. Проте навіть так у нас є перевага — погляньте, на того темного чаклуна неподалік: він вже встиг відіслати майже всі свої війська до стін Скархейну і залишився майже один.
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:922
 msgid ""
-"Light be a witness, the fault is obviously my spell, which attracted too "
-"much enemy attention. But even so, we have an advantage — look at that dark "
-"sorcerer over there: he's already sent most of his troops to the walls of "
-"Scarhane and is almost alone."
+"The fault is obviously my spell, which attracted too much enemy attention. "
+"But even so, we have an advantage — look at that dark sorcerer over there: "
+"he's already sent most of his troops to the walls of Scarhane and is almost "
+"alone."
 msgstr ""
-"Бачить Світло, виною цьому очевидно є моє закляття, яке привабило надто "
-"багато ворожої уваги. Проте навіть так у нас є перевага — погляньте, на того "
-"темного чаклуна неподалік: він вже встиг відіслати майже всі свої війська до "
-"стін Скархейну і залишився майже один."
+"Виною цьому очевидно є моє закляття, яке привабило надто багато ворожої "
+"уваги. Проте навіть так у нас є перевага — погляньте, на того темного "
+"чаклуна неподалік: він вже встиг відіслати майже всі свої війська до стін "
+"Скархейну і залишився майже один."
 
 #. [event]
 #. Вб'ємо його швидко й зможемо розгорнути війська.
@@ -14397,11 +14377,11 @@ msgstr ""
 #. Ім'ям Світла, Зегаме, мені здається, що ти не вмієш сприймати нічого нового. Скільки десятків разів чи задав мені це питання?
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:1923
 msgid ""
-"By the Light, Zeham, it seems to me that you are unable to perceive anything "
-"new. How many dozens of times have you asked me this question?"
+"Zeham, it seems to me that you are unable to perceive anything new. How many "
+"dozens of times have you asked me this question?"
 msgstr ""
-"Ім'ям Світла, Зегаме, мені здається, що ти не вмієш сприймати нічого нового. "
-"Скільки десятків разів чи задав мені це питання?"
+"Зегаме, мені здається, що ти не вмієш сприймати нічого нового. Скільки "
+"десятків разів чи задав мені це питання?"
 
 #. [else]
 #. Ґа?... Шо, нє нравіться м'я булава?.. Ґе-ґе, тоді на тобі по голові іщьо!
@@ -14446,21 +14426,21 @@ msgstr "Що це з цією жінкою не так, вона навіжен�
 #. Бачить Світло, ми не маємо про це думати — вона вже мертва й навряд чи повернеться, хіба що як бездумний труп.
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:1950
 msgid ""
-"By the Light, we don't have to think about it — she's dead and unlikely to "
-"return, except as a mindless corpse."
+"We don't have to think about it — she's dead and unlikely to return, except "
+"as a mindless corpse."
 msgstr ""
-"Бачить Світло, ми не маємо про це думати — вона вже мертва й навряд чи "
-"повернеться, хіба що як бездумний труп."
+"Ми не маємо про це думати — вона вже мертва й навряд чи повернеться, хіба що "
+"як бездумний труп."
 
 #. [then]
 #. Ім'ям Світла, я вже відчуваю потужне закляття, що містить ця книга, тому я заберу цю книгу з собою.
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:2033
 msgid ""
-"Let Light be a witness, I can already feel the powerful spell this book "
-"contains, so I will take it with me."
+"I can already feel the powerful spell this book contains, so I will take it "
+"with me."
 msgstr ""
-"Ім'ям Світла, я вже відчуваю потужне закляття, що містить ця книга, тому я "
-"заберу цю книгу з собою."
+"Я вже відчуваю потужне закляття, що містить ця книга, тому я заберу цю книгу "
+"з собою."
 
 #. [then]
 #. Вчителю, мені вдалося роздобути для вас західняцьку книгу з закляттям!
@@ -14487,12 +14467,8 @@ msgstr "Чаклуне, книга для тебе."
 #. [then]
 #. Клянуся Світлом, сержанте, тебе зовсім не хвилює походження заклять, чи не так?
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:2043
-msgid ""
-"By the Light, sergeant, you don't care about the origin of spells at all, do "
-"you?"
-msgstr ""
-"Клянуся Світлом, сержанте, тебе зовсім не хвилює походження заклять, чи не "
-"так?"
+msgid "Sergeant, you don't care about the origin of spells at all, do you?"
+msgstr "Сержанте, тебе зовсім не хвилює походження заклять, чи не так?"
 
 #. [then]
 #. Я б краще не торкався цієї клятої західняцької книги, але, схоже, нашому чаклуну вона дуже потрібна, тому хай...
@@ -14507,12 +14483,10 @@ msgstr ""
 #. [then]
 #. Ім'ям Світла, Зегаме, я й не очікував, що ти наважишся підібрати її. Хай там як, я тобі вдячний.
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:2048
-msgid ""
-"By the Light, Zeham, I did not expect you to pick it up. I'm grateful, "
-"though."
+msgid "Zeham, I did not expect you to pick it up. I'm grateful, though."
 msgstr ""
-"Ім'ям Світла, Зегаме, я й не очікував, що ти наважишся підібрати її. Хай там "
-"як, я тобі вдячний."
+"Зегаме, я й не очікував, що ти наважишся підібрати її. Хай там як, я тобі "
+"вдячний."
 
 #. [then]
 #. Ого, чаклунская кніга!... Чув, Гараліне, я цей... я забєраю її для тєбя!...
@@ -14847,12 +14821,11 @@ msgstr "Не може бути... Я <i>відчув</i>, що його було
 #. Ім'ям Світла, я... точніше... моє чуття каже, що Графом Чорнотопу оволодів злий дух та змусив його знищити прохід своїм закляттям.
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:2850
 msgid ""
-"By the Light, I... me... or rather... my senses say that Count of Blackmore "
-"was possessed by an evil spirit and forced him to destroy the passage with "
-"his spell."
+"I... me... or rather... my senses say that Count of Blackmore was possessed "
+"by an evil spirit and forced him to destroy the passage with his spell."
 msgstr ""
-"Ім'ям Світла, я... точніше... моє... моє чуття каже, що Графом Чорнотопу "
-"оволодів злий дух та змусив його знищити прохід своїм закляттям."
+"Я... точніше... моє... моє чуття каже, що Графом Чорнотопу оволодів злий дух "
+"та змусив його знищити прохід своїм закляттям."
 
 #. [then]
 #. Злий дух вселився в Графа Чорнотопу, справді, Гараліне? Інколи мені здається, що ти вигадуєш оце своє 'чуття' та все, що воно 'каже'...
@@ -14897,14 +14870,13 @@ msgstr ""
 #. Проте бачить Світло, ми не можемо бути впевнені в цьому, поки я не зустрінуся з Графом. Зараз ми знаємо лише те, що прохід було зруйновано невідомою магією. Гадаю, мені варто дістатися до входу, щоб спробувати відновити його.
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:2871
 msgid ""
-"However, Light be a witness, we can't be sure until I meet with the Count "
-"again. Right now, all we know is that the passage was destroyed by an "
-"unknown magic. I think I should get to the entrance to try to fix it."
+"However, we can't be sure until I meet with the Count again. Right now, all "
+"we know is that the passage was destroyed by an unknown magic. I think I "
+"should get to the entrance to try to fix it."
 msgstr ""
-"Проте бачить Світло, ми не можемо бути впевнені в цьому, поки я не "
-"зустрінуся з Графом. Зараз ми знаємо лише те, що прохід було зруйновано "
-"невідомою магією. Гадаю, мені варто дістатися до входу, щоб спробувати "
-"відновити його."
+"Проте ми не можемо бути впевнені в цьому, поки я не зустрінуся з Графом. "
+"Зараз ми знаємо лише те, що прохід було зруйновано невідомою магією. Гадаю, "
+"мені варто дістатися до входу, щоб спробувати відновити його."
 
 #. [else]
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:2881
@@ -15531,11 +15503,11 @@ msgstr ""
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:3536
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:3561
 msgid ""
-"Light be a witness, that explains Count's bad mood. Tsk, damn it... these "
-"Wesfolk take away everyone's loved ones, rich and poor..."
+"That explains Count's bad mood. Tsk, damn it... these Wesfolk take away "
+"everyone's loved ones, rich and poor..."
 msgstr ""
-"Клянуся Світлом, тоді це пояснює пояснює поганий настрій Графа. Тс, "
-"прокляття... ці західняки забирають рідних у всіх: у бідних і багатих..."
+"Тоді це пояснює пояснює поганий настрій Графа. Тс, прокляття... ці західняки "
+"забирають рідних у всіх: у бідних і багатих..."
 
 #. [else]
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:3510
@@ -16132,13 +16104,13 @@ msgstr ""
 #. Бачить Світло, Даеола має рацію. Мені теж невідомі причини та й чуття моє мовчить, проте можу припустити, що ці нечестиві діяння є справою рук одного з наймогутніших 'Владик-Лічів', хоча й не можу здогадатися якого саме...
 #: Chasing_the_Light/scenarios/07_Scarhane.cfg:3977
 msgid ""
-"By the Light, Daeola is right. I also don't know the reasons and my senses "
-"are silent, but I can assume that these unholy acts are the work of one of "
-"the most powerful 'Lich-Lords', although I cannot guess which one..."
+"Daeola is right. I also don't know the reasons and my senses are silent, but "
+"I can assume that these unholy acts are the work of one of the most powerful "
+"'Lich-Lords', although I cannot guess which one..."
 msgstr ""
-"Бачить Світло, Даеола має рацію. Мені теж невідомі причини та й чуття моє "
-"мовчить, проте можу припустити, що ці нечестиві діяння є справою рук одного "
-"з наймогутніших 'Владик-Лічів', хоча й не можу здогадатися якого саме..."
+"Даеола має рацію. Мені теж невідомі причини та й чуття моє мовчить, проте "
+"можу припустити, що ці нечестиві діяння є справою рук одного з наймогутніших "
+"'Владик-Лічів', хоча й не можу здогадатися якого саме..."
 
 #. [then]
 #. Сподіваймося, він не поряд. Також слідкуємо за важкопораненими.
@@ -16320,13 +16292,13 @@ msgstr ""
 msgid ""
 "Is she so gifted with magic that her mere presence can...? But never mind "
 "that now. What am I going to do when I catch up with Count of Blackmore and "
-"<i>whatever has taken hold of him</i>? Let Light be a witness, I don't know "
-"any spells that could help me."
+"<i>whatever has taken hold of him</i>? I don't know any spells that could "
+"help me."
 msgstr ""
 "Невже вона настільки обдарована магією, що сама її присутність здатна..? "
 "Проте нехай, зараз не до цього. Що я збираюся робити, коли наздожену Графа "
-"Чорнотопу та <i>те, що оволоділо ним</i>? Бачить Світло, я не знаю жодних "
-"заклять, які могли б мені допомогти."
+"Чорнотопу та <i>те, що оволоділо ним</i>? Я не знаю жодних заклять, які "
+"могли б мені допомогти."
 
 #. [event]
 #. Вчителю, почекайте, будь ласка, почекайте мене! Якщо в Графа й справді вселився злий дух, вам може знадобитися моя магія Світла!
@@ -16342,13 +16314,13 @@ msgstr ""
 #. Клянуся Світлом, зараз я не можу наразити Даеолу на цю небезпеку, особливо коли я не знаю, чи не справа рук це Голосу. Та й вона не має ніколи дізнатися про його існування.
 #: Chasing_the_Light/scenarios/08_Quiescence.cfg:226
 msgid ""
-"quietly^<i>Let Light be a witness, I can't expose Daeola to this danger now, "
-"especially when I don't know if it is the Voice's doing. Besides, she must "
-"never know of its existence.</i>"
+"quietly^<i>I can't expose Daeola to this danger now, especially when I don't "
+"know if it is the Voice's doing. Besides, she must never know of its "
+"existence.</i>"
 msgstr ""
-"quietly^<i>Клянуся Світлом, зараз я не можу наразити Даеолу на цю небезпеку, "
-"особливо коли я не знаю, чи не справа рук це Голосу. Та й вона не має ніколи "
-"дізнатися про його існування.</i>"
+"quietly^<i>Зараз я не можу наразити Даеолу на цю небезпеку, особливо коли я "
+"не знаю, чи не справа рук це Голосу. Та й вона не має ніколи дізнатися про "
+"його існування.</i>"
 
 #. [event]
 #: Chasing_the_Light/scenarios/08_Quiescence.cfg:226
@@ -16430,13 +16402,13 @@ msgstr ""
 msgid ""
 "This journey, the temple and even the studying of magic — someone or "
 "<i>something</i> led me to all of this, as if none of my actions ever "
-"mattered. Let Light be a witness, I truly desire the death of all the damned "
-"Wesfolk, but... Why am I not chasing my own path?"
+"mattered. I truly desire the death of all the damned Wesfolk, but... Why am "
+"I not chasing my own path?"
 msgstr ""
 "Ця подорож, святилище та й навіть вивчення магії — до всього цього мене "
-"привів хтось чи <i>щось</i>, наче жодне моя дія не мала значення. Клянуся "
-"Світлом, понад усе на світі я й справді прагну, щоб усіх проклятих "
-"західняків було знищено, проте... Чому я не йду своїм власним шляхом?"
+"привів хтось чи <i>щось</i>, наче жодне моя дія не мала значення. Понад усе "
+"на світі я й справді прагну, щоб усіх проклятих західняків було знищено, "
+"проте... Чому я не йду своїм власним шляхом?"
 
 #. [message]: speaker=Edvar
 #. Гараліне, ти й справді прийшов сюди зовсім один, як і очікувалося. Це було вкрай нерозумне рішення, тобі й самому це відомо...
@@ -16679,12 +16651,12 @@ msgstr ""
 #: Chasing_the_Light/scenarios/08_Quiescence.cfg:590
 msgid ""
 "Yes, I will forever remember your first guidance, which helped me escape "
-"from that swamp. Let Light be a witness, if it weren't for you, I would have "
-"died then, 34 years ago..."
+"from that swamp. If it weren't for you, I would have died then, 34 years "
+"ago..."
 msgstr ""
 "Так, я навіки пам'ятатиму ті твої перші направляння, що допомогли мені "
-"врятуватися з трясовини. Клянуся Світлом, якби не ти, певно, я б і загинув "
-"тоді, 34 роки тому..."
+"врятуватися з трясовини. Якби не ти, певно, я б і загинув тоді, 34 роки "
+"тому..."
 
 #. [event]
 #: Chasing_the_Light/scenarios/08_Quiescence.cfg:624
@@ -16759,11 +16731,11 @@ msgstr "Думки людей"
 #. Клянуся Світлом, ти брешеш мені: я не чув від тебе жодного слова про це 'прокляття', поки не почав йти супроти твоєї волі!
 #: Chasing_the_Light/scenarios/08_Quiescence.cfg:804
 msgid ""
-"Let Light be a witness, you are lying to me: I did not hear a single word "
-"from you about this 'curse' until I began to go against your will!"
+"You are lying to me: I did not hear a single word from you about this "
+"'curse' until I began to go against your will!"
 msgstr ""
-"Клянуся Світлом, ти брешеш мені: я не чув від тебе жодного слова про це "
-"'прокляття', поки не почав йти супроти твоєї волі!"
+"Ти брешеш мені: я не чув від тебе жодного слова про це 'прокляття', поки не "
+"почав йти супроти твоєї волі!"
 
 #. [then]
 #. Маєш рацію, Гараліне. Ті слова були лише словами, якими я намагався направити тебе на істинний шлях, корисний для <i>нас обох</i>.
@@ -16853,15 +16825,14 @@ msgstr "Королівські сили"
 #. Скажи мені, ім'ям Світла, навіщо ти розповідаєш все це? Немає жодної моєї вини в тому, що тобі <i>не пощастило</i>, як і жодному виправданню тому, що через твій вплив я не зміг врятувати батька, змарнував безліч років у святилищі і врешті-решт опинився тут!
 #: Chasing_the_Light/scenarios/08_Quiescence.cfg:1027
 msgid ""
-"Tell me, by the Light, why are you telling me all this? It's not my fault "
-"that you were <i>unlucky</i>, nor is there any excuse that because of your "
-"influence I was unable to save my father, wasted many years in the temple "
-"and ended up here!"
+"Why are you telling me all this? It's not my fault that you were "
+"<i>unlucky</i>, nor is there any excuse that because of your influence I was "
+"unable to save my father, wasted many years in the temple and ended up here!"
 msgstr ""
-"Скажи мені, ім'ям Світла, навіщо ти розповідаєш все це? Немає жодної моєї "
-"вини в тому, що тобі <i>не пощастило</i>, як і жодному виправданню тому, що "
-"через твій вплив я не зміг врятувати батька, змарнував безліч років у "
-"святилищі і врешті-решт опинився тут!"
+"Навіщо ти розповідаєш все це? Немає жодної моєї вини в тому, що тобі <i>не "
+"пощастило</i>, як і жодному виправданню тому, що через твій вплив я не зміг "
+"врятувати батька, змарнував безліч років у святилищі і врешті-решт опинився "
+"тут!"
 
 #. [event]
 #. Я аж ніяк не звинувачую тебе, Гараліне, але все ж кожної миті я думаю лише про одне — що було б, якби це тіло було моїм з самого початку, а ти був лише безтілесним духом? У якому положенні ми були б зараз?
