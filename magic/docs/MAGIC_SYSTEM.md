@@ -975,9 +975,16 @@ stone.
 Leaders can be sealed like anyone else. Only a unit with the engine's `unpetrifiable`
 status cannot be picked.
 
-`victory` frees the caster's own side and its allies, on the map and in the recall
-list. An enemy only loses the marks and stays stone, so a finale can leave its boss
-petrified.
+A boss answers the spell instead of simply being immune to it. Give the unit
+`variables.ctl_seal_reply` and write a `ctl_seal_reply` event with the unit as the
+primary one and the caster as the second. The first Seal then fires that event and
+does nothing else, the unit gets `unpetrifiable`, and the XP stays spent. The event
+draws its own ring with `CTL_SEAL_RING`. `ctl_seal_bind(unit, side)` turns any unit to
+stone until that side's next turn, which is how Caror sends the spell back.
+
+`victory` frees everyone who is not an enemy of side 1, on the map and in the recall
+list, no matter who cast the seal. An enemy only loses the marks and stays stone, so a
+finale can leave its boss petrified.
 
 Nothing plays on the caster. The ring is an item halo on the target's hex, removed
 before the unit turns to stone, and the sound is fired on its own.
