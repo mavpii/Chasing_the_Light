@@ -10,16 +10,13 @@
 -- moves to the best one before casting (see ai.lua's best_hex_for).
 --
 -- Cast method follows the kind automatically:
---   * target kinds (damage / aoe_targeted / heal_target / summon) -> [cast_targeted_spell],
+--   * target kinds (damage / heal_target / summon) -> [cast_targeted_spell],
 --     i.e. they fire "<id>_cast" on a hex — use these for TRSS spells.
 --   * self kinds (aoe_self / heal_self_aura / buff_self / buff_team / debuff_aura)
 --     -> [cast_spell], i.e. they fire "<id>" directly — use these for self/aura spells.
 --
 -- kinds & fields (see ai.lua for exact maths):
 --   damage         enemy in `range`; `power` = nominal damage (kill/wounded bonus)
---   aoe_targeted   like damage, but the target's hex is the center of a splash of
---                  radius `aoe_radius` (e.g. Void Rift) — scores by cluster size, not
---                  just the target's own HP; `ally_penalty` for allies caught in it
 --   heal_target    most-wounded ally (incl self) in `range`
 --   summon         empty adjacent hex toward the enemy; fires when foes within `threat`
 --   aoe_self       enemies within `radius`; `power`/foe, `ally_penalty`/friendly, needs `min`
@@ -30,7 +27,7 @@
 --   execute        enemy in `range` whose own wounds fuel the spell: damage is
 --                  `share` of the hitpoints it has already lost. `races` (a set of
 --                  race ids) limits what it may be cast on at all
--- Common: `base` (flat priority). `dtype` (damage/aoe_targeted only) adjusts `power` for
+-- Common: `base` (flat priority). `dtype` (damage only) adjusts `power` for
 -- the target's resistance — set it to the spell's real damage_type, omit if not applicable.
 -- Costs come from table.lua; unaffordable = skipped.
 

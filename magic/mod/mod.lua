@@ -17,7 +17,7 @@
 local _ = wesnoth.textdomain "wesnoth-ctl"
 
 local CasterState = wesnoth.require "~add-ons/Chasing_the_Light/magic/core/state.lua"
-local spell_data  = wesnoth.require "~add-ons/Chasing_the_Light/magic/spells/table.lua"
+local Options     = wesnoth.require "~add-ons/Chasing_the_Light/magic/mod/options.lua"
 
 local M = {}
 
@@ -30,83 +30,50 @@ local FULL_MSG     = _"No more casters"
 
 ---------------------------------------------------------------------------
 -- Modification options
--- Each [options] entry becomes a WML variable named after its id, inserted
--- straight into the scenario, so it is readable from prestart onwards. Every
--- read falls back to a default, so the system still works if a variable is
--- missing (an old save, or the mod driven by hand from a scenario).
 ---------------------------------------------------------------------------
-
-local function num_opt(id, default, lo, hi)
-    local v = tonumber(wml.variables[id])
-    if not v then return default end
-    return math.max(lo, math.min(hi, math.floor(v)))
-end
-
-local function bool_opt(id, default)
-    local v = wml.variables[id]
-    if v == nil or v == "" then return default end
-    return v == true or v == "yes"
-end
-
-local function str_opt(id, default)
-    local v = wml.variables[id]
-    if v == nil or v == "" then return default end
-    return tostring(v)
-end
-
--- "Casters per side" is a picker: 1..10 or "unlimited". A slider could not do it
--- — labelling its top stop the way the built-in "Number of Turns" slider does
--- needs maximum_value_label, which is a GUI2 widget key the custom-options panel
--- never passes on. math.huge stands in for "unlimited" so every caller can just
--- compare against that.
-local function limit_opt()
-    local v = str_opt("ctl_magic_mod_limit", "3")
-    if v == "unlimited" then return math.huge end
-    return math.max(1, math.floor(tonumber(v) or 3))
-end
 
 function M.settings()
     return {
-        slots        = num_opt("ctl_magic_mod_slots",  3, 1, 8),
-        casts        = num_opt("ctl_magic_mod_casts",  1, 1, 4),
-        who          = str_opt("ctl_magic_mod_who",    "any"),     -- "any" | "leaders"
-        -- Casters per side: a number, or the literal "unlimited" from the option's
-        -- last entry.
-        limit        = limit_opt(),
-        costs        = str_opt("ctl_magic_mod_costs",  "free"),    -- "free" | "normal"
-        awaken_xp    = num_opt("ctl_magic_mod_xp",     40, 0, 200),
-        allow_change = bool_opt("ctl_magic_mod_change", true),
-        ai           = bool_opt("ctl_magic_mod_ai",     true),
+        slots        = Options.get("ctl_magic_mod_slots"),
+        casts        = Options.get("ctl_magic_mod_casts"),
+        who          = Options.get("ctl_magic_mod_who"),
+        limit        = Options.get("ctl_magic_mod_limit"), -- math.huge = unlimited
+        costs        = Options.get("ctl_magic_mod_costs"),
+        awaken_xp    = Options.get("ctl_magic_mod_xp"),
+        allow_change = Options.get("ctl_magic_mod_change"),
+        ai           = Options.get("ctl_magic_mod_ai"),
         -- One picker replaces the old pair of checkboxes: "default" freezes the
         -- caster one point short of advancing, "amla" additionally lets it take
         -- the repeatable bonuses, "levels" makes it advance like any other unit.
-        advance      = str_opt("ctl_magic_mod_advance", "levels"),
-        live_setup   = bool_opt("ctl_magic_mod_live",   true),
+        advance      = Options.get("ctl_magic_mod_advance"),
     }
 end
 
-function M.levels_normally() return M.settings().advance == "levels" end
-function M.amla_allowed()    return M.settings().advance ~= "default" end
+function M.amla_allowed() return M.settings().advance ~= "default" end
+
+local function apply_settings(data, s)
+    data.max_casts       = s.casts
+    data.free_casting    = s.costs == "free"
+    data.reselect_free   = s.allow_change
+    data.levels_normally = s.advance == "levels"
+end
 
 -- Applies whatever the settings dialog wrote to every caster that already exists,
 -- so a change takes effect immediately instead of only for casters made later.
 function M.apply_live_settings()
     local s = M.settings()
-    local registry = tostring(wml.variables["caster_registry"] or "")
-    for id in registry:gmatch("[^,]+") do
-        if wml.variables[CasterState.key(id)] then
-            wml.fire("caster_max_casts",    { max_casts = s.casts,  wml.tag.filter{ id = id } })
-            wml.fire("caster_free_casting", { free_casting_allowed = (s.costs == "free") and "yes" or "no",
-                                              wml.tag.filter{ id = id } })
-            wml.fire("caster_reselect",     { reselect_allowed = s.allow_change and "yes" or "no",
-                                              wml.tag.filter{ id = id } })
-            wml.fire("caster_leveling",     { leveling_allowed = M.levels_normally() and "yes" or "no",
-                                              wml.tag.filter{ id = id } })
-            -- Slot count only applies to casters this modification built: a
-            -- campaign caster's slots are its spell groups, not a free-pick size.
-            if wml.variables[CasterState.key(id) .. ".free_slots"] then
-                wml.fire("caster_free_slots", { slots = s.slots, wml.tag.filter{ id = id } })
+    for _, id in ipairs(CasterState.registered_ids()) do
+        local data = CasterState.load(id)
+        if data then
+            apply_settings(data, s)
+            -- Slot count and advance button only apply to casters this modification
+            -- built: a campaign caster's slots are its spell groups, not a
+            -- free-pick size.
+            if data.free_slots then
+                data.free_slots = s.slots
+                data.advancement_disabled = data.levels_normally
             end
+            CasterState.save(data)
         end
     end
 end
@@ -186,20 +153,6 @@ local function ready_description(name, allow_change)
         name, name)
 end
 
--- Returns { spell_id, sub1, sub2, ... } so unlocking a multi-skill (Summon,
--- Bend, Astral Arms) also unlocks the subskills that are the actually castable ids.
-local function with_subskills(spell_id)
-    local out = { spell_id }
-    for _, s in pairs(spell_data.skill_set) do
-        if type(s) == "table" and s.id == spell_id and s.subskills then
-            for _, sub in pairs(s.subskills) do
-                if type(sub) == "table" and sub.id then out[#out + 1] = sub.id end
-            end
-        end
-    end
-    return out
-end
-
 ---------------------------------------------------------------------------
 -- Building a caster
 ---------------------------------------------------------------------------
@@ -216,25 +169,27 @@ function M.make_caster(u, s, opts)
         wml.tag.filter{ x = u.x, y = u.y },
         title_select = tostring(_"Choose Spells") .. " — " .. name,
         title_cast   = tostring(_"Cast Spells")   .. " — " .. name,
+        -- Equipping Summon/Astral Arms hands over all of its subskills at once:
+        -- there is no campaign here to earn them from, so without this every
+        -- multi-skill would sit in the cast window showing nothing but "Locked"
+        -- buttons.
+        unlock_subskills = true,
     }
 
     if opts.spells then
         -- Fixed loadout: one spell per group, already unlocked and equipped.
-        local unlocked = {}
-        for i, spell_id in ipairs(opts.spells) do
-            cfg["spell_group_" .. i] = spell_id
-            for _, id in ipairs(with_subskills(spell_id)) do unlocked[#unlocked + 1] = id end
-        end
-        cfg.unlocked_spells = table.concat(unlocked, ",")
-        cfg.equipped_spells = table.concat(opts.spells, ",")
+        for i, spell_id in ipairs(opts.spells) do cfg["spell_group_" .. i] = spell_id end
+        cfg.unlocked_spells = table.concat(opts.spells, ",")
+        cfg.equipped_spells = cfg.unlocked_spells
         cfg.description     = tostring(_"This unit casts spells on its own.")
     else
         -- Blank free-assign caster: one EMPTY group per slot. The picker offers
         -- `slots` slots (free_slots below states it outright, so the count holds
-        -- even before any group exists), and assign_free turns the confirmed
+        -- even before any group exists), and CasterOps.select turns the confirmed
         -- picks into one-spell groups — from there on this is an ordinary caster.
         for i = 1, s.slots do cfg["spell_group_" .. i] = "" end
         cfg.free_assign = true
+        cfg.free_slots  = s.slots
         cfg.description = pick_description(name, s.slots)
     end
 
@@ -249,25 +204,16 @@ function M.make_caster(u, s, opts)
     local data = CasterState.load(u.id)
     if not data then return nil end
 
-    data.free_slots      = (not opts.spells) and s.slots or nil
+    apply_settings(data, s)
     -- A blank caster opens straight into the picker until a selection is
     -- confirmed, so closing the picker with Escape leaves a caster you can still
-    -- equip instead of a cast window with nothing in it. magic_apply_selection
-    -- clears the flag on Confirm; "Choose Later" puts it back.
-    data.wait_to_select  = (not opts.spells) and "yes" or nil
-    data.max_casts       = s.casts
-    data.reselect_free   = s.allow_change and not opts.spells
-    data.free_casting    = (s.costs == "free")
-    data.levels_normally = M.levels_normally()
-    -- Equipping Summon/Bend/Astral Arms hands over all of its
-    -- subskills at once: there is no campaign here to earn them from, so
-    -- without this every multi-skill would sit in the cast window showing
-    -- nothing but "Locked" buttons.
-    data.unlock_subskills = true
+    -- equip instead of a cast window with nothing in it. magic_commit clears the
+    -- flag on Confirm; "Choose Later" puts it back.
+    data.wait_to_select = not opts.spells
     -- The cast dialog's own "advance" button (spend 90% of max XP for +6 HP and
     -- a bigger XP bar) is the alternative to levelling up. Show only one of the
     -- two: hide it whenever the unit advances the ordinary way.
-    data.advancement_disabled = M.levels_normally()
+    data.advancement_disabled = data.levels_normally
     CasterState.save(data)
 
     -- In "normal cost" games a fresh unit has no XP to spend, so awakening comes
@@ -295,16 +241,16 @@ function M.refresh_menu()
     if s.who == "leaders" then awaken_filter.canrecruit = true end
 
     -- Keep the item off units that already have magic. The caster registry is the
-    -- authority on that (core.lua maintains it), which also covers casters a
+    -- authority on that, which also covers casters a
     -- scenario assigned itself — in the campaign, "Awaken Magic" must not appear
     -- on Haralin or Daeola, who are casters already.
     --
     -- [not] holds filter conditions DIRECTLY. Wrapping them in a nested [filter]
     -- makes it an empty [not], i.e. "not everything" — which matched no unit at
     -- all and made the whole item vanish the moment the first caster registered.
-    local registered = wml.variables["caster_registry"]
-    if registered and registered ~= "" then
-        table.insert(awaken_filter, wml.tag["not"]{ id = registered })
+    local registered = CasterState.registered_ids()
+    if #registered > 0 then
+        table.insert(awaken_filter, wml.tag["not"]{ id = table.concat(registered, ",") })
     end
 
     wml.fire("clear_menu_item", { id = AWAKEN_ITEM })
@@ -366,33 +312,12 @@ function M.arm_ai_side(side_num, s)
     -- action that caster would sit on its spells all game.
     if caster_count(side_num) == 0 then return end
 
-    -- Autonomous casting: one candidate action for the side, the same one
-    -- {CASTER_AI} registers. eval_auto/exec_auto read the acting side from
-    -- wesnoth.current.side, so nothing needs to be passed through the string.
-    wml.fire("modify_ai", {
-        side   = side_num,
-        action = "add",
-        path   = "stage[main_loop].candidate_action",
-        wml.tag.candidate_action{
-            id        = "ctl_magic_mod_ai_" .. side_num,
-            engine    = "lua",
-            name      = "ctl_magic_mod_ai_" .. side_num,
-            max_score = wesnoth.require("~add-ons/Chasing_the_Light/magic/ai/ai.lua").EARLY_SCORE,
-            wml.tag.args{ score = 95000 },
-            evaluation = 'local _, a = ... return wesnoth.require("~add-ons/Chasing_the_Light/magic/ai/ai.lua").eval_auto(nil, a.score)',
-            execution  = 'wesnoth.require("~add-ons/Chasing_the_Light/magic/ai/ai.lua").exec_auto()',
-        },
-    })
+    wml.fire("caster_ai", { side = side_num, score = 95000 })
 end
 
 ---------------------------------------------------------------------------
 -- WML actions
 ---------------------------------------------------------------------------
-
--- [magic_mod_setup] — once per scenario, from prestart.
-wesnoth.wml_actions.magic_mod_setup = function(_cfg)
-    M.refresh_menu()
-end
 
 -- [magic_mod_arm_ai] — fired on `start`, not prestart: a scenario places its own
 -- units in ITS prestart handler, and event handlers run in registration order, so

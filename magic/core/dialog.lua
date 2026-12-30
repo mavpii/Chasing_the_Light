@@ -8,55 +8,10 @@
 local _ = wesnoth.textdomain "wesnoth-ctl"
 local T = wml.tag
 
-local CasterState = wesnoth.require "state.lua"
+local Catalogue = wesnoth.require "~add-ons/Chasing_the_Light/magic/spells/catalogue.lua"
+local Options   = wesnoth.require "~add-ons/Chasing_the_Light/magic/mod/options.lua"
 
-local spell_data -- set by init(), avoids circular require at load time
 local M = {}
-
--- The modification's options, as the gear in the cast window edits them. Read
--- straight from the WML variables the [options] block writes, rather than from
--- mod.lua: the two files load through different require paths ("dialog.lua" from
--- core.lua, the full path from mod.lua), which gives them SEPARATE module tables
--- and made an injected hook invisible here.
-local MOD_LIVE_OPTIONS = {
-    { id = "ctl_magic_mod_slots",   kind = "number", min = 1, max = 8,
-      label = _"Spell slots per caster", default = 3 },
-    { id = "ctl_magic_mod_casts",   kind = "number", min = 1, max = 4,
-      label = _"Spells cast per turn", default = 1 },
-    -- The top stop means "no limit"; the slider's own [value_labels] spell that out.
-    { id = "ctl_magic_mod_limit",   kind = "limit",  min = 1, max = 11,
-      label = _"Casters per side", default = "3" },
-    { id = "ctl_magic_mod_costs",   kind = "choice", values = { "free", "normal" },
-      labels = { _"Free casting", _"Normal costs" },
-      label = _"Casting cost", default = "free" },
-    { id = "ctl_magic_mod_advance", kind = "choice", values = { "default", "amla", "levels" },
-      labels = { _"Spells only", _"Spells + AMLAs", _"Spells + Level ups" },
-      label = _"Experience is used for", default = "levels" },
-    { id = "ctl_magic_mod_scaling", kind = "bool",
-      label = _"Spell attacks grow with level", default = true },
-    { id = "ctl_magic_mod_change",  kind = "bool",
-      label = _"Spells can be changed later", default = true },
-    { id = "ctl_magic_mod_ai",      kind = "bool",
-      label = _"Computer players get casters", default = true },
-}
-
-local function mod_option(opt)
-    local v = wml.variables[opt.id]
-    if v == nil or v == "" then return opt.default end
-    if opt.kind == "bool"   then return v == true or v == "yes" end
-    if opt.kind == "number" then return tonumber(v) or opt.default end
-    return tostring(v)
-end
-
-
--- The gear shows when the modification is running (its options exist) and the
--- game was set up to allow changes. Whose turn it is needs no check here: the
--- cast window itself only opens for a local human side on its own turn.
-local function mod_settings_allowed()
-    if wml.variables["ctl_magic_mod_slots"] == nil then return false end
-    local live = wml.variables["ctl_magic_mod_live"]
-    return live == nil or live == "" or live == true or live == "yes"
-end
 
 -- Formats a spell's costs into a short colored string, or nil when free.
 -- Colors match the rest of the UI: XP cyan, HP red, gold yellow.
@@ -199,29 +154,14 @@ local function describe(spell)
     return text
 end
 
+local NO_RESOURCE = { xp = _"No XP", hp = _"No HP", gold = _"No Gold", atk = _"No Attack" }
+
 -- Neutral label for a locked subskill, so its real name/cost isn't spoiled.
 -- Padded with spaces (like the real subskill labels in table.lua) so the button
 -- auto-sizes wide enough at build time — otherwise the word "Locked" gets clipped
 -- to "Locke" on buttons whose original (shorter) label set a narrow width.
 local function locked_subskill_label()
     return "   <span color='grey'>" .. _"Locked" .. "</span>   "
-end
-
----------------------------------------------------------------------------
--- Private: skill preprocessing
--- Converts raw group data into display-ready tables, marking locked spells.
----------------------------------------------------------------------------
-
--- Build a fast lookup map: spell_id → spell_def
-local function build_spell_index()
-    local idx = {}
-    -- Use pairs (not ipairs): the catalogue is keyed by number but may have
-    -- gaps or be edited out of order; ipairs would silently drop every spell
-    -- after the first missing index.
-    for _, s in pairs(spell_data.skill_set) do
-        if type(s) == "table" and s.id then idx[s.id] = s end
-    end
-    return idx
 end
 
 ---------------------------------------------------------------------------
@@ -236,19 +176,6 @@ local function compact_name(spell)
     local s = tostring(spell_label(spell) or "")
     local inner = s:match("size='large'>(.-)</span>")
     return inner or s
-end
-
--- Returns every selectable spell from the catalogue, ordered by catalogue key.
--- Uses pairs (not ipairs) so gaps in the numeric keys do not truncate the list.
-local function all_spells_sorted()
-    local keys = {}
-    for k, v in pairs(spell_data.skill_set) do
-        if type(v) == "table" and v.id then keys[#keys + 1] = k end
-    end
-    table.sort(keys)
-    local list = {}
-    for _, k in ipairs(keys) do list[#list + 1] = spell_data.skill_set[k] end
-    return list
 end
 
 -- Descriptions carry <ref dst='...'> links into the help browser, which only a
@@ -465,13 +392,9 @@ end
 -- the grid is filtered to those spells only (used by free-pick / unlocked mode).
 local function open_picker(used, allowed_set)
     used = used or {}
-    local spells = all_spells_sorted()
-    if allowed_set then
-        local filtered = {}
-        for _, s in ipairs(spells) do
-            if allowed_set[s.id] then filtered[#filtered + 1] = s end
-        end
-        spells = filtered
+    local spells = {}
+    for _, s in ipairs(Catalogue.all()) do
+        if not allowed_set or allowed_set[s.id] then spells[#spells + 1] = s end
     end
 
     -- Loops on view-toggle: the toggle button closes this dialog and the loop
@@ -540,31 +463,22 @@ local function sole_unlocked(group)
 end
 
 local function prepare_groups(caster_data, selecting)
-    -- Returns an ordered array of display groups (no sparse keys).
-    -- Order follows the numeric order of caster_data.groups keys.
-    local spell_index = build_spell_index()
     local result = {}
 
-    -- Collect group keys and sort them to guarantee stable order.
-    local keys = {}
-    for i in pairs(caster_data.groups) do table.insert(keys, i) end
-    table.sort(keys)
-
-    for _, i in ipairs(keys) do
-        local group = caster_data.groups[i]
+    for _, group in ipairs(caster_data.groups) do
         local display_group = {}
         local all_locked = true
         local has_equipped = false
 
         for _, spell_id in ipairs(group) do
-            local spell_def = spell_index[spell_id]
+            local spell_def = Catalogue.find(spell_id)
             if spell_def then
                 if caster_data.unlocked_set[spell_id] then
                     table.insert(display_group, spell_def)
                     all_locked = false
                     if caster_data.equipped_set[spell_id] then has_equipped = true end
                 else
-                    table.insert(display_group, spell_data.locked)
+                    table.insert(display_group, Catalogue.locked)
                 end
             end
         end
@@ -588,19 +502,14 @@ end
 -- present it falls back to a sensible number so free-assign always shows usable
 -- slots and can rebuild the caster from scratch.
 local function prepare_free_slots(caster_data)
-    local keys = {}
-    for i in pairs(caster_data.groups) do table.insert(keys, i) end
-    table.sort(keys)
-
-    local count = tonumber(caster_data.free_slots) or #keys
+    local count = caster_data.free_slots or #caster_data.groups
     if count == 0 then
-        count = math.max(caster_data.max_casts or 1, #caster_data.equipped, 3)
+        count = math.max(caster_data.max_casts, #caster_data.equipped, 3)
     end
 
     local slots = {}
     for n = 1, count do
-        local i      = keys[n]
-        local group  = i and caster_data.groups[i] or nil
+        local group  = caster_data.groups[n]
         local chosen = nil
         if group then
             for _, spell_id in ipairs(group) do
@@ -668,11 +577,9 @@ local function build_skill_rows(groups, selecting, equipped_list, unlocked_set)
             end
 
             if equipped_spell then
-                local has_cost = equipped_spell.xp_cost or equipped_spell.gold_cost
-                    or equipped_spell.hp_cost or equipped_spell.atk_cost
                 -- Castable if it has a cost OR is explicitly flagged castable,
                 -- so a zero-cost spell can still be cast via a clickable button.
-                if has_cost or equipped_spell.castable then
+                if Catalogue.has_cost(equipped_spell) or equipped_spell.castable then
                     local cost = format_cost(equipped_spell)
                     button = T.button{ id="button"..i, use_markup=true, label=spell_label(equipped_spell),
                         tooltip = cost and (_"Cost: " .. cost) or nil }
@@ -737,11 +644,11 @@ end
 -- Free-assign selection mode: one clickable slot per group. Each slot is a
 -- toggle_panel holding the current spell's image and name (so clicking either
 -- the image or the text opens the picker), with the description shown alongside.
-local function build_free_select_rows(slots, spell_index)
+local function build_free_select_rows(slots)
     local skill_grid = T.grid{}
 
     for i, spell_id in ipairs(slots) do
-        local def  = spell_id and spell_index[spell_id] or nil
+        local def  = spell_id and Catalogue.find(spell_id) or nil
         local img  = spell_image(def)
         local name = def and spell_label(def) or _"<span color='grey'><i>— click to choose —</i></span>"
         local desc = describe(def)
@@ -784,7 +691,7 @@ local function open_mod_settings()
     local rows = { T.row{ T.column{ border="all", border_size=8,
         T.label{ definition="title", label=_"Magic System Settings" }}} }
 
-    for i, opt in ipairs(MOD_LIVE_OPTIONS) do
+    for i, opt in ipairs(Options.live) do
         if opt.kind == "choice" then
             table.insert(rows, T.row{ T.column{ border="left,top", border_size=10,
                 horizontal_alignment="left", T.label{ label=opt.label }}})
@@ -830,15 +737,12 @@ local function open_mod_settings()
     local dialog = { T.tooltip{ id="tooltip_large" }, T.helptip{ id="tooltip_large" }, grid }
 
     local rv = gui.show_dialog(dialog, function(dlg)
-        for i, opt in ipairs(MOD_LIVE_OPTIONS) do
-            local value = mod_option(opt)
+        for i, opt in ipairs(Options.live) do
+            local value = Options.get(opt.id)
             if opt.kind == "bool" then
-                dlg["opt"..i].selected = value and true or false
-            elseif opt.kind == "limit" then
-                dlg["opt"..i].value = (value == "unlimited") and opt.max
-                    or math.min(opt.max - 1, math.max(opt.min, tonumber(value) or 3))
-            elseif opt.kind == "number" then
-                dlg["opt"..i].value = value
+                dlg["opt"..i].selected = value
+            elseif opt.kind ~= "choice" then
+                dlg["opt"..i].value = math.min(opt.max, value)
             else
                 for k, v in ipairs(opt.values) do
                     local button = dlg["opt"..i.."_"..k]
@@ -855,7 +759,7 @@ local function open_mod_settings()
             end
         end
     end, function(dlg)
-        for i, opt in ipairs(MOD_LIVE_OPTIONS) do
+        for i, opt in ipairs(Options.live) do
             if opt.kind == "bool" then
                 chosen[opt.id] = dlg["opt"..i].selected and "yes" or "no"
             elseif opt.kind == "number" then
@@ -899,17 +803,16 @@ local function build_footer(caster, caster_data, selecting)
         .. "• get <span color='red'><i>+6 max HP</i></span>.\n"
         .. "• increase <span color='#00bbe6'><i>max XP by 20%</i></span>."
 
-    local show_advance = caster_data and not caster_data.advancement_disabled
+    local show_advance = not caster_data.advancement_disabled
 
     local rows = {}
 
     -- Upgrade row: [↑] 59/43 XP   3/3 spells   [Change Spells]
-    local max_casts     = caster_data and (caster_data.max_casts or 1) or 1
-    local casts_done    = caster_data and (caster_data.casts_this_turn or 0) or 0
-    local show_counter  = caster_data and max_casts > 1
-    local show_reselect = caster_data and caster_data.reselect_free == true
-
-    local show_settings = mod_settings_allowed()
+    local max_casts     = caster_data.max_casts
+    local casts_done    = caster_data.casts_this_turn
+    local show_counter  = max_casts > 1
+    local show_reselect = caster_data.reselect_free
+    local show_settings = Options.editable()
 
     if show_advance or show_reselect or show_counter or show_settings then
         local upgrade_row = { "row", {} }
@@ -984,7 +887,7 @@ local function build_layout(caster, caster_data, groups, selecting, free_slots)
 
     local skill_grid
     if free_slots then
-        skill_grid = build_free_select_rows(free_slots, build_spell_index())
+        skill_grid = build_free_select_rows(free_slots)
     else
         skill_grid = build_skill_rows(groups, selecting, caster_data.equipped, caster_data.unlocked_set)
     end
@@ -1002,23 +905,43 @@ local function build_layout(caster, caster_data, groups, selecting, free_slots)
     return dialog
 end
 
+---------------------------------------------------------------------------
+-- What the player clicked in the dialog that is open now
+---------------------------------------------------------------------------
+
+local spell_to_cast       = nil
 local selection_committed = false
+
+-- Commits the chosen spells on all clients via the "magic_commit" synced command
+-- (data passed as parameters). Must run inside a button handler or
+-- evaluate_single. No list = "Choose Later".
+local function commit_selection(caster_id, spell_ids)
+    selection_committed = true
+    wesnoth.sync.invoke_command("magic_commit", {
+        id = caster_id, equipped = table.concat(spell_ids or {}, ","), wait = spell_ids == nil,
+    })
+end
+
+local function wire_selection_buttons(dlg, caster_id, chosen_spells)
+    dlg.confirm_button.on_button_click = function()
+        commit_selection(caster_id, chosen_spells())
+        gui.widget.close(dlg)
+    end
+    dlg.wait_button.on_button_click = function()
+        commit_selection(caster_id)
+        gui.widget.close(dlg)
+    end
+end
 
 ---------------------------------------------------------------------------
 -- Public: make_preshow
 -- Returns a function(dialog) that populates and wires the dialog.
 ---------------------------------------------------------------------------
 local function make_preshow(caster, caster_data, groups, selecting, free_slots)
-    -- Selection Confirm / Choose Later button handlers commit the chosen spells on
-    -- all clients via the "magic_commit" synced command (data passed as parameters),
-    -- the same in-handler invoke_command pattern cast mode uses for spell costs.
-
     -- Free-assign selection mode: each slot opens the spell picker; the final
     -- choice per slot is committed on confirm. This path is self-contained and
     -- returns early, never touching the group/cast wiring below.
     if free_slots then
-        local spell_index = build_spell_index()
-
         -- Free-pick mode: restrict the picker grid to the caster's unlocked
         -- spells. Plain free-assign (nil) shows the whole catalogue. If both
         -- flags are set, free-assign wins (full catalogue) — it is the superset.
@@ -1038,7 +961,7 @@ local function make_preshow(caster, caster_data, groups, selecting, free_slots)
 
         return function(dlg)
             local function refresh_slot(i)
-                local def = slot_choice[i] and spell_index[slot_choice[i]] or nil
+                local def = slot_choice[i] and Catalogue.find(slot_choice[i]) or nil
                 dlg["slot_image" .. i].label = spell_image(def)
                 dlg["slot_name"  .. i].label = def and spell_label(def)
                     or _"<span color='grey'><i>— click to choose —</i></span>"
@@ -1083,30 +1006,7 @@ local function make_preshow(caster, caster_data, groups, selecting, free_slots)
             end
             update_confirm_enabled()
 
-            local cb = dlg["confirm_button"]
-            if cb then
-                cb.on_button_click = function()
-                    -- Filter out empty (false) slots so table.concat never sees a boolean.
-                    local list = {}
-                    for i = 1, #free_slots do
-                        if slot_choice[i] then list[#list + 1] = slot_choice[i] end
-                    end
-                    selection_committed = true
-                    wesnoth.sync.invoke_command("magic_commit",
-                        { id = caster.id, equipped = table.concat(list, ","), wait = "" })
-                    gui.widget.close(dlg)
-                end
-            end
-
-            local wb = dlg["wait_button"]
-            if wb then
-                wb.on_button_click = function()
-                    selection_committed = true
-                    wesnoth.sync.invoke_command("magic_commit",
-                        { id = caster.id, equipped = "", wait = "yes" })
-                    gui.widget.close(dlg)
-                end
-            end
+            wire_selection_buttons(dlg, caster.id, function() return slot_choice end)
         end
     end
 
@@ -1141,16 +1041,14 @@ local function make_preshow(caster, caster_data, groups, selecting, free_slots)
             btn.on_button_click = function()
                 -- Set current_caster on ALL clients before the cancel event fires.
                 wesnoth.sync.invoke_command("magic_set_caster", { id = caster.id })
-                wml.variables[CasterState.key(caster.id) .. ".spell_to_cast"] = spell.id .. "_cancel"
+                spell_to_cast = spell.id .. "_cancel"
                 gui.widget.close(dlg)
             end
             return
         end
 
         -- Blocking conditions (ordered by priority).
-        local max_casts    = caster_data.max_casts or 1
-        local casts_done   = caster_data.casts_this_turn or 0
-        local free_casting = caster_data.free_casting == true
+        local max_casts = caster_data.max_casts
         local blocked_label
         if not caster_data.unlocked_set[spell.id] then
             -- Locked subskill: hide its real name/cost so an un-earned upgrade
@@ -1159,7 +1057,7 @@ local function make_preshow(caster, caster_data, groups, selecting, free_slots)
             -- Uses the same padded label as build time, so the width already fits.
             if small then btn.label = locked_subskill_label() end
             btn.enabled = false; return
-        elseif casts_done >= max_casts then
+        elseif caster_data.casts_this_turn >= max_casts then
             -- The cap comes from caster_data, so a caster with the multi-cast upgrade
             -- shows its real limit ("2 spells/turn") instead of a hardcoded one.
             -- Padded on both sides, same as small_label above: an unpadded label
@@ -1167,31 +1065,15 @@ local function make_preshow(caster, caster_data, groups, selecting, free_slots)
             blocked_label = "   <span>" .. ((max_casts == 1)
                 and tostring(_"1 spell/turn")
                 or  (max_casts .. " " .. _"spells/turn")) .. "</span>   "
-        elseif caster_data.in_guise then
-            blocked_label = small and small_label(_"In Guise")
-                                  or  _"<span>  Blocked by\n  Guise</span>"
-        elseif wesnoth.units.find_on_map{
-            id=caster.id,
-            wml.tag.filter_location{ radius=3, wml.tag.filter{ id="Haralin_mirror3" }}
-        }[1] then
-            blocked_label = small and small_label(_"Counterspelled")
-                                  or  _"<span>  Blocked by\n Counterspell</span>"
         elseif wml.variables["counterspell_active"] then
             blocked_label = small and small_label(_"Counterspelled")
                                   or  _"<span>  Blocked by\n Counterspell</span>"
         -- A free-casting caster pays nothing, so none of the affordability checks
         -- below may block it (the spell's printed cost is still shown — it just
         -- isn't charged).
-        elseif free_casting then
-            -- no cost gate
-        elseif spell.xp_cost and spell.xp_cost > caster.experience then
-            blocked_label = small_label(_"No XP")
-        elseif spell.hp_cost and spell.hp_cost >= caster.hitpoints then
-            blocked_label = small_label(_"No HP")
-        elseif spell.gold_cost and spell.gold_cost > wesnoth.sides[caster.side].gold then
-            blocked_label = small_label(_"No Gold")
-        elseif spell.atk_cost and spell.atk_cost > caster.attacks_left then
-            blocked_label = small_label(_"No Attack")
+        elseif not caster_data.free_casting then
+            local lacking = Catalogue.lacking(caster, spell)
+            blocked_label = lacking and small_label(NO_RESOURCE[lacking])
         end
 
         if blocked_label then
@@ -1202,21 +1084,13 @@ local function make_preshow(caster, caster_data, groups, selecting, free_slots)
 
         -- Ready to cast.
         btn.on_button_click = function()
-            wesnoth.sync.invoke_command("spellcasting_cost", {
-                id              = caster.id,
-                -- Free casting still goes through spellcasting_cost, with every
-                -- cost dropped: the per-turn counter must be incremented (and
-                -- synced) exactly the same way.
-                xp_cost         = (not free_casting) and spell.xp_cost   or nil,
-                hp_cost         = (not free_casting) and spell.hp_cost   or nil,
-                gold_cost       = (not free_casting) and spell.gold_cost or nil,
-                atk_cost        = (not free_casting) and spell.atk_cost  or nil,
-                casts_increment = true, -- increment synced counter (multi-cast tracking)
-            })
+            -- Pays the spell and counts the cast, unless the caster casts for free
+            -- (then it is only counted).
+            wesnoth.sync.invoke_command("spellcasting_cost", { id = caster.id, spell_id = spell.id })
             -- Set current_caster on ALL clients from inside the button click.
             -- invoke_command is only valid inside show_dialog button handlers in MP.
             wesnoth.sync.invoke_command("magic_set_caster", { id = caster.id })
-            wml.variables[CasterState.key(caster.id) .. ".spell_to_cast"] = spell.id
+            spell_to_cast = spell.id
             gui.widget.close(dlg)
         end
     end
@@ -1306,38 +1180,17 @@ local function make_preshow(caster, caster_data, groups, selecting, free_slots)
             end
         end
 
-        -- Selection mode: Confirm/Choose Later commit on ALL clients via the
-        -- magic_commit synced command (data passed as parameters). invoke_command
-        -- from inside the button handler is the proven cast-mode pattern and works
-        -- because the dialog is always opened from an unsynced context.
         if selecting then
-            local cb = dlg["confirm_button"]
-            if cb then
-                cb.on_button_click = function()
-                    -- Read each group's current menu selection directly, so the
-                    -- same spell may appear in multiple groups without collisions.
-                    local new_eq = {}
-                    for gi in ipairs(groups) do
-                        local sel = selected_in(gi)
-                        if sel and sel.id and sel.id ~= "skill_locked" then
-                            table.insert(new_eq, sel.id)
-                        end
-                    end
-                    selection_committed = true
-                    wesnoth.sync.invoke_command("magic_commit",
-                        { id = caster.id, equipped = table.concat(new_eq, ","), wait = "" })
-                    gui.widget.close(dlg)
+            wire_selection_buttons(dlg, caster.id, function()
+                -- Read each group's current menu selection directly, so the
+                -- same spell may appear in multiple groups without collisions.
+                local chosen = {}
+                for gi in ipairs(groups) do
+                    local sel = selected_in(gi)
+                    if sel and sel.id ~= "skill_locked" then chosen[#chosen + 1] = sel.id end
                 end
-            end
-            local wb = dlg["wait_button"]
-            if wb then
-                wb.on_button_click = function()
-                    selection_committed = true
-                    wesnoth.sync.invoke_command("magic_commit",
-                        { id = caster.id, equipped = "", wait = "yes" })
-                    gui.widget.close(dlg)
-                end
-            end
+                return chosen
+            end)
         end
 
         -- Advance button (cast mode only).
@@ -1350,7 +1203,7 @@ local function make_preshow(caster, caster_data, groups, selecting, free_slots)
                     wesnoth.sync.invoke_command("spellcasting_cost",
                         { id=caster.id, xp_cost=advance_xp_needed })
                     wesnoth.sync.invoke_command("magic_set_caster", { id = caster.id })
-                    wml.variables[CasterState.key(caster.id) .. ".spell_to_cast"] = "advance_caster"
+                    spell_to_cast = "advance_caster"
                 end
             end
         end
@@ -1378,7 +1231,7 @@ local function open_dialog(caster, caster_data, selecting)
     -- is the displayed one, falling back to the id for a caster without one.
     desc_ctx = {
         level    = caster.level or 1,
-        unlocked = caster_data.unlocked_set or {},
+        unlocked = caster_data.unlocked_set,
         name     = tostring(caster.name ~= nil and caster.name ~= "" and caster.name or caster.id),
     }
 
@@ -1400,7 +1253,6 @@ local function open_dialog(caster, caster_data, selecting)
 
     -- Deselect caster so the dialog doesn't appear over a selected unit.
     wesnoth.interface.game_display.selected_unit = nil
-    --wesnoth.interface.delay(300)
     wesnoth.units.select()
     wesnoth.interface.deselect_hex()
     wml.fire("redraw")
@@ -1412,22 +1264,19 @@ local function open_dialog(caster, caster_data, selecting)
         selection_committed = false
         wesnoth.sync.evaluate_single(function()
             gui.show_dialog(dialog, preshow)
-            if not selection_committed and #(caster_data.equipped or {}) == 0 then
-                wesnoth.sync.invoke_command("magic_commit",
-                    { id = caster_id, equipped = "", wait = "yes" })
-            end
+            if not selection_committed and #caster_data.equipped == 0 then commit_selection(caster_id) end
         end)
         return false -- no reselect from selection mode
 
     else
-        -- Cast mode: result is the spell the user clicked (stored via spell_to_cast).
-        local requested_reselect = false
+        local reselect = false
+        spell_to_cast = nil
         wesnoth.sync.evaluate_single(function()
             local rv = gui.show_dialog(dialog, preshow)
 
             -- rv == 4 means the "Change Spells" button was clicked (return_value=4).
             if rv == 4 then
-                wml.variables[CasterState.key(caster_id) .. ".requested_reselect"] = true
+                reselect = true
                 return
             end
 
@@ -1436,7 +1285,6 @@ local function open_dialog(caster, caster_data, selecting)
                 return
             end
 
-            local spell_to_cast = wml.variables[CasterState.key(caster_id) .. ".spell_to_cast"]
             if spell_to_cast then
                 wml.variables["is_badly_timed"] = true
                 -- Set current_caster INSIDE do_command so it's synced atomically with fire_event.
@@ -1452,7 +1300,7 @@ local function open_dialog(caster, caster_data, selecting)
                 -- in-order replay command that fires the spell event, not a separate packet.
                 -- The _pre/_post hooks travel inside the SAME do_command as the spell
                 -- event itself, so all three arrive in this order on every client
-                -- (see magic_fire_spell_event in core.lua for the Lua-side casts).
+                -- (see fire_spell in targeting.lua for the Lua-side casts).
                 wml.fire.do_command({
                     wml.tag.custom_command{
                         name = "magic_set_caster",
@@ -1462,26 +1310,11 @@ local function open_dialog(caster, caster_data, selecting)
                     wml.tag.fire_event{ raise = spell_to_cast },
                     wml.tag.fire_event{ raise = spell_to_cast .. "_post" },
                 })
-                wml.variables[CasterState.key(caster_id) .. ".spell_to_cast"] = nil
                 wml.variables["is_badly_timed"] = nil
             end
         end)
+        return reselect
     end
-
-    -- Check if the user clicked "Change Spells" (free-reselect upgrade).
-    local reselect = wml.variables[CasterState.key(caster_id) .. ".requested_reselect"] == true
-    if reselect then
-        wml.variables[CasterState.key(caster_id) .. ".requested_reselect"] = nil
-    end
-    return reselect
-end
-
----------------------------------------------------------------------------
--- Module init: inject spell_data dependency to avoid circular require.
----------------------------------------------------------------------------
-
-function M.init(sd)
-    spell_data = sd
 end
 
 M.open_dialog = open_dialog

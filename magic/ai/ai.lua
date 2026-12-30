@@ -15,17 +15,11 @@
 
 local CasterState = wesnoth.require "~add-ons/Chasing_the_Light/magic/core/state.lua"
 local CasterOps   = wesnoth.require "~add-ons/Chasing_the_Light/magic/core/ops.lua"
-local spell_data  = wesnoth.require "~add-ons/Chasing_the_Light/magic/spells/table.lua"
+local Catalogue   = wesnoth.require "~add-ons/Chasing_the_Light/magic/spells/catalogue.lua"
+local PROFILES    = wesnoth.require "~add-ons/Chasing_the_Light/magic/ai/ai_profiles.lua"
 local AH          = wesnoth.require "ai/lua/ai_helper.lua"
 
 local M = {}
-
--- Editable spell catalogue (see ai_profiles.lua). Overridable at runtime via
--- M.set_profile / M.forget_profile.
-M.profiles = wesnoth.require "~add-ons/Chasing_the_Light/magic/ai/ai_profiles.lua"
-
-function M.set_profile(id, profile) M.profiles[id] = profile end
-function M.forget_profile(id)       M.profiles[id] = nil end
 
 -- Spell-choice variety: a spell cast `age` turns ago has its utility scaled down
 -- to REPEAT_MIN_FACTOR, ramping linearly back to 1 over REPEAT_WINDOW turns. Keeps
@@ -36,46 +30,10 @@ local REPEAT_MIN_FACTOR = 0.5
 
 M.EARLY_SCORE = 199000
 
----------------------------------------------------------------------------
--- Cost index (id -> costs), including subskills, for affordability checks.
----------------------------------------------------------------------------
-local cost = {}
-do
-    local function put(s)
-        if type(s) == "table" and s.id then
-            cost[s.id] = { xp = s.xp_cost, hp = s.hp_cost, gold = s.gold_cost, atk = s.atk_cost }
-            if s.subskills then for _, sub in pairs(s.subskills) do put(sub) end end
-        end
-    end
-    for _, s in pairs(spell_data.skill_set) do put(s) end
-end
-
--- Parent spell id -> list of its subskill ids (summon/bend/astral arms). A caster
--- equips the PARENT, so the AI expands it to the individually-castable subskills.
-local subcasts = {}
-for _, s in pairs(spell_data.skill_set) do
-    if type(s) == "table" and s.id and s.subskills then
-        local list = {}
-        for _, sub in pairs(s.subskills) do
-            if type(sub) == "table" and sub.id then list[#list + 1] = sub.id end
-        end
-        subcasts[s.id] = list
-    end
-end
-local function castable_ids(spell_id)
-    return subcasts[spell_id] or { spell_id }
-end
-
 -- `data` is the caster's state table; a free-casting caster can afford anything.
 local function can_afford(u, id, data)
-    if data and data.free_casting then return true end
-    local c = cost[id]
-    if not c then return true end
-    if c.xp   and u.experience   <  c.xp   then return false end
-    if c.hp   and u.hitpoints     <= c.hp   then return false end
-    if c.gold and wesnoth.sides[u.side].gold < c.gold then return false end
-    if c.atk  and u.attacks_left  <  c.atk  then return false end
-    return true
+    local spell = Catalogue.find(id)
+    return data.free_casting or not spell or not Catalogue.lacking(u, spell)
 end
 
 ---------------------------------------------------------------------------
@@ -115,29 +73,6 @@ local function allies_within(u, range, include_self)
     for _, a in ipairs(all_units()) do
         if same_team(u, a) and (include_self or a.id ~= u.id)
            and wesnoth.map.distance_between(u.x, u.y, a.x, a.y) <= range then
-            out[#out + 1] = a
-        end
-    end
-    return out
-end
-
--- Like enemies_within/allies_within, but anchored on an arbitrary hex instead of
--- u's own position -- for scoring a candidate target's splash radius.
-local function enemies_near_hex(u, x, y, radius)
-    local out = {}
-    for _, e in ipairs(all_units()) do
-        if e.id ~= u.id and not same_team(u, e)
-           and wesnoth.map.distance_between(x, y, e.x, e.y) <= radius then
-            out[#out + 1] = e
-        end
-    end
-    return out
-end
-
-local function allies_near_hex(u, x, y, radius)
-    local out = {}
-    for _, a in ipairs(all_units()) do
-        if same_team(u, a) and wesnoth.map.distance_between(x, y, a.x, a.y) <= radius then
             out[#out + 1] = a
         end
     end
@@ -187,23 +122,6 @@ KINDS.damage = function(u, p)
         if not best or v > bu then best, bu = e, v end
     end
     if best then return { util = (p.base or 20) + bu, target = best } end
-end
-
--- Like `damage`, but the target's own hex is the center of a splash effect of
--- radius `aoe_radius` (e.g. Void Rift's harm_unit radius=2) -- so the target is
--- chosen by how many enemies the splash would catch, not just its own HP.
-KINDS.aoe_targeted = function(u, p)
-    local best, bv
-    for _, e in ipairs(enemies_within(u, p.range or 1)) do
-        local foes   = #enemies_near_hex(u, e.x, e.y, p.aoe_radius or 1)
-        local allies = #allies_near_hex(u, e.x, e.y, p.aoe_radius or 1)
-        local dmg = adjusted_power(p.power or 10, e, p.dtype)
-        local v = (p.power or 10) * foes - (p.ally_penalty or 0) * allies
-        if dmg >= e.hitpoints then v = v + 50 end
-        v = v + (e.max_hitpoints - e.hitpoints) * 0.2
-        if not best or v > bv then best, bv = e, v end
-    end
-    if best then return { util = (p.base or 20) + bv, target = best } end
 end
 
 -- Damage that scales with the wounds the target already carries (Purge). It does
@@ -345,15 +263,13 @@ local function best_hex_for(u, prof)
 end
 
 ---------------------------------------------------------------------------
--- Candidate casters: registered casters on cfg.side that can still cast.
+-- Candidate casters: registered casters of the acting side that can still cast.
 ---------------------------------------------------------------------------
-local function casters_for(cfg)
-    local filter = { side = cfg.side }
-    if cfg.caster_id and cfg.caster_id ~= "" then filter.id = cfg.caster_id end
+local function ready_casters()
     local out = {}
-    for _, u in ipairs(wesnoth.units.find_on_map(filter)) do
+    for _, u in ipairs(wesnoth.units.find_on_map{ side = wesnoth.current.side }) do
         local data = CasterState.load(u.id)
-        if data and not data.spellcasting_disabled and not data.in_guise and not u.status.petrified
+        if data and not data.spellcasting_disabled and not u.status.petrified
            and not u.status.hollow and CasterOps.can_cast(data) then
             out[#out + 1] = { unit = u, data = data }
         end
@@ -366,9 +282,9 @@ end
 local function do_cast(cfg, pick)
     local cmd = {
         id       = pick.caster.id,
-        spell_id = pick.cast or pick.spell,
-        free     = (cfg.free == true) or (pick.free == true),
-        record   = pick.cast,
+        spell_id = pick.spell,
+        free     = cfg.free == true,
+        record   = not cfg.spell and pick.spell or nil,
     }
     if not pick.self then
         cmd.target_x, cmd.target_y = pick.target.x, pick.target.y
@@ -388,15 +304,15 @@ end
 local function choose_for(u, data)
     local best
     for _, spell_id in ipairs(data.equipped) do
-        for _, cast_id in ipairs(castable_ids(spell_id)) do
-            local prof = M.profiles[cast_id]
+        for _, cast_id in ipairs(Catalogue.castable_ids(spell_id)) do
+            local prof = PROFILES[cast_id]
             if prof and can_afford(u, cast_id, data) then
                 local hex, res = best_hex_for(u, prof)
                 if res then
                     res.util = res.util * CasterOps.repeat_factor(
                         data, cast_id, wesnoth.current.turn, REPEAT_WINDOW, REPEAT_MIN_FACTOR)
                     if not best or res.util > best.util then
-                        best = { caster = u, spell = spell_id, cast = cast_id,
+                        best = { caster = u, spell = cast_id,
                                  util = res.util, self = res.self, target = res.target,
                                  move_to = not prof.in_place and hex or nil,
                                  free = data.free_casting }
@@ -408,11 +324,10 @@ local function choose_for(u, data)
     return best
 end
 
--- Best (caster, spell, target) across all of the side's ready casters. Stateless:
--- run in both eval and exec, so no cached state can go stale between them.
-local function choose(cfg)
+-- Best (caster, spell, target) across all of the side's ready casters.
+local function choose_auto()
     local best
-    for _, c in ipairs(casters_for(cfg)) do
+    for _, c in ipairs(ready_casters()) do
         local pick = choose_for(c.unit, c.data)
         if pick and (not best or pick.util > best.util) then best = pick end
     end
@@ -422,27 +337,13 @@ end
 local function casts_early(pick)
     local m = pick.move_to
     if m and (m.x ~= pick.caster.x or m.y ~= pick.caster.y) then return false end
-    local c = cost[pick.cast or pick.spell]
-    return pick.free or not (c and c.gold)
-end
-
-function M.eval_auto(side, score)
-    side = wesnoth.current.side or tonumber(side)
-    local pick = with_snapshot(choose, { side = side })
-    if not pick then return 0 end
-    if casts_early(pick) then return M.EARLY_SCORE end
-    return tonumber(score) or 95000
-end
-
-function M.exec_auto(side)
-    side = wesnoth.current.side or tonumber(side)
-    local pick = with_snapshot(choose, { side = side })
-    if pick then do_cast({}, pick) end
+    local spell = Catalogue.find(pick.spell)
+    return pick.free or not (spell and spell.gold_cost)
 end
 
 ---------------------------------------------------------------------------
 -- Explicit mode: cast one specific spell (used by CASTER_AI_SPELL macros).
--- cfg = { side, spell, range?, mode?, self?, score, caster_id?, free? }
+-- cfg = { spell, range?, mode?, self?, score, free? }
 ---------------------------------------------------------------------------
 local function pick_target(u, cfg)
     local best, bk
@@ -455,30 +356,33 @@ local function pick_target(u, cfg)
     return best
 end
 
-local function select_explicit(cfg)
-    for _, c in ipairs(casters_for(cfg)) do
-        local u = c.unit
-        if can_afford(u, cfg.spell, c.data) then
-            if cfg.self then
-                return { caster = u, spell = cfg.spell, self = true, free = c.data.free_casting }
-            else
-                local t = pick_target(u, cfg)
-                if t then
-                    return { caster = u, spell = cfg.spell, target = t, free = c.data.free_casting }
-                end
+local function choose_explicit(cfg)
+    for _, c in ipairs(ready_casters()) do
+        if can_afford(c.unit, cfg.spell, c.data) then
+            local target = not cfg.self and pick_target(c.unit, cfg) or nil
+            if cfg.self or target then
+                return { caster = c.unit, spell = cfg.spell, self = cfg.self, target = target }
             end
         end
     end
 end
 
--- Positional args (see the note on eval_auto for why).
-function M.eval(side, spell, range, mode, score, is_self)
-    local cfg = { side = side, spell = spell, range = range, mode = mode, self = is_self }
-    return with_snapshot(select_explicit, cfg) and (score or 1) or 0
+---------------------------------------------------------------------------
+-- Candidate action ([caster_ai] in core.lua). Stateless: the choice is made in
+-- both eval and exec, so no cached state can go stale between them.
+---------------------------------------------------------------------------
+local function choose(cfg)
+    return with_snapshot(cfg.spell and choose_explicit or choose_auto, cfg)
 end
-function M.exec(side, spell, range, mode, score, is_self)
-    local cfg = { side = side, spell = spell, range = range, mode = mode, self = is_self }
-    local pick = with_snapshot(select_explicit, cfg)
+
+function M.eval(cfg)
+    local pick = choose(cfg)
+    if not pick then return 0 end
+    return not cfg.spell and casts_early(pick) and M.EARLY_SCORE or cfg.score
+end
+
+function M.exec(cfg)
+    local pick = choose(cfg)
     if pick then do_cast(cfg, pick) end
 end
 
