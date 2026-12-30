@@ -754,7 +754,7 @@ function ctl_chess_ai_make_move(ai_side)
     for _, c in ipairs(candidates) do if c.score > best then best = c.score end end
     local best_list = {}
     for _, c in ipairs(candidates) do if c.score == best then table.insert(best_list, c) end end
-    local choice = best_list[math.random(1, #best_list)]
+    local choice = best_list[mathx.random(1, #best_list)]
     -- make move
     if choice then
 	ctl_chess_remove_image("misc/summon.png")
@@ -832,7 +832,6 @@ function ctl_chess_click(Table)
 			    local chess_side = wesnoth.sides[ai_side]
 			    if chess_side.controller == "null" then 
 			        wesnoth.interface.delay(300)
-                    math.randomseed(os.time())
                     ctl_chess_ai_make_move(ai_side)
 				end
 			end
