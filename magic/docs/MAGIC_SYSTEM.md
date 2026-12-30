@@ -28,14 +28,17 @@ magic/_load.cfg                     the engine itself
   ├─ {./core/animations.cfg}            ANIMATE_UNIT / FRAME / OVERLAY_FRAME …
   ├─ {./core/utils.cfg}                 EFFECT / SOUND / DELAY / REMOVE_OBJECT …
   ├─ {./core/macros.cfg}                WML macros for scenarios
-  ├─ {./spells/TRSS.cfg}                click-to-target casting (adjacent / ranged / rose)
+  ├─ {./spells/TRSS.cfg}                the three click-to-target macros (adjacent / ranged / rose)
   ├─ {./spells/spells.cfg}              every spell's events + the global event blocks
   ├─ [+units] {./units}                 unit types the spells need
   ├─ [lua] require 'core/core.lua'
-  │        ├─ require 'state.lua'   (Layer 1: WML ↔ Lua)
-  │        ├─ require 'ops.lua'     (Layer 2: pure functions)
-  │        ├─ require 'dialog.lua'  (Layer 3: UI)
-  │        └─ require 'table.lua'   (read-only spell catalogue)
+  │        ├─ require 'state.lua'      (Layer 1: WML ↔ Lua)
+  │        ├─ require 'ops.lua'        (Layer 2: pure functions)
+  │        ├─ require 'targeting.lua'  (click-to-target casting, spell event hooks)
+  │        ├─ require 'dialog.lua'     (Layer 3: UI)
+  │        └─ require 'catalogue.lua'  (lookup and costs, reads table.lua)
+  ├─ [lua] require 'spells/effects.lua'
+  │        └─ require 'sacrifice.lua'  (Soulbound, wraps [harm_unit])
   └─ #define MAGIC_SYSTEM__GLOBAL_EVENTS
 ```
 
@@ -48,13 +51,19 @@ They were **moved**, not copied, so there is exactly one definition of each: the
 campaign gets them from this include, which runs before anything else in
 `_main.cfg`.
 
-**state.lua** — only file that touches WML variables. `CasterState.load(id)` reads all variables into a plain Lua table; `CasterState.save(data)` writes it back. This is the sync boundary: WML variables auto-sync between multiplayer clients, Lua tables do not.
+**state.lua** — only file that touches WML variables. `CasterState.load(id)` reads all variables into a plain Lua table; `CasterState.save(data)` writes it back. `get` / `set` touch a single field. Every field is one line of the `FIELDS` table: its variable suffix and its kind (`TEXT`, `LIST`, `FLAG`, `DISABLED`, `number`, `TURNS`). This is the sync boundary: WML variables auto-sync between multiplayer clients, Lua tables do not.
 
 **ops.lua** — pure functions operating on the Lua data table returned by `load`. No WML reads or writes, no unit lookups. Every function mutates the table in place; the caller saves it when done.
 
 **dialog.lua** — builds the WML dialog structure, wires interactivity in a preshow callback, and orchestrates `evaluate_single` / `invoke_command` for multiplayer safety.
 
-**core.lua** — thin entry point. Defines all `wml_actions`, the caster registry, the double-click handler, and `open_for_unit`.
+**targeting.lua** — `[target_spell]`: marks the hexes a spell may be cast on, waits for the click, then fires the spell or refunds it. It also fires every spell event started from Lua, with the `_pre` / `_post` hooks.
+
+**catalogue.lua** — the only reader of `table.lua`. Finds a spell or a subskill by id and holds everything about costs: `lacking` (what the caster is short of), `pay`, `give_back`. The dialog, the AI, the command casts and the refunds all go through it, so a price is written in one place.
+
+**effects.lua** — Lua shared by the spell events in `spells.cfg`: `strike` (one blow at many targets, with deaths and kill XP), `scorch` (Braziers), `fall_if_stranded`, `seal` and the timed effects.
+
+**core.lua** — thin entry point. Defines all `wml_actions` and synced commands, the double-click handler, and `open_for_unit`.
 
 ---
 
@@ -63,8 +72,9 @@ campaign gets them from this include, which runs before anything else in
 | What | Where runs | Sync mechanism |
 |---|---|---|
 | GUI (dialog) | Local client only | `wesnoth.sync.evaluate_single` |
-| Costs (XP/HP/Gold/ATK) | All clients | `wesnoth.sync.invoke_command("spellcasting_cost", …)` |
-| Casts-per-turn counter | All clients | `casts_increment=true` flag in `spellcasting_cost` |
+| Costs (XP/HP/Gold/ATK) | All clients | `wesnoth.sync.invoke_command("spellcasting_cost", { id, spell_id })`, the price is read from the catalogue on every client |
+| Casts-per-turn counter | All clients | The same command counts the cast, a free one too |
+| Click on a target hex | All clients | `wesnoth.sync.invoke_command("on_click_spell_event", { x, y })`, sent only by the client that owns the caster's side |
 | Spell selection picker | Local client only | `gui.show_dialog` inside `evaluate_single`; choice via shared Lua table |
 | Commit selection + re-apply abilities | All clients | `wesnoth.sync.invoke_command("magic_commit", {id, equipped, wait})` |
 | Cast a chosen spell | All clients | `do_command{ custom_command=magic_set_caster; fire_event=<spell id> }` after `evaluate_single` |
@@ -75,19 +85,17 @@ a shared Lua table (`choice`); it does **not** write any game state. On Confirm,
 handler calls `wesnoth.sync.invoke_command("magic_commit", { id = caster.id, equipped = ..., wait = ... })`
 from **inside** the button click — this is the one place in `gui.show_dialog` it's safe to call
 `invoke_command`, since the dialog is always opened from an unsynced context (right-click menu,
-double-click, or RESELECT deferred to a mouse move; see `core.lua`'s `magic_commit`/`magic_apply_selection`).
-`magic_commit` runs on every client: it sets `current_caster`, calls `[magic_apply_selection]`
-directly (passing `equipped`/`wait` as **command parameters**, not WML variables) to write the
-equipped/group variables (calling `assign_free` in free-assign mode) and fire `refresh_skills`,
-then fires `magic_sync_flush` ([disallow_undo]) so the change reaches other clients immediately
-instead of waiting on the undo stack.
+double-click, or RESELECT deferred to a mouse move). `magic_commit` runs on every client: it sets
+`current_caster`, takes `equipped`/`wait` as **command parameters**, not WML variables, passes the
+list to `CasterOps.select`, fires `refresh_skills`, then `magic_sync_flush` ([disallow_undo]) so the
+change reaches other clients immediately instead of waiting on the undo stack.
 
-`[magic_apply_selection]` refuses to apply an **empty** spell list, so a glitch upstream can
-never wipe a caster's groups/equipped.
+An **empty** spell list is ignored, so a glitch upstream can never wipe a caster's
+groups/equipped.
 
 **Why parameters, not a WML variable hand-off.** An earlier design tried
-`do_command{ [set_variable] current_caster=<id>; [fire_event] magic_commit_selection }`, reading
-`current_caster`/`equipped` back from WML variables inside the `magic_commit_selection` event.
+a `do_command` with `[set_variable] current_caster=<id>` and a `[fire_event]`, reading
+`current_caster`/`equipped` back from WML variables inside the fired event.
 This silently delivered an **empty** equipped list: `[set_variable]` is not in `[do_command]`'s
 `allowed_tags` (engine-side: `src/game_events/action_wml.cpp`, the `do_command` WML handler only
 honors `attack`, `move`, `recruit`, `recall`, `disband`, `fire_event`, `custom_command` — anything
@@ -121,12 +129,13 @@ All stored as WML variables under the prefix `caster_<unit_id>.*`.
 | `groups[i]` | `.spell_group_1` … `.spell_group_10` | comma-list | Spell pool per slot |
 | `spellcasting_disabled` | `.utils_spellcasting_allowed` | `"disabled"` / nil | Hides right-click menu |
 | `advancement_disabled` | `.utils_advancement_allowed` | `"disabled"` / nil | Hides advance button |
-| `polymorphed` | `.polymorphed` | form spell id / nil | Blocks casting while set; holds the id that must be cancelled |
-| — | `.captured_village_turn` | turn number / nil | Polymorph's village check (see below) |
-| `wait_to_select` | `.wait_to_select_spells` | `"yes"` / nil | Forces selection mode on next open |
+| `targeting` | `.targeting` | `true` / nil | Set while a target hex is being chosen: no menu, no dialog |
+| `groups_backup[i]` | `.spell_group_backup_1` … | comma-list | The original pools, kept while a free mode replaces them |
+| `wait_to_select` | `.wait_to_select_spells` | `true` / nil | Forces selection mode on next open |
 | `reselect_free` | `.reselect_free` | `true` / nil | Upgrade: shows "Change Spells" button |
 | `max_casts` | `.max_casts` | number (≥1) | Upgrade: casts allowed per turn |
 | `casts_this_turn` | `.casts_this_turn` | number | Counter reset each turn start |
+| `spell_last_cast` | `.spell_last_cast` | `id:turn` list | The AI's memory of recent casts, keeps it from repeating one spell |
 | `free_assign` | `.free_assign` | `true` / nil | Upgrade: pick any spell into any slot |
 | `free_unlocked` | `.free_unlocked` | `true` / nil | Upgrade: free-pick — same UI as free_assign, restricted to unlocked spells |
 | `free_slots` | `.free_slots` | number / nil | Explicit free-assign slot count; nil = derive from groups |
@@ -238,10 +247,10 @@ Sets how many spells the caster may cast per turn. Default is 1. When `max_casts
 [/caster_max_casts]
 ```
 
-The counter is tracked via the synced command `spellcasting_cost` (flag `casts_increment=true`) and reset to 0 at `turn refresh` / `start`.
+The counter is tracked via the synced command `spellcasting_cost` and reset to 0 at `turn refresh` / `start`.
 
 ### `[caster_restore_casts]`
-Gives back casts already spent this turn. With no `count`, fully restores (back to 0 spent). With `count`, restores only that many — floored at 0 spent, so it can never grant casts beyond what was actually used. Used internally by `TRSS.cfg` to refund the cast when a targeted spell is cancelled (the dialog already incremented `casts_this_turn` before targeting started); also useful in scenario scripts that script a "failed attempt" but want the caster to retry the same turn.
+Gives back casts already spent this turn. With no `count`, fully restores (back to 0 spent). With `count`, restores only that many — floored at 0 spent, so it can never grant casts beyond what was actually used. For a spell that did nothing use `[caster_refund]`, which gives back the price as well. Useful in scenario scripts that script a "failed attempt" but want the caster to retry the same turn.
 
 ```cfg
 [caster_restore_casts]
@@ -251,20 +260,18 @@ Gives back casts already spent this turn. With no `count`, fully restores (back 
 ```
 
 ### `[caster_refund]`
-Gives back what a cast cost when it turned out to do nothing (no valid target, no
-free hex) — the counterpart of `[caster_restore_casts]`, which gives back the
-cast itself. Used by the cancel paths in `spells.cfg` and `TRSS.cfg`.
+Takes a cast back when it turned out to do nothing (cancelled, no valid target, no
+free hex): the catalogue price of `spell_id` and one cast of this turn. The price is
+never written by hand, so it cannot drift away from `table.lua`.
 
-`xp` / `hp` / `gold` are catalogue costs, so a **free-casting** caster never paid
-them and gets nothing back — refunding unconditionally would mint XP and gold on
-every cancelled spell. `moves` is not a catalogue cost (the spell's own event
-spends it), so it is always returned.
+A **free-casting** caster never paid, so it gets only the cast back. HP never rise
+above the maximum. Moves are not a catalogue cost: a spell that spends them returns
+them itself.
 
 ```cfg
 [caster_refund]
     [filter] id=Haralin [/filter]
-    xp    = 10
-    moves = 1
+    spell_id = skill_swap
 [/caster_refund]
 ```
 
@@ -339,8 +346,8 @@ place any *unlocked* spell into any slot.
 
 If both `free_assign` and `free_unlocked` are set, `free_assign` wins (full
 catalogue), since it is the strict superset. Commit flows through
-`[magic_apply_selection]` exactly like free-assign (`assign_free`), so cast mode
-and `refresh_skills` are unchanged.
+`magic_commit` exactly like free-assign, so cast mode and `refresh_skills` are
+unchanged.
 
 ### `[refresh_skills]`
 Re-fires the `refresh_skills` WML event which causes `spells.cfg` to add/remove unit abilities matching the current equipped list. Called automatically after equip/unequip changes.
@@ -380,13 +387,13 @@ catalogue cost, and fires the spell's event.
 ```
 
 The spell's effect must be defined as `[event name=<spell_id>]` (as in `spells.cfg`).
-For a TRSS spell, `[cast_spell]` would start the interactive click-to-target flow;
+For a targeted spell, `[cast_spell]` would start the interactive click-to-target flow;
 use `[cast_targeted_spell]` instead to target a hex directly.
 
-### `[cast_targeted_spell]` *(command-driven TRSS cast)*
-Fires a TRSS spell's `"<spell_id>_cast"` effect **directly on a chosen hex**,
+### `[cast_targeted_spell]` *(command-driven targeted cast)*
+Fires a targeted spell's `"<spell_id>_cast"` effect **directly on a chosen hex**,
 skipping the interactive targeting. Sets `current_caster`, `unit_to_modify_x/y`
-(caster), `unit_to_cast_on_x/y` (target), and `distance_between_units`, then fires
+(caster) and `unit_to_cast_on_x/y` (target), then fires
 `<spell_id>_cast` with its `_pre`/`_post` hooks (below).
 
 ```cfg
@@ -400,10 +407,44 @@ skipping the interactive targeting. Sets `current_caster`, `unit_to_modify_x/y`
 [/cast_targeted_spell]
 ```
 
-Works for **adjacent** and **ranged** TRSS effects (their whole effect lives in the
-`_cast` event). The **rose** spells (`skill_bend_*`) keep extra logic — unit
-push, lava damage — inside the interactive click handler, so a direct cast only
-runs their per-hex `_cast` body, not those extras.
+Every targeted spell keeps its whole effect in the `_cast` event. A **rose** spell
+(`skill_bend_*`) fires it once per hex when the player clicks, here it is fired for the
+one hex you name, with `_pre` and `_post` around it.
+
+### `[target_spell]` *(click-to-target)*
+Marks the hexes `current_caster` may cast the spell on and waits for a click. The
+macros of `TRSS.cfg` write it for you (see *Targeted spells* below).
+
+```cfg
+[target_spell]
+    spell_id = skill_zenith
+    shape    = ranged                 # adjacent | ranged | rose
+    radius   = 4
+    image    = misc/buff.png          # the mark on every hex that can be clicked
+    side     = ally                   # ranged: ally | enemy | any
+    self     = no                     # ranged: may the caster pick itself
+    [filter] ... [/filter]            # ranged: extra unit filter
+    # unit_type = Firefly             # adjacent: only hexes this unit can enter
+[/target_spell]
+```
+
+While the choice is open the caster has no moves and no attacks, its `targeting` flag is
+set and the turn cannot be ended. A click on a marked hex fires `<spell_id>_cast`, any
+other click fires `[caster_refund]`. Then the moves, attacks and the flag go back to what
+they were. The flag is also cleared at the start of the side's turn.
+
+### `[caster_ai]`
+Adds the casting candidate action to an AI side. See *Adaptive AI casting*.
+
+```cfg
+[caster_ai]
+    side  = 3
+    score = 95000
+    # spell = skill_disattack   range = 6   mode = nearest | weakest
+    # spell = skill_shield      self = yes
+    # free  = yes
+[/caster_ai]
+```
 
 ---
 
@@ -429,16 +470,16 @@ animate, clean up variables) without editing the spell's own body in `spells.cfg
 [/event]
 ```
 
-This applies to every cast path — the cast dialog, the TRSS click handlers, and the
+This applies to every cast path — the cast dialog, a click on a target hex, and the
 `[cast_spell]` / `[cast_targeted_spell]` tags — so `<spell_id>_pre` / `<spell_id>_post`
 wrap a normal spell, and `<spell_id>_cast_pre` / `<spell_id>_cast_post` wrap a targeted
-(TRSS) effect. Casts fired from Lua go through `magic_fire_spell_event()` in `core.lua`;
-the dialog sends all three as `[fire_event]` children of one `[do_command]`, so the order
-is identical on every client.
+effect. Casts fired from Lua go through `Targeting.fire_spell()` and
+`Targeting.fire_at()` in `targeting.lua`. The dialog sends all three as `[fire_event]`
+children of one `[do_command]`, so the order is identical on every client.
 
 Two details worth knowing:
 
-- A TRSS spell fired from the dialog gets `<spell_id>_pre` / `<spell_id>_post` around the
+- A targeted spell fired from the dialog gets `<spell_id>_pre` / `<spell_id>_post` around the
   event that **starts targeting**, not around the effect — the effect's own hooks are the
   `_cast_pre` / `_cast_post` pair fired when the player clicks a hex.
 - **Rose** spells (`skill_bend_*`) fire their `_cast` event once per hex in the chosen
@@ -473,19 +514,20 @@ Two details worth knowing:
 | `{CASTER_LEVELING (id=X) yes/no}` | `[caster_leveling]` | Let the caster advance like a normal unit |
 | `{CAST_SPELL (id=X) spell_id}` | `[cast_spell]` | Command-cast a normal spell (with cost) |
 | `{CAST_SPELL_FREE (id=X) spell_id}` | `[cast_spell]` | Command-cast a normal spell (no cost) |
-| `{CAST_TARGETED_SPELL (id=X) spell_id X Y}` | `[cast_targeted_spell]` | Command-cast a TRSS spell on hex X,Y (with cost) |
-| `{CAST_TARGETED_SPELL_FREE (id=X) spell_id X Y}` | `[cast_targeted_spell]` | Command-cast a TRSS spell on hex X,Y (no cost) |
-| `{CASTER_AI side score}` | `[modify_ai]` + `ai.lua` | Adaptive AI: caster auto-picks the best of its own equipped spells |
-| `{CASTER_AI_SPELL side spell range mode score}` | `[modify_ai]` + `ai.lua` | Adaptive AI: cast a specific targeted spell at the best enemy in range |
-| `{CASTER_AI_SPELL_SELF side spell score}` | `[modify_ai]` + `ai.lua` | Adaptive AI: self-cast a specific spell (shield, stasis, …) |
+| `{CAST_TARGETED_SPELL (id=X) spell_id X Y}` | `[cast_targeted_spell]` | Command-cast a targeted spell on hex X,Y (with cost) |
+| `{CAST_TARGETED_SPELL_FREE (id=X) spell_id X Y}` | `[cast_targeted_spell]` | Command-cast a targeted spell on hex X,Y (no cost) |
+| `{CASTER_AI side score}` | `[caster_ai]` | Adaptive AI: caster auto-picks the best of its own equipped spells |
+| `{CASTER_AI_SPELL side spell range mode score}` | `[caster_ai]` | Adaptive AI: cast a specific targeted spell at the best enemy in range |
+| `{CASTER_AI_SPELL_SELF side spell score}` | `[caster_ai]` | Adaptive AI: self-cast a specific spell (shield, stasis, …) |
 
 ---
 
 ## Adaptive AI casting
 
-`magic/ai.lua` lets an **AI side use its casters' spells** as part of its normal
-decision loop (not scripted turn events). It registers a Lua `[candidate_action]`
-whose `eval`/`exec` call into `ai.lua`; the cast goes through the same
+`magic/ai/ai.lua` lets an **AI side use its casters' spells** as part of its normal
+decision loop (not scripted turn events). `[caster_ai]` registers a Lua
+`[candidate_action]` whose `eval`/`exec` call into `ai.lua` with the tag's own
+attributes as arguments. The cast goes through the same
 `[cast_spell]` / `[cast_targeted_spell]` tags. There are two ways to wire it up.
 
 ### Autonomous — the caster chooses (recommended)
@@ -497,7 +539,7 @@ One macro for the whole side. Each AI caster looks at **its own equipped spells*
 {CASTER_AI 3 95000}   # side 3, candidate-action score ~95000
 ```
 
-Which spell it picks is decided by the editable catalogue **`magic/ai_profiles.lua`**
+Which spell it picks is decided by the editable catalogue **`magic/ai/ai_profiles.lua`**
 — one line per castable spell. **Add a line to enable a spell for the AI, delete a
 line to disable it.** Each entry declares a `kind` (and a few numbers); the engine
 in `ai.lua` knows how to value and target each kind:
@@ -513,7 +555,7 @@ return {
 }
 ```
 
-Kinds: `damage`, `aoe_targeted`, `execute`, `aoe_self` (radius around caster,
+Kinds: `damage`, `execute`, `aoe_self` (radius around caster,
 `ally_penalty` for friendly splash), `heal_target`, `heal_self_aura`, `buff_self`,
 `buff_team`, `debuff_aura` (`vs_casters=true` for counterspell), `summon`. Each
 turn the AI scores every profiled, **affordable** spell the caster has equipped and
@@ -532,9 +574,8 @@ something the spell cannot touch.
 
 A few carry caveats (bend's lava damage lives in the interactive handler; stasis
 petrifies the caster; panacea kills the healed ally next turn) — noted in
-`ai_profiles.lua`. Two spells can't be auto-cast: `skill_relocate` (two interactive
-steps) and `skill_firefly` (a unit to fly first and a jump to time). Profiles can
-also be tweaked at runtime with `ai.lua`'s `set_profile`/`forget_profile`.
+`ai_profiles.lua`. `skill_firefly` can't be auto-cast (a unit to fly first and a jump
+to time).
 
 ### Explicit — you pick the spell + rule
 
@@ -552,20 +593,20 @@ AI casts are **charged by default** (xp/hp/gold/attack, from `table.lua`), and t
 AI never picks a spell the caster cannot afford. Casts always count against
 `max_casts` — so a caster fires at most `max_casts` spells per turn and the
 candidate action can never loop (the per-turn counter is incremented independently
-of cost). Pass `free=true` in a hand-written `[candidate_action]` to cast for free.
+of cost). Pass `free=yes` to `[caster_ai]` to cast for free.
 The selection is stateless (run in both eval and exec), so multiple casting CAs on
 one side never clobber each other. Register once per side, in or after `prestart`.
 
 Limitations: targeting heuristics are per-profile (or `nearest`/`weakest` in the
 explicit form); AoE placement and the rose `bend_*` push/damage aren't modelled.
-A targeted spell's **range is supplied by the profile/macro**, since TRSS radii
-live in `spells.cfg`, not `table.lua`.
+A targeted spell's **range is supplied by the profile/macro**, since the radius
+lives in `spells.cfg`, not `table.lua`.
 
 ---
 
 ## Spell definition format (`table.lua`)
 
-Each spell in `spell_data.skill_set` is a table:
+Each spell in `skill_set` is a table:
 
 ```lua
 {
@@ -587,7 +628,9 @@ Each spell in `spell_data.skill_set` is a table:
 }
 ```
 
-`spell_data.locked` is a sentinel entry (id `"skill_locked"`) shown for spells not yet unlocked.
+`locked` is a sentinel entry (id `"skill_locked"`) shown for spells not yet unlocked. The file
+returns `{ locked, skill_set }` and only `catalogue.lua` reads it, everything else asks the
+catalogue.
 
 ### Descriptions that depend on the caster
 
@@ -637,9 +680,7 @@ bonus in a level-gated `[object]` inside `EVENT_LEVITATE`.
 ```
 
 The cost does not change with the level, deliberately: a leveled attack does not
-get more expensive either, and per-level costs would have to be resolved in five
-places (the button's affordability check, `format_cost`, the charge itself,
-`ai.lua`, and `[cast_spell]`).
+get more expensive either.
 
 Every place a name or icon is drawn goes through `spell_label()` / `spell_image()`
 — cast rows, both picker views, free-assign slots and the group dropdowns — so a
@@ -745,10 +786,52 @@ view go through Pango, where `strip_refs()` flattens each link to its own words.
 1. Add its definition to `table.lua` inside `skill_set = { ... }`.
 2. Add it to the relevant caster's `spell_group_N` in `[assign_caster]`.
 3. Add a `[event name=refresh_skills]` block in `spells.cfg` to apply its ability when equipped.
-4. Add a `[event name=<spell_id>]` block for the cast effect.
+4. Add a `[event name=<spell_id>]` block for the cast effect. For a targeted spell use one
+   of the macros below and put the effect into `<spell_id>_cast`.
 5. Register the spell's `#define EVENT_…` in `MAGIC_SYSTEM__SPELLS_EVENTS`, and its
    `[object]` id (if it grants one) in `EVENT_REMOVE_SKILLS`.
 6. Give the AI a line in `magic/ai/ai_profiles.lua` if it should ever cast it.
+
+### Targeted spells
+
+One macro from `TRSS.cfg` is the whole `<spell_id>` event:
+
+| Macro | What can be clicked |
+|---|---|
+| `{CTL_ADJACENT_SPELL SPELL_ID RADIUS}` | an empty hex within `RADIUS`. Optional `UNIT_TYPE=`: only hexes a unit of this type can enter |
+| `{CTL_RANGED_SPELL SPELL_ID RADIUS SIDE IMAGE}` | a unit within `RADIUS`, `SIDE` is `ally`, `enemy` or `any`. Optional `SELF=yes` and `(TARGET=<unit filter>)` |
+| `{CTL_ROSE_SPELL SPELL_ID RADIUS}` | a hex on one of the six straight lines, `_cast` is fired on every hex up to it |
+
+```cfg
+{CTL_RANGED_SPELL skill_disheal 7 ally misc/buff.png SELF=yes}
+[event]
+    name=skill_disheal_cast
+    first_time_only=no
+    # $current_caster, $unit_to_modify_x|,$unit_to_modify_y| — the caster
+    # $unit_to_cast_on_x|,$unit_to_cast_on_y|               — the chosen hex
+[/event]
+```
+
+If the effect finds nothing to do, it calls `[caster_refund] spell_id=<spell_id>`.
+
+### Damage to many units at once
+
+`Effects.strike(attacker, targets, { damage=, type=, experience=, animator=, after_hit= })`
+from `spells/effects.lua` shows all the numbers together, plays all the deaths together,
+fires `last breath` and `die` for each of the fallen and adds the kill XP when
+`experience` is true. Smite, Decay, Soulflight and the Braziers use it.
+
+### Effects that last a while
+
+The unit carries a variable, one line of `TIMED` in `spells/effects.lua` says when the
+effect ends and how to take it off:
+
+| Variable | Spell | Ends |
+|---|---|---|
+| `ctl_invincible_side`, `ctl_sacrifice_side`, `ctl_mark_side`, `ctl_seal_side` | Invincible, Sacrifice, Mark, Seal | when the side stored in it starts its turn |
+| `ctl_possess_side`, `ctl_provoked` | Possess, Provoke | when the unit's own side ends its turn |
+
+`victory` ends all of them, on the map and in the recall list.
 
 ### Attacks that scale with the caster's level
 
@@ -807,7 +890,7 @@ turn-start autosave falls between the two events.
 `CTL_RANGED_SPELL` with **radius 1**, so only neighbouring enemies can be picked.
 Damage is half of what the target has already lost, undead and monsters alike;
 the living give the spell nothing to work on and the cast is refunded
-(`[caster_refund]` + `[caster_restore_casts]`) instead of being spent. It can
+(`[caster_refund]`) instead of being spent. It can
 never open a fight — only extend one.
 
 ### Firefly (`skill_firefly`) — a light the caster can trade itself for
@@ -819,9 +902,8 @@ caster, and the caster wears an empty object named after the spell, which is wha
 makes the dialog show **Cancel** instead of the price. A light without
 `ctl_firefly_by` belongs to a scenario, and no handler touches it.
 
-The hexes are offered by `CTL_ADJACENT_SPELL`. `adjacent_spell_unit_type`, set right
-before the macro, leaves only those that a unit of this type can enter, so no cast is
-wasted on a cave wall. The macro clears the variable itself.
+The hexes are offered by `CTL_ADJACENT_SPELL` with `UNIT_TYPE=Firefly`, which leaves only
+those that a unit of this type can enter, so no cast is wasted on a cave wall.
 
 * **Cancel** — the caster vanishes, the light flares and the caster stands on its hex,
   with the moves and attacks it had. `unit:teleport` fires no `moveto`, so the event
@@ -853,8 +935,7 @@ owner's turn, so an enemy would shake the blindness off before ever acting.
 
 ### Glyph (`skill_glyph`) — a trap that is an image, not a unit
 
-Targeted with `CTL_ADJACENT_SPELL` (radius 1, `ignore_units=true`, so only empty
-hexes light up), exactly like Summon — but nothing is placed on the map except an
+Targeted with `CTL_ADJACENT_SPELL` (radius 1, only empty hexes light up), exactly like Summon — but nothing is placed on the map except an
 `[item]` image, `scenery/summoning-circle<1-6>.png`, the number rolled with
 `wesnoth.random` so two glyphs rarely look alike. A unit can therefore walk onto
 the hex; there is nothing standing there to block it.
@@ -892,10 +973,9 @@ terrain substitutions instead of restoring anything — water became ford became
 dirt, mountains became hills — so every cast permanently reshaped the map with
 nothing in the description saying so. Both are gone, along with Bend Air.
 
-Each bent hex is remembered in `bend_revert_<turn>` and the turns that have work
-waiting are listed in `revert_bend_turn`; the revert event is filtered on that
-queue being non-empty, drops its turn from the list when done, and `prestart`/
-`victory` clear every queue the list still names.
+Each bent hex is remembered in `bend_revert_<turn>` together with its terrain, `<turn>`
+being the turn it returns on. The `new turn` handler works off the array of that turn,
+`victory` clears the ones still waiting.
 
 ### Polymorph (`skill_polymorph_*`) — the caster is replaced, not modified
 
@@ -979,8 +1059,8 @@ A boss answers the spell instead of simply being immune to it. Give the unit
 `variables.ctl_seal_reply` and write a `ctl_seal_reply` event with the unit as the
 primary one and the caster as the second. The first Seal then fires that event and
 does nothing else, the unit gets `unpetrifiable`, and the XP stays spent. The event
-draws its own ring with `CTL_SEAL_RING`. `ctl_seal_bind(unit, side)` turns any unit to
-stone until that side's next turn, which is how Caror sends the spell back.
+draws its own ring with `CTL_SEAL_RING`. `Effects.seal(unit, side)` from
+`spells/effects.lua` turns any unit to stone until that side's next turn, which is how Caror sends the spell back.
 
 `victory` frees everyone who is not an enemy of side 1, on the map and in the recall
 list, no matter who cast the seal. An enemy only loses the marks and stays stone, so a
@@ -1030,7 +1110,7 @@ Everyone who falls shares one death animation, and each still gets its own
 With no hex in the chosen direction the cast is refunded.
 
 Kill XP is added by hand after the last `die`: `kill_experience` per level of the
-fallen, half of it for level 0. Then `advance` runs once. Smite does the same.
+fallen, half of it for level 0. Then `advance` runs once. All of this is `Effects.strike`.
 
 ### Light Spirits (`skill_light_spirits`) — a new unit on the hex of the old one
 
@@ -1113,7 +1193,7 @@ Unlocked per-caster via `[caster_max_casts] max_casts=N`.
 
 When `max_casts > 1`, the bottom of the **cast dialog** shows a colored counter: `X/N casts remaining`. Spell buttons are blocked only when `casts_this_turn >= max_casts`. The counter resets to 0 at `turn refresh` / `start`.
 
-The counter is incremented via the `spellcasting_cost` synced command (flag `casts_increment=true`), so it is properly reflected in savegames and replays on all clients.
+The counter is incremented via the `spellcasting_cost` synced command, so it is properly reflected in savegames and replays on all clients.
 
 Setting `max_casts=1` (or calling `[caster_max_casts] max_casts=1`) restores default behavior and hides the counter.
 
@@ -1132,10 +1212,9 @@ cost; clicking a cell closes the picker and assigns that spell to the slot.
 The picker is a nested, purely-local dialog (no game state changes) opened from
 within the selection dialog's `evaluate_single` block; the chosen id is stored in
 the slot through a Lua table. Only **Confirm** commits the result: the per-slot spell
-ids are written to WML variables in the button handler, read back after the dialog,
-and applied via `[magic_apply_selection]` (see *Committing a selection* under
-Multiplayer model). Because the caster is in free-assign mode, that action calls
-`assign_free`, which rebuilds the caster's groups (one spell each), unlocks every
+ids travel as parameters of `magic_commit` (see *Committing a selection* under
+Multiplayer model). Because the caster is in free-assign mode, `CasterOps.select`
+rebuilds the caster's groups (one spell each), unlocks every
 chosen spell, and rewrites the equipped list, then fires `refresh_skills`. Because
 the result still flows through `groups` / `equipped` / `unlocked`, **cast mode and
 `spells.cfg` need no changes**. "Choose Later" only sets the `wait_to_select_spells`
@@ -1163,8 +1242,8 @@ Unlocked per-caster via `[caster_free_unlocked] free_unlocked_allowed=yes`.
 
 Free-pick reuses the entire free-assign UI and commit path — one clickable slot
 per group, a picker grid, confirm-disabled-until-full, no-duplicate handling, and
-`assign_free` on commit. The **only** difference is the picker's contents: instead
-of `all_spells_sorted()` over the whole catalogue, the grid is filtered to the
+`CasterOps.select` on commit. The **only** difference is the picker's contents: instead
+of `Catalogue.all()`, the grid is filtered to the
 caster's `unlocked_set` via `open_picker`'s `allowed_set` argument.
 
 To keep state consistent, any slot that opens pre-filled with a now-locked spell is
@@ -1191,8 +1270,8 @@ The item is hidden for units that are casters already, which is what keeps it of
 the campaign's own casters when the modification runs alongside Chasing the Light
 (the check reads the `caster_registry` variable, not a marker of its own).
 
-**Options** (all read in `mod.lua`'s `settings()`, each with a fallback default
-so a missing variable can never break the mod):
+**Options** (all read through `Options.get` in `mod/options.lua`, each with a fallback
+default so a missing variable can never break the mod):
 
 | Option id | Meaning |
 |---|---|
@@ -1215,12 +1294,12 @@ AI gets casters — and confirms through the synced command `magic_mod_settings`
 so every client writes the same values and `apply_live_settings()` pushes them
 onto the casters that already exist.
 
-The option list lives in `dialog.lua` (`MOD_LIVE_OPTIONS`) and reads the WML
-variables directly rather than calling into `mod.lua`. That is deliberate:
-`core.lua` requires the dialog as `"dialog.lua"` and `mod.lua` required it by
-full path, and `wesnoth.require` caches by the string it is given — the two
-paths produced two separate module tables, so a hook injected from the mod was
-invisible to the dialog that was actually on screen.
+The option list lives in `mod/options.lua` (`Options.live`), with the kind, the limits,
+the default and the label of each option. The gear's window in `dialog.lua` and
+`settings()` in `mod.lua` read the same list.
+
+Always require a module by its **full path**. `wesnoth.require` caches by the string it is
+given, so two spellings of one path produce two separate module tables.
 
 **How it is built.** Nothing about the magic system is duplicated — the mod is
 glue only:
@@ -1242,7 +1321,7 @@ glue only:
   (it writes caster state on every client) and a dialog cannot open from there;
 * AI sides get a fixed loadout drawn from `AI_LOADOUT` in `mod.lua` (a
   deterministic rotation, never `random`, so every client builds the same one)
-  plus the same autonomous candidate action `{CASTER_AI}` registers. Arming
+  plus the same `[caster_ai]` that `{CASTER_AI}` writes. Arming
   happens on `start`, not `prestart`: a scenario places its own units in its
   prestart handler, and handlers run in registration order;
 * a unit with no id gets one (`ctl_caster_<underlying id>`) before any state is
@@ -1315,11 +1394,12 @@ stay in the campaign's `images/` by request, even though Phylactery uses them.
 magic/
   _init.cfg     dispatcher + [modification]; the one line a host add-on includes
   _load.cfg     the engine: binary path, includes, unit types, global events
-  core/         core.lua, state.lua, ops.lua, dialog.lua, mouse.lua,
+  core/         core.lua, state.lua, ops.lua, targeting.lua, dialog.lua, mouse.lua,
                 macros.cfg, utils.cfg, conditionals.cfg, animations.cfg
-  spells/       spells.cfg, TRSS.cfg, table.lua
+  spells/       spells.cfg, TRSS.cfg, specials.cfg, table.lua, catalogue.lua,
+                effects.lua, sacrifice.lua
   ai/           ai.lua, ai_profiles.lua
-  mod/          mod.cfg, mod.lua  (the modification)
+  mod/          mod.cfg, mod.lua, options.lua  (the modification)
   scenarios/    96_Spell_Test, 97_AI_Battle, 98_MP_Test
   maps/         their maps
   tools/        lint.sh
@@ -1332,7 +1412,7 @@ magic/
 | File | Role |
 |---|---|
 | `magic/_init.cfg` | Dispatcher: decides which context loads the engine, ships the test scenarios, and holds the `[modification]` with its `[options]`. The only file a host add-on includes |
-| `magic/_load.cfg` | The engine. Adds the magic binary path, includes the macro files, TRSS, spells and unit types, loads `core/core.lua`, defines the global events (turn reset, anti-leveling, etc.) |
+| `magic/_load.cfg` | The engine. Adds the magic binary path, includes the macro files, TRSS, spells and unit types, loads `core/core.lua` and `spells/effects.lua`, defines the global events (turn reset, anti-leveling, etc.) |
 | `magic/core/macros.cfg` | WML macros for use in scenario files |
 | `magic/core/utils.cfg` | `EFFECT`, `SOUND`, `DELAY`, `REMOVE_OBJECT`, `GIVE_OBJECT_TO`, `ADD_MODIFICATION`, `FIRE_EVENT`, `KILL`, `SCREEN_FADER`, `VARIABLES_SPLIT` — moved out of the campaign's `utils/macros.cfg` |
 | `magic/core/conditionals.cfg` | `FILTER`, `IS_ALLY`, `THEN`/`ELSE`, `NOT`/`AND`/`OR`, the `FILTER_*` family |
@@ -1342,17 +1422,22 @@ magic/
 | `magic/scenarios/96_Spell_Test.cfg` | `wesnoth -u 96_Spell_Test` — casts every catalogue spell once, normally and targeted, and fails the scenario on any error |
 | `magic/scenarios/97_AI_Battle.cfg` | 7v7 AI casters, loadouts rolled at random from `ai_profiles.lua` |
 | `magic/scenarios/98_MP_Test.cfg` | Multiplayer/feature sandbox |
-| `magic/core/core.lua` | All `wml_actions`, caster registry, double-click handler |
-| `magic/core/state.lua` | WML ↔ Lua data bridge (`load` / `save` / `delete` / `from_config`) |
+| `magic/core/core.lua` | All `wml_actions` and synced commands, double-click handler |
+| `magic/core/targeting.lua` | `[target_spell]`, the click handler, the `_pre` / `_post` hooks |
+| `magic/core/state.lua` | WML ↔ Lua data bridge (`load` / `save` / `get` / `set` / `delete`) and the caster registry |
 | `magic/core/ops.lua` | Pure functions on caster data tables |
 | `magic/core/dialog.lua` | Dialog layout, preshow wiring, evaluate_single orchestration |
 | `magic/spells/spells.cfg` | `refresh_skills` event handlers that apply/remove unit abilities; individual spell cast events |
-| `magic/spells/TRSS.cfg` | Adjacent spell targeting system (separate from main magic flow) |
-| `magic/spells/table.lua` | Read-only catalogue of all spell definitions |
+| `magic/spells/TRSS.cfg` | `CTL_ADJACENT_SPELL`, `CTL_RANGED_SPELL`, `CTL_ROSE_SPELL` |
+| `magic/spells/table.lua` | All spell definitions |
+| `magic/spells/catalogue.lua` | Lookup by id, subskills, checking, paying and giving back costs |
+| `magic/spells/effects.lua` | Lua shared by the spell events: `strike`, `scorch`, `seal`, timed effects |
+| `magic/spells/sacrifice.lua` | Soulbound: passes damage on to the nearest ally, wraps `[harm_unit]` |
 | `magic/ai/ai.lua` | Adaptive AI casting engine: candidate-action eval/exec, per-kind valuation |
 | `magic/ai/ai_profiles.lua` | Editable catalogue of how the AI uses each spell (add/remove a line) |
 | `magic/mod/mod.cfg` | Modification: loads `mod.lua`, defines `MAGIC_MOD__EVENTS` |
-| `magic/mod/mod.lua` | Modification: options, awaken action, menu item, AI arming |
+| `magic/mod/mod.lua` | Modification: awaken action, menu item, AI arming |
+| `magic/mod/options.lua` | The modification's options: kind, limits, default, label |
 | `magic/units/` | Elemental Air/Fire/Rock/Water (Summon), Brazier (Holy Ward), Phylactery, `Spirit_Light.cfg` (Light Spirits, also used by the campaign), `Firefly.cfg` (Firefly), and `Polymorph_Forms.cfg` — the four Polymorph forms as `[base_unit]` derivatives of mainline types. Mudcrawler comes straight from mainline |
 | `magic/images/` | **Every** image the magic system uses (784 files), the familiar sprites excepted — see below. Includes `halo/blindflash/`, the Heir to the Throne alchemist's smoke frames, which only scenario 14 plays, since core has no smoke halo |
 | `magic/sounds/` | The 15 add-on sounds the spells and the air elemental play |
