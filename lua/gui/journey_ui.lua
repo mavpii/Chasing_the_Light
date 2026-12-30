@@ -1539,64 +1539,9 @@ end
 local initial_tab = 1
 local global_compact_view = false
 
--- BEGIN: FUNCTIONALITY SPECIFIC TO AFTER THE STORM EPISODE 3 SCENARIO 9
-
-local journeylog_ui_dream_message     = "default"
-local journeylog_ui_dream_color       = "default"
-local journeylog_ui_dream_size        = "default"
-
-function journeylog_ui_in_dream_sequence()
-	if wesnoth.scenario.type == "scenario" and
-	   wesnoth.scenario.id == "09_Stormvale"
-	then
-		return true
-	end
-
-	return false
+local function journeylog_ui_in_dream_sequence()
+	return wesnoth.scenario.type == "scenario" and wesnoth.scenario.id == "09_Stormvale"
 end
-
-function wesnoth.wml_actions._journeylog_ui_ats_e3s9(cfg)
-	journeylog_ui_dream_message = cfg.message or "default"
-	-- Crossing our fingers the next two are valid pango values or "default"
-	journeylog_ui_dream_color = cfg.color or "default"
-	journeylog_ui_dream_size = cfg.size or "default"
-
-	-- Install preload handler to ensure our configuration is restored when
-	-- reloading saved games (could've used variables but this is sneakier)
-
-	wesnoth.wml_actions.remove_event {
-		id = "ats_e3s9_journeylog_game_load_hook"
-	}
-	wesnoth.wml_actions.event {
-		id = "ats_e3s9_journeylog_game_load_hook",
-		name = "preload",
-		first_time_only = false,
-		T._journeylog_ui_ats_e3s9 {
-			message = journeylog_ui_dream_message,
-			color   = journeylog_ui_dream_color,
-			size    = journeylog_ui_dream_size,
-		}
-	}
-end
-
-local function journeylog_ui_dream_hook(self)
-	local msg = journeylog_ui_dream_message
-
-	if msg == "default" then
-		msg = _ "― This functionality is currently unavailable ―"
-	end
-	if journeylog_ui_dream_color ~= "default" then
-		msg = ("<span color='%s'>%s</span>"):format(journeylog_ui_dream_color, msg)
-	end
-	if journeylog_ui_dream_size ~= "default" then
-		msg = ("<span size='%s'>%s</span>"):format(journeylog_ui_dream_size, msg)
-	end
-
-	self.nightmare_text.marked_up_text = msg
-	--self.nightmare_text.marked_up_text = ("<span color='#a00' size='300%%'>%s</span>"):format( journeylog_ui_dream_message)
-end
-
--- END: FUNCTIONALITY SPECIFIC TO AFTER THE STORM EPISODE 3 SCENARIO 9
 
 function journeylog_ui()
 	-- Retrieve compact mode flag from persistent store
@@ -2190,7 +2135,7 @@ function journeylog_ui()
 
 	local function show_tab(self, tab_num)
 		if journeylog_ui_in_dream_sequence() then
-			journeylog_ui_dream_hook(self)
+			self.nightmare_text.marked_up_text = _ "― This functionality is currently unavailable ―"
 			self.tabs_container.selected_index = 3
 			self.compact_view.enabled = false
 			self.search_box.enabled = false
